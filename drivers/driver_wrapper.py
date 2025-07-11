@@ -116,7 +116,44 @@ class GeneratedTextResult:
             return min((r.best_sequential_runtime for r in self.run_outputs if r.best_sequential_runtime is not None), default=None)
         else:
             return None
+    
+    def tle( self ) -> bool:
+        """ Return the TLE exit code for this run. """
+        if self.run_outputs is None:
+            return False
+        else:
+            for r in self.run_outputs:
+                if r.exit_code == 124:
+                    return True
+        return False
 
+    def compile_stdout( self ) -> str:
+        """ コンパイルの標準出力をcsvにする """
+        return self.build_output.stdout
+
+    def compile_stderr( self ) -> str:
+        """ コンパイルの標準エラー出力をcsvにする """
+        return self.build_output.stderr
+
+    def run_stdout( self ) -> str:
+        """ 実行の標準出力をcsvにする """
+        if self.run_outputs == None:
+            return ""
+        else:
+            outputs=""
+            for item in self.run_outputs:
+                outputs += item.stdout
+            return outputs
+
+    def run_stderr( self ) -> str:
+        """ 実行の標準エラー出力をcsvにする """
+        if self.run_outputs == None:
+            return ""
+        else:
+            outputs=""
+            for item in self.run_outputs:
+                outputs += item.stderr
+            return outputs
 
 """ LANGUAGE EXTENSIONS """
 LANGUAGE_EXTENSIONS = {
@@ -246,9 +283,15 @@ class DriverWrapper(ABC):
                         "did_run": r.exit_code == 0,
                         "is_valid": r.is_valid,
                         "runtime": r.runtime,
+                        "exit_code": r.exit_code,
                         **r.config
                     } for r in results.run_outputs
-                ] if results.run_outputs is not None else None
+                ] if results.run_outputs is not None else None,
+                "compile_stdout": results.compile_stdout(),
+                "compile_stderr": results.compile_stderr(),
+                "run_stdout": results.run_stdout(),
+                "run_stderr": results.run_stderr(),
+                "tle" : results.tle(),
             })
         prompt["outputs"] = outputs
 

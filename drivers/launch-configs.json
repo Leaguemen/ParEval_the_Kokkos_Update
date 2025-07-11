@@ -16,18 +16,13 @@
         ]
     },
     "mpi": {
-        "format": "srun -n {num_procs} {exec_path} {args}",
+        "format": "mpirun -np {num_procs} {exec_path} {args}",
         "params": [
             {"num_procs": 1},
             {"num_procs": 2},
             {"num_procs": 4},
             {"num_procs": 8},
-            {"num_procs": 16},
-            {"num_procs": 32},
-            {"num_procs": 64},
-            {"num_procs": 128},
-            {"num_procs": 256},
-            {"num_procs": 512}
+            {"num_procs": 16}
         ]
     },
     "mpi+omp": {

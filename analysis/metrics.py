@@ -284,11 +284,11 @@ def main():
     for k in args.k:
         build_values = buildk(df, k)
         pass_values = passk(valid_runs, k)
-        speedup_values = speedupk(df, k, args.n)
-        speedup_max_values = speedupk_max(df, k)
+        #speedup_values = speedupk(df, k, args.n)
+        #speedup_max_values = speedupk_max(df, k)
         efficiency_values = efficiencyk(df, k, args.n)
         efficiency_max_values = efficiencyk_max(df, k)
-        all_results.extend([build_values, pass_values, speedup_values, speedup_max_values, efficiency_values, efficiency_max_values])
+        all_results.extend([build_values, pass_values, efficiency_values, efficiency_max_values])
     
     # merge all_results; each df has one column and the same index
     # build a new df with all the columns and the same index
@@ -297,8 +297,8 @@ def main():
     # if there were no successfull builds or runs, then speedup@k will be nan after merging
     # replace NaN speedup@k values with 0.0
     for k in args.k:
-        merged_df[f"speedup@{k}"] = merged_df[f"speedup@{k}"].fillna(0.0)
-        merged_df[f"speedup_max@{k}"] = merged_df[f"speedup_max@{k}"].fillna(0.0)
+        #merged_df[f"speedup@{k}"] = merged_df[f"speedup@{k}"].fillna(0.0)
+        #merged_df[f"speedup_max@{k}"] = merged_df[f"speedup_max@{k}"].fillna(0.0)
         merged_df[f"efficiency@{k}"] = merged_df[f"efficiency@{k}"].fillna(0.0)
         merged_df[f"efficiency_max@{k}"] = merged_df[f"efficiency_max@{k}"].fillna(0.0)
 

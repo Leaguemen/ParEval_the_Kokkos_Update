@@ -58,14 +58,18 @@ def main():
                     "parallelism_model": prompt["parallelism_model"],
                     "temperature": prompt["temperature"],
                     "top_p": prompt["top_p"],
-                    "do_sample": prompt["do_sample"],
                     "max_new_tokens": prompt["max_new_tokens"],
                     "prompted": prompt.get("prompted", False),
                     "generated_output": output["generated_output"],
                     "did_build": output["did_build"],
                     "is_source_valid": output["is_source_valid"],
                     "best_sequential_runtime": output["best_sequential_runtime"],
-                    "output_idx": output_idx
+                    "output_idx": output_idx,
+                    "compile_stdout" : output["compile_stdout"],
+                    "compile_stderr" : output["compile_stderr"],
+                    "run_stdout" : output["run_stdout"],
+                    "run_stderr" : output["run_stderr"],
+                    "tle" : output["tle"],
                 }
                 rows.append(row)
                 continue
@@ -79,7 +83,6 @@ def main():
                     "parallelism_model": prompt["parallelism_model"],
                     "temperature": prompt["temperature"],
                     "top_p": prompt["top_p"],
-                    "do_sample": prompt["do_sample"],
                     "max_new_tokens": prompt["max_new_tokens"],
                     "prompted": prompt.get("prompted", False),
                     "generated_output": output["generated_output"],
@@ -88,7 +91,12 @@ def main():
                     "best_sequential_runtime": output["best_sequential_runtime"],
                     "output_idx": output_idx,
                     "run_idx": run_idx,
-                    **run
+                    **run,
+                    "compile_stdout" : output["compile_stdout"],
+                    "compile_stderr" : output["compile_stderr"],
+                    "run_stdout" : output["run_stdout"],
+                    "run_stderr" : output["run_stderr"],
+                    "tle" : output["tle"],
                 }
                 rows.append(row)
     

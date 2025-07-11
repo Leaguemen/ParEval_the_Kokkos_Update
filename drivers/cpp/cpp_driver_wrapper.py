@@ -1,3 +1,4 @@
+
 """ Wrapper for calling c++ drivers
     author: Daniel Nichols
     date: October 2023
@@ -71,10 +72,50 @@ class CppDriverWrapper(DriverWrapper):
         """ Add NO_INLINE to the given source code. """
         # the last line of content should be: return_type function_name(args) {
         # we want to add NO_INLINE after the return_type
-        parts = content.split("\n")[-1].split(" ")
-        assert len(parts) > 1, f"Could not parse return type from {parts}"
-        parts.insert(1, "NO_INLINE")
-        return "\n".join(content.split("\n")[:-1] + [" ".join(parts)])
+        #parts = content.split("\n")[-1].split(" ")
+        #assert len(parts) > 1, f"Could not parse return type from {parts}"
+        #parts.insert(1, "NO_INLINE")
+        #return "\n".join(content.split("\n")[:-1] + [" ".join(parts)])
+        last_line = content.split( "\n" )[-1]
+        last_line = "// " + last_line
+        new_line = "\n".join( content.split( "\n" )[:-1]) + "\n" + last_line
+        return new_line
+
+    def patch_output( self, content: str, output: str ) -> str:
+        try:
+            # 関数名と中括弧{ が同じ行にあることを期待
+            last_line = content.split( "\n" )[-1]
+            last_line_removed_space = last_line.replace( " ", "" )
+            last_line_removed_space = last_line_removed_space.replace( "\t", "" )
+            parts = content.split("\n")[-1].split(" ")
+            assert len(parts) > 1, f"Could not parse return type from {parts}, content:\n{content}"
+            parts.insert(1, "NO_INLINE")
+            no_inlined_function_name = " ".join(parts)
+
+            called_flag = False
+            output_lines = output.split( "\n" )
+            for i in range( len( output_lines ) ):
+                cur_line = output_lines[i]
+                cur_line = cur_line.replace( " ", "" )
+                if last_line_removed_space in cur_line:
+                    output_lines[i] = no_inlined_function_name
+                    called_flag = True
+                    break
+            assert called_flag, f"NO_INLINE の処理に失敗, lastline:\n{last_line}\n関数:\n{no_inlined_function_name}\n出力:\n{output}"
+            no_inline_output = "\n".join( output_lines )
+            return no_inline_output
+        except:
+            # この場合，指定された関数フォーマットから書き換わっている．
+            return output
+
+    #def patch_prompt(self, content: str) -> str:
+    #    """ Add NO_INLINE to the given source code. """
+    #    # the last line of content should be: return_type function_name(args) {
+    #    # we want to add NO_INLINE after the return_type
+    #    parts = content.split("\n")[-1].split(" ")
+    #    assert len(parts) > 1, f"Could not parse return type from {parts}"
+    #    parts.insert(1, "NO_INLINE")
+    #    return "\n".join(content.split("\n")[:-1] + [" ".join(parts)])
 
     def compile(
         self, 
@@ -108,7 +149,9 @@ class CppDriverWrapper(DriverWrapper):
         try:
             run_process = run_command(launch_cmd, timeout=self.run_timeout, dry=self.dry)
         except subprocess.TimeoutExpired as e:
-            return RunOutput(-1, str(e.stdout), f"[Timeout] {str(e.stderr)}", config=run_config)
+            # modifyied
+            # linuxのTLE 124に合わせる
+            return RunOutput(124, str(e.stdout), f"[Timeout] {str(e.stderr)}", config=run_config)
         except UnicodeDecodeError as e:
             logging.warning(f"UnicodeDecodeError: {str(e)}\nRunnning command: {launch_cmd}")
             return RunOutput(-1, "", f"UnicodeDecodeError: {str(e)}", config=run_config)
@@ -121,6 +164,9 @@ class CppDriverWrapper(DriverWrapper):
             # write out the prompt + output
             src_ext = "cuh" if self.parallelism_model in ["cuda", "hip"] else "hpp"
             src_path = os.path.join(tmpdir, f"generated-code.{src_ext}")
+            # 関数名と中括弧{ が同じ行にあり，さらに他に空白以外に文字がないことを仮定
+            # これが動作しなければSYSTEM_PROMPTを変更し，NO_INLINEを明記するようにする
+            output = self.patch_output(prompt, output)
             prompt = self.patch_prompt(prompt)
             write_success = self.write_source(prompt+"\n"+output, src_path)
             logging.debug(f"Wrote source to {src_path}.")

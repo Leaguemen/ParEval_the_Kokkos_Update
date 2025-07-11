@@ -15,12 +15,20 @@ from tqdm import tqdm
 from openai import OpenAI
 
 """ Prompt template: """
+#SYSTEM_TEMPLATE = """You are a helpful coding assistant.
+#You are helping a programmer write a C++ function. Write the body of the function and put it in a markdown code block.
+#Do not write any other code or explanations.
+#"""
+#
+#PROMPT_TEMPLATE = """Complete the C++ function {function_name}. Only write the body of the function {function_name}.
+
 SYSTEM_TEMPLATE = """You are a helpful coding assistant.
-You are helping a programmer write a C++ function. Write the body of the function and put it in a markdown code block.
+You are helping a programmer write a C++ function. Write the function and put it in a markdown code block.
 Do not write any other code or explanations.
 """
 
-PROMPT_TEMPLATE = """Complete the C++ function {function_name}. Only write the body of the function {function_name}.
+PROMPT_TEMPLATE = """Complete the C++ function {function_name}.
+
 
 ```cpp
 {prompt}
@@ -30,7 +38,7 @@ PROMPT_TEMPLATE = """Complete the C++ function {function_name}. Only write the b
 
 def get_args():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("-m", "--model", choices=["gpt-4-1106-preview", "gpt-3.5-turbo-1106"], required=True, help="The model to use.")
+    parser.add_argument("-m", "--model", choices=["gpt-4-1106-preview", "gpt-3.5-turbo-1106", "o1-preview-2024-09-12", "gpt-4o-2024-08-06","o3-2025-04-16","gpt-4.1-2025-04-14","gpt-4.5-preview-2025-02-27"], required=True, help="The model to use.")
     parser.add_argument("-p", "--prompts", type=str, required=True, help="Path to prompts json")
     parser.add_argument("-o", "--output", type=str, required=True, help="Path to output json")
     parser.add_argument("--api-key", type=str, help="OpenAI API key. " +
@@ -74,6 +82,16 @@ def get_max_tokens_per_second(model: str) -> Optional[int]:
     elif model == "gpt-4-1106-preview":
         tokens_per_minute = 150_000
         return tokens_per_minute / 60
+    elif model == "o1-preview-2024-09-12":
+        tokens_per_minute = 4_000_000
+        return tokens_per_minute / 60
+    elif model == "gpt-4o-2024-08-06":
+        tokens_per_minute = 800_000
+        return tokens_per_minute / 60
+    # 無料枠
+    elif model == "gpt-4.5-preview-2025-02-27" or model == "gpt-4.1-2025-04-14" or model == "o3-2025-04-16":
+        tokens_per_minute = 2_000_000
+        return tokens_per_minute / 60
     else:
         return None
     
@@ -85,6 +103,16 @@ def get_max_requests_per_second(model: str) -> Optional[int]:
     elif model == "gpt-4-1106-preview":
         requests_per_minute = 500
         return requests_per_minute / 60
+    elif model == "o1-preview-2024-09-12":
+        requests_per_minute = 5000
+        return requests_per_minute / 60
+    elif model == "gpt-4o-2024-08-06":
+        requests_per_minute = 5_000
+        return requests_per_minute / 60
+    # 無料枠
+    elif model == "gpt-4.5-preview-2025-02-27" or model == "gpt-4.1-2025-04-14" or model == "o3-2025-04-16":
+        requests_per_minute = 10_000
+        return requests_per_minute / 60
     else:
         return None
 
@@ -94,6 +122,13 @@ def get_max_requests_per_day(model: str) -> Optional[int]:
         return 10_000
     elif model == "gpt-4-1106-preview":
         return 10_000
+    elif model == "gpt-4o-2024-08-06":
+        return 100_000_000
+    elif model == "o1-preview-2024-09-12":
+        return 100_000_000
+    elif model == "gpt-4.5-preview-2025-02-27" or model == "gpt-4.1-2025-04-14" or model == "o3-2025-04-16":
+        tokens_per_minute = 10_000
+        return tokens_per_minute / 60
     else:
         return None
 
@@ -179,18 +214,32 @@ def main():
         prompt["max_new_tokens"] = args.max_new_tokens
 
         # generate the outputs
-        completion = client.chat.completions.create(
-            model=args.model,
-            messages=[
-                {"role": "system", "content": SYSTEM_TEMPLATE},
-                {"role": "user", "content": prompt_text}
-            ],
-            max_tokens=args.max_new_tokens,
-            temperature=args.temperature,
-            top_p=args.top_p,
-            stream=False,
-            n=args.num_samples_per_prompt
-        )
+        if args.model == "o1-preview-2024-09-12":
+            completion = client.chat.completions.create(
+                model=args.model,
+                messages=[
+                    {"role": "user", "content": SYSTEM_TEMPLATE+"\n"+prompt_text}
+                ],
+                max_completion_tokens=args.max_new_tokens,
+                #reasoning_effort="high",
+                #temperature=args.temperature,
+                #top_p=args.top_p,
+                stream=False,
+                n=args.num_samples_per_prompt
+            )
+        else:
+            completion = client.chat.completions.create(
+                model=args.model,
+                messages=[
+                    {"role": "system", "content": SYSTEM_TEMPLATE},
+                    {"role": "user", "content": prompt_text}
+                ],
+                max_tokens=args.max_new_tokens,
+                temperature=args.temperature,
+                top_p=args.top_p,
+                stream=False,
+                n=args.num_samples_per_prompt
+            )
 
         outputs = [c.message.content for c in completion.choices]
         outputs = [postprocess(original_prompt, o) for o in outputs]

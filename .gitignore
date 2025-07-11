@@ -14,3 +14,18 @@ a.out
 
 # editor buffers
 *~
+
+# results
+results/
+
+# venv
+venv/
+
+# keys
+.openai
+.huggingface
+.openai_organization
+.gemini
+
+# ai
+.specstory/
