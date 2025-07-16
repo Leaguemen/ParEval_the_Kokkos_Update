@@ -13,7 +13,7 @@ OPENAI_TOKEN=$( cat .openai )
 OPENAI_ORGANIZATION=$( cat .openai_organization )
 
 MODEL_NAME="gpt-4o-2024-08-06"
-TEMPERATURE="1.0"
+TEMPERATURE="0.0000001"
 LLM_K=20
 
 PARALLEL_METHOD="mpi"
@@ -32,23 +32,23 @@ python3 generate/generate-openai.py \
     --openai-organization=${OPENAI_ORGANIZATION} \
     --max-new-tokens=16384
 
-cd drivers
-python3 run-all.py ../results/generated_code_json/${JSON_FILE} \
-    --output ../results/run_results/${JSON_FILE} \
-    --launch-configs launch-configs.json \
-    --log-runs \
-    --overwrite \
-    --yes-to-all \
-    --include-models ${PARALLEL_METHOD}  \
-    --log-build-errors \
-    --log-runs \
-    --early-exit-runs \
-    --log DEBUG \
-    --run-timeout 120
-cd ..
-
-
-cd analysis
-python3 create-dataframe.py ../results/run_results/${JSON_FILE} -o ../results/analysis_csv/${CSV_FILE}
-cd ..
-echo "complete"
+#cd drivers
+#python3 run-all.py ../results/generated_code_json/${JSON_FILE} \
+#    --output ../results/run_results/${JSON_FILE} \
+#    --launch-configs launch-configs.json \
+#    --log-runs \
+#    --overwrite \
+#    --yes-to-all \
+#    --include-models ${PARALLEL_METHOD}  \
+#    --log-build-errors \
+#    --log-runs \
+#    --early-exit-runs \
+#    --log DEBUG \
+#    --run-timeout 120
+#cd ..
+#
+#
+#cd analysis
+#python3 create-dataframe.py ../results/run_results/${JSON_FILE} -o ../results/analysis_csv/${CSV_FILE}
+#cd ..
+#echo "complete"

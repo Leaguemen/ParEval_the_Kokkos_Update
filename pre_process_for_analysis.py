@@ -58,11 +58,28 @@ def get_errors_df(df: pd.DataFrame, error_type: str) -> pd.DataFrame:
     agg = agg.merge(df[["name", "problem_type"]].drop_duplicates(), on="name", how="left")
     return agg
 
+# 列all_validの追加
+def add_all_valid_df(df: pd.DataFrame) -> pd.DataFrame:
+    # 各グループごとにall_validを計算
+    all_valid = (
+        df.groupby(["name", "output_idx"])["is_valid"]
+        .agg(lambda x: x.all())
+        .rename("all_valid")
+        .reset_index()
+    )
+    # 元のdfにall_validをマージ
+    df = df.merge(all_valid, on=["name", "output_idx"], how="left")
+    return df
+
+
+
 
 # ファイルの作成
 # ファイルの作成
 def create_files(df: pd.DataFrame, root_path: str, file_name: str):
-    dir_name = os.path.join( root_path, "results/codes", file_name.split("/")[-1].split(".")[0] )
+    model_name = file_name.split("/")[-1].split(".")[:-1]
+    model_name = ".".join(model_name)
+    dir_name = os.path.join( root_path, "results/codes", model_name )
     os.makedirs( dir_name, exist_ok=True )
     codes_df = df.groupby(["problem_type","name", "output_idx"])["generated_output"].apply(lambda x: x.iloc[0]).reset_index(name="generated_output")
     for _, row in codes_df.iterrows():
@@ -81,7 +98,9 @@ def create_files(df: pd.DataFrame, root_path: str, file_name: str):
 # エッジケースに書き換える予定
 def copy_cpu_cc( root_path: str, file_name: str ):
     src_root = 'drivers/cpp/benchmarks'
-    dst_root = os.path.join( root_path, "results/codes", file_name.split("/")[-1].split(".")[0] )
+    model_name = file_name.split("/")[-1].split(".")[:-1]
+    model_name = ".".join(model_name)
+    dst_root = os.path.join( root_path, "results/codes", model_name )
 
     assert os.path.exists(src_root), f'ソースディレクトリが存在しません: {src_root}'
 
@@ -102,3 +121,18 @@ def copy_cpu_cc( root_path: str, file_name: str ):
             except Exception as e:
                 print(f'ファイルコピーエラー: {e}')
                 raise e
+
+def pictures( file_name: str ):
+    model_name = file_name.split("/")[-1].split(".")[:-1]
+    model_name = ".".join(model_name)
+    src_dir = "drivers/cpp/benchmarks"
+    dst_dir = os.path.join("results/pictures", model_name)
+
+    os.makedirs(dst_dir, exist_ok=True)
+    
+    # src_dir内のディレクトリ一覧を取得
+    for name in os.listdir(src_dir):
+        src_path = os.path.join(src_dir, name)
+        if os.path.isdir(src_path):
+            dst_path = os.path.join(dst_dir, name)
+            os.makedirs(dst_path, exist_ok=True)
