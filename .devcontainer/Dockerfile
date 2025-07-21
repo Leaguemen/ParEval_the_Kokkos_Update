@@ -43,6 +43,11 @@ RUN git clone https://github.com/openai/codex.git && \
     rustup component add clippy && \
     cargo build
 
+RUN apt-get update && \
+    apt-get install -y \
+    ripgrep \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV PATH="/usr/local/gcc-12.4.0/bin:/usr/local/openmpi-5.0.8/bin:/home/ubuntu/.cargo/bin:${PATH}"
 
 WORKDIR /workspace

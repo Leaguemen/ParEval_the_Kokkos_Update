@@ -22,7 +22,7 @@ from openai import OpenAI
 
 
 PROMPT = """
-Complete the C++ function {function_name} in the file 'generate-code.hpp'.
+Complete the C++ function {function_name} in the file 'generated_code.hpp'.
 """
 
 def get_args():
@@ -80,7 +80,7 @@ def copy_file( problem_type: str, problem_name: str) -> None:
     src_dir = os.path.join( "drivers", "cpp", "benchmarks", problem_type, problem_name)
     dst_dir = os.path.join("workspace", problem_name)
     os.makedirs(dst_dir, exist_ok=True)
-    for fname in ["baseline.hpp", "cpu.cc"]:
+    for fname in ["baseline.hpp", "cpu.cc", "utilities.hpp"]:
         shutil.copy(os.path.join(src_dir, fname), os.path.join(dst_dir, fname))
 
 def delete_dir( problem_name: str) -> None:
@@ -169,21 +169,21 @@ def main():
         prompt_text = agent_settings.Prompt.get_prompt(args.prompt_type, function_name, original_prompt)
 
         # generate
-        """generate-code.hpp にプロンプトを書き込む"""
+        """generated_code.hpp にプロンプトを書き込む"""
         os.chdir(os.path.join(root_dir, "workspace" ))
         agent.generate( prompt_text )
 
         # return to root directory
         os.chdir(root_dir)
-        if os.path.exists(os.path.join("workspace", "generate-code.hpp")):
-            with open(os.path.join("workspace", "generate-code.hpp"), "r") as f:
+        if os.path.exists(os.path.join("workspace", "generated_code.hpp")):
+            with open(os.path.join("workspace", "generated_code.hpp"), "r") as f:
                 generate_code = f.read()
         else:
             generate_code = "fail to generate"
         outputs = [generate_code]
         prompt["outputs"] = outputs
 
-        #delete_dir(prompt["name"])
+        delete_dir(prompt["name"])
 
         request_counter += 1
         request_rate_counter += 1
@@ -195,7 +195,6 @@ def main():
             request_timer = time.time()
             request_rate_counter = 0
 
-        delete_dir(prompt["name"])
 
         # write intermediate outputs
         with open(args.output, 'w') as output_json:

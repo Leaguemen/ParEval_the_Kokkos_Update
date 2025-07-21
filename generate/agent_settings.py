@@ -29,7 +29,7 @@ class AgentCodex( Agent ):
         env_subprocess["OPENAI_API_KEY"] = self.openai_api_key
         env_subprocess["OPENAI_ORGANIZATION"] = self.openai_organization
         results = subprocess.run([
-            "/builddir/codex/codex-rs/target/debug/codex", "--model", self.model, prompts],
+            "/builddir/codex/codex-rs/target/debug/codex","exec", "--sandbox","danger-full-access", "--full-auto" ,"--model", self.model, prompts],
             env=env_subprocess,
             )
         self.stdout = results.stdout

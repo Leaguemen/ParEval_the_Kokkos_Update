@@ -25,7 +25,7 @@ echo $JSON_FILE
 python3 generate/generate-agent.py \
     --agent=${AGENT} \
     --model=${MODEL_NAME} \
-    --prompts=prompts/test.json \
+    --prompts=prompts/generate-prompts-mpi-serial.json \
     --prompt-type=only_code \
     --output=results/generated_code_json/${JSON_FILE} \
     --num-samples-per-prompt=${LLM_K} \
@@ -36,23 +36,23 @@ python3 generate/generate-agent.py \
 
 #--prompts=prompts/generate-prompts-mpi-serial.json \
 
-#cd drivers
-#python3 run-all.py ../results/generated_code_json/${JSON_FILE} \
-#    --output ../results/run_results/${JSON_FILE} \
-#    --launch-configs launch-configs.json \
-#    --log-runs \
-#    --overwrite \
-#    --yes-to-all \
-#    --include-models ${PARALLEL_METHOD}  \
-#    --log-build-errors \
-#    --log-runs \
-#    --early-exit-runs \
-#    --log DEBUG \
-#    --run-timeout 120
-#cd ..
-#
-#
-#cd analysis
-#python3 create-dataframe.py ../results/run_results/${JSON_FILE} -o ../results/analysis_csv/${CSV_FILE}
-#cd ..
-#echo "complete"
+cd drivers
+python3 run-all.py ../results/generated_code_json/${JSON_FILE} \
+    --output ../results/run_results/${JSON_FILE} \
+    --launch-configs launch-configs.json \
+    --log-runs \
+    --overwrite \
+    --yes-to-all \
+    --include-models ${PARALLEL_METHOD}  \
+    --log-build-errors \
+    --log-runs \
+    --early-exit-runs \
+    --log DEBUG \
+    --run-timeout 120
+cd ..
+
+
+cd analysis
+python3 create-dataframe.py ../results/run_results/${JSON_FILE} -o ../results/analysis_csv/${CSV_FILE}
+cd ..
+echo "complete"
