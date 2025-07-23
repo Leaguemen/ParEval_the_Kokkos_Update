@@ -12,27 +12,29 @@
 OPENAI_TOKEN=$( cat .openai )
 OPENAI_ORGANIZATION=$( cat .openai_organization )
 
-MODEL_NAME="gpt-4o-2024-08-06"
+#MODEL_NAME="gpt-4o-2024-08-06"
+MODEL_NAME="o3-2025-04-16"
 TEMPERATURE="0"
 LLM_K=20
 AGENT="codex"
 PARALLEL_METHOD="mpi"
-JSON_FILE=${MODEL_NAME}_${PARALLEL_METHOD}_temp${TEMPERATURE}_at${LLM_K}.json
-CSV_FILE=${MODEL_NAME}_${PARALLEL_METHOD}_temp${TEMPERATURE}_at${LLM_K}.csv
+JSON_FILE=${AGENT}_${MODEL_NAME}_${PARALLEL_METHOD}_temp${TEMPERATURE}_at${LLM_K}.json
+CSV_FILE=${AGENT}_${MODEL_NAME}_${PARALLEL_METHOD}_temp${TEMPERATURE}_at${LLM_K}.csv
 echo $JSON_FILE
 
 
 python3 generate/generate-agent.py \
     --agent=${AGENT} \
     --model=${MODEL_NAME} \
-    --prompts=prompts/generate-prompts-mpi-serial.json \
-    --prompt-type=only_code \
+    --prompts=prompts/test.json \
+    --prompt-type=with_make \
     --output=results/generated_code_json/${JSON_FILE} \
     --num-samples-per-prompt=${LLM_K} \
     --temperature=${TEMPERATURE} \
     --api-key=${OPENAI_TOKEN} \
     --openai-organization=${OPENAI_ORGANIZATION} \
     --max-requests-per-second=60
+
 
 #--prompts=prompts/generate-prompts-mpi-serial.json \
 
@@ -43,7 +45,7 @@ python3 run-all.py ../results/generated_code_json/${JSON_FILE} \
     --log-runs \
     --overwrite \
     --yes-to-all \
-    --include-models ${PARALLEL_METHOD}  \
+    --include-models ${PARALLEL_METHOD} serial \
     --log-build-errors \
     --log-runs \
     --early-exit-runs \

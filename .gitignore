@@ -33,3 +33,6 @@ venv/
 
 # generate
 generate/codex/
+
+# workspace
+workspace/

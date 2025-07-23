@@ -22,7 +22,8 @@ from openai import OpenAI
 
 
 PROMPT = """
-Complete the C++ function {function_name} in the file 'generated_code.hpp'.
+Complete the C++ function {function_name} in the file 'generated-code.hpp'.
+Write the function in the file 'generated-code.hpp'.
 """
 
 def get_args():
@@ -30,7 +31,7 @@ def get_args():
     parser.add_argument("-a", "--agent", choices=["codex"], required=True, help="The agent to use.")
     parser.add_argument("-m", "--model", choices=["gpt-4-1106-preview", "gpt-3.5-turbo-1106", "o1-preview-2024-09-12", "gpt-4o-2024-08-06","o3-2025-04-16","gpt-4.1-2025-04-14","gpt-4.5-preview-2025-02-27"], required=True, help="The model to use.")
     parser.add_argument("-p", "--prompts", type=str, required=True, help="Path to prompts json")
-    parser.add_argument("--prompt-type", type=str, required=True,choices=["original", "only_code"])
+    parser.add_argument("--prompt-type", type=str, required=True,choices=["original", "only_code", "with_make"])
     parser.add_argument("-o", "--output", type=str, required=True, help="Path to output json")
     parser.add_argument("--max-requests-per-second", help="Limit the rate of request generation.",type=int, default=1200)
     parser.add_argument("--api-key", type=str, help="OpenAI API key. " +
@@ -64,23 +65,23 @@ def get_function_name(prompt: str, execution_model: str) -> str:
     return match.group(1)
 
 
-def postprocess(prompt: str, output: str) -> str:
-    """ Postprocess the output. """
-    # remove leading ```, ```cpp, and trailing ```
-    output = output.strip().lstrip("```cpp").lstrip("```").rstrip("```")
-
-    # remove prompt if it included it
-    if output.startswith(prompt):
-        output = output[len(prompt):]
-
-    return output
+#def postprocess(prompt: str, output: str) -> str:
+#    """ Postprocess the output. """
+#    # remove leading ```, ```cpp, and trailing ```
+#    output = output.strip().lstrip("```cpp").lstrip("```").rstrip("```")
+#
+#    # remove prompt if it included it
+#    if output.startswith(prompt):
+#        output = output[len(prompt):]
+#
+#    return output
 
 def copy_file( problem_type: str, problem_name: str) -> None:
     """drivers/cpp/benchmarks から baseline.hpp, cpu.cc, mpi-driver.o を problem_name ディレクトリにコピーする"""
     src_dir = os.path.join( "drivers", "cpp", "benchmarks", problem_type, problem_name)
     dst_dir = os.path.join("workspace", problem_name)
     os.makedirs(dst_dir, exist_ok=True)
-    for fname in ["baseline.hpp", "cpu.cc", "utilities.hpp"]:
+    for fname in ["baseline.hpp", "cpu.cc"]:
         shutil.copy(os.path.join(src_dir, fname), os.path.join(dst_dir, fname))
 
 def delete_dir( problem_name: str) -> None:
@@ -156,27 +157,28 @@ def main():
 
 
         # copy file
-        # we mount only this files
-        os.makedirs(os.path.join("workspace" ), exist_ok=True)
-        copy_file(prompt["problem_type"], prompt["name"])
+        os.chdir(root_dir)
+        woriking_dir = os.path.join(root_dir, "workspace" )
+        os.makedirs(woriking_dir, exist_ok=True)
+        agent_settings.Files_of_compile.get_files_of_compile(args.prompt_type, root_dir, woriking_dir, prompt["problem_type"], prompt["name"], prompt["parallelism_model"])
+        os.chdir(woriking_dir)
 
-        # agent の選択
+        # select agent
         agent = agent_settings.AgentManager.create_agent( args.agent, args.model, openai_api_key, openai_organization )
 
         # get the prompt
         original_prompt = prompt["prompt"]
         function_name = get_function_name(original_prompt, prompt["parallelism_model"])
-        prompt_text = agent_settings.Prompt.get_prompt(args.prompt_type, function_name, original_prompt)
+        user_prompt = agent_settings.Prompt.get_prompt(args.prompt_type, function_name, original_prompt, woriking_dir)
 
         # generate
-        """generated_code.hpp にプロンプトを書き込む"""
-        os.chdir(os.path.join(root_dir, "workspace" ))
-        agent.generate( prompt_text )
+        agent.generate( user_prompt )
 
         # return to root directory
+        # it is possible that cd is called in the agent
         os.chdir(root_dir)
-        if os.path.exists(os.path.join("workspace", "generated_code.hpp")):
-            with open(os.path.join("workspace", "generated_code.hpp"), "r") as f:
+        if os.path.exists(os.path.join("workspace", "generated-code.hpp")):
+            with open(os.path.join("workspace", "generated-code.hpp"), "r") as f:
                 generate_code = f.read()
         else:
             generate_code = "fail to generate"

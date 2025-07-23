@@ -43,6 +43,18 @@ RUN git clone https://github.com/openai/codex.git && \
     rustup component add clippy && \
     cargo build
 
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash && \
+    . "$HOME/.nvm/nvm.sh" && \
+    nvm install 22 && \
+    node -v && \
+    nvm current && \
+    npm -v
+
+RUN git clone https://github.com/google-gemini/gemini-cli && \
+    . "$HOME/.nvm/nvm.sh" && \
+    cd gemini-cli && \
+    npm install
+
 RUN apt-get update && \
     apt-get install -y \
     ripgrep \
