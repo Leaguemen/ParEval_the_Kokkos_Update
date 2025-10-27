@@ -36,3 +36,5 @@ generate/codex/
 
 # workspace
 workspace/
+
+env.py
