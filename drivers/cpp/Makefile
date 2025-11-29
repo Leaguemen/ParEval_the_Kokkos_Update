@@ -1,11 +1,11 @@
 CXX = g++
 MPICXX = mpicxx
-CXX_FLAGS = -std=c++17 -O3
+CXX_FLAGS = -std=c++20 -O3
 Kokkos_PATH ?= ../../tpl/kokkos/build
 
 HAS_NVCC := $(shell command -v nvcc 2> /dev/null)
 HAS_HIPCC := $(shell command -v hipcc 2> /dev/null)
-HAS_KOKKOS := $(shell test -d $(Kokkos_PATH)/lib64/ && echo "true")
+HAS_KOKKOS := $(shell test -d $(Kokkos_PATH)/lib/ && echo "true")
 
 SERIAL_DRIVERS = $(patsubst %.cc,%.o, $(wildcard */*serial-driver.cc))
 OMP_DRIVERS = $(patsubst %.cc,%.o, $(wildcard */*omp-driver.cc))
@@ -37,24 +37,26 @@ all: $(ALL_DRIVERS)
 %cuda-driver.o: %cuda-driver.cu
 ifdef HAS_NVCC
 	@echo "nvcc found, compiling $(HAS_NVCC)"
-	nvcc -std=c++17 -O3 -o $@ -c $<
+	nvcc $(CXX_FLAGS) -O3 -o $@ -c $<
 else
 	@echo "nvcc not found, skipping $@"
 endif
 
 %hip-driver.o: %hip-driver.cu
 ifdef HAS_HIPCC
-	hipcc -std=c++17 -O3 -o $@ -c $< -Wno-unused-result
+	hipcc $(CXX_FLAGS) -O3 -o $@ -c $< -Wno-unused-result
 else
 	@echo "hipcc not found, skipping $@"
 endif
 
 %kokkos-driver.o: %kokkos-driver.cc
 ifdef HAS_KOKKOS
-	$(CXX) $(CXX_FLAGS) -I$(Kokkos_PATH)/include -L$(Kokkos_PATH)/lib64 -fopenmp -o $@ -c $<
+	$(CXX) $(CXX_FLAGS) -I$(Kokkos_PATH)/include -L$(Kokkos_PATH)/lib -fopenmp -o $@ -c $<
 else
 	@echo "Kokkos not found, skipping $@"
 endif
+
+need: models/serial-driver.o models/kokkos-driver.o
 
 clean:
 	rm -f $(ALL_DRIVERS)

@@ -30,7 +30,7 @@
         ]
     },
     "kokkos": {
-        "format": "srun -N 1 -n 1 -c {num_threads} {exec_path} {args} --kokkos-num-threads={num_threads}",
+        "format": "{exec_path} {args} --kokkos-num-threads={num_threads}",
         "params": [
             {"num_threads": 1},
             {"num_threads": 2},

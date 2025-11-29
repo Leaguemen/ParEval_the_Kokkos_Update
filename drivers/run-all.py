@@ -88,6 +88,7 @@ def already_has_results(prompt: dict) -> bool:
     raise ValueError(f"Prompt {prompt.get('name', 'unknown')} has invalid outputs.")
 
 def main():
+    print("main 1")
     args = get_args()
 
     # setup logging
@@ -175,8 +176,13 @@ def main():
             run_timeout=args.run_timeout,
         )
 
-        with contextlib.chdir(DRIVER_ROOT):
+        # Save current directory and change to driver root
+        old_cwd = os.getcwd()
+        try:
+            os.chdir(DRIVER_ROOT)
             driver.test_all_outputs_in_prompt(prompt)
+        finally:
+            os.chdir(old_cwd)
 
         # go ahead and write out outputs now
         if args.output and args.output != '-':

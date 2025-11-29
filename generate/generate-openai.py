@@ -7,8 +7,11 @@ from argparse import ArgumentParser
 import json
 import os
 import re
+import sys
 import time
 from typing import Optional
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from env import OPEN_API_KEY
 
 # tpl imports
 from tqdm import tqdm
@@ -54,6 +57,7 @@ def get_args():
     parser.add_argument("--top-p", type=float, default=0.95, help="The top p to use for sampling.")
     parser.add_argument("--max-new-tokens", type=int, default=1024, help="The maximum number of tokens to generate.")
     parser.add_argument("--num-samples-per-prompt", type=int, default=20, help="The number of samples to generate per prompt.")
+    parser.add_argument("--max-prompts", type=int, help="If provided, only execute the first N prompts from the prompts file.")
     return parser.parse_args()
 
 
@@ -150,6 +154,13 @@ def main():
     with open(args.prompts, 'r') as prompts_json:
         prompts = json.load(prompts_json)
 
+    original_prompt_count = len(prompts)
+    if args.max_prompts is not None:
+        prompts = prompts[:args.max_prompts]
+        print(f"Limited to first {len(prompts)} prompts out of {original_prompt_count} total prompts.")
+    else:
+        print(f"Processing all {len(prompts)} prompts.")
+        
     # read in outputs
     if not args.overwrite and os.path.exists(args.output):
         with open(args.output, 'r') as output_json:
@@ -173,8 +184,8 @@ def main():
         print(f"Copied {copy_count} existing outputs.")
 
     # get the keys
-    api_key = args.api_key or get_env_var("OPENAI_API_KEY")
-    organization = args.openai_organization or get_env_var("OPENAI_ORGANIZATION")
+    api_key = OPEN_API_KEY
+    organization = args.openai_organization
 
     # create the client
     client = OpenAI(api_key=api_key, organization=organization)

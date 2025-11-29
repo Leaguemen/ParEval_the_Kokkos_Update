@@ -30,28 +30,77 @@ DRIVER_MAP = {
 
 """ Compiler settings """
 COMPILER_SETTINGS = {
-    "serial": {"CXX": "g++", "CXXFLAGS": "-std=c++17 -O3"},
-    "omp": {"CXX": "g++", "CXXFLAGS": "-std=c++17 -O3 -fopenmp"},
-    "mpi": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++17 -O3"},
-    "mpi+omp": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++17 -O3 -fopenmp"},
-    "kokkos": {"CXX": "g++", "CXXFLAGS": "-std=c++17 -O3 -fopenmp -I../tpl/kokkos/build/include ../tpl/kokkos/build/lib64/libkokkoscore.a ../tpl/kokkos/build/lib64/libkokkoscontainers.a ../tpl/kokkos/build/lib64/libkokkossimd.a"},
-    "cuda": {"CXX": "nvcc", "CXXFLAGS": "-std=c++17 --generate-code arch=compute_80,code=sm_80 -O3 -Xcompiler \"-std=c++17 -O3\""},
-    "hip": {"CXX": "hipcc", "CXXFLAGS": "-std=c++17 -O3 -Xcompiler \"-std=c++17\" -Xcompiler \"-O3\" -Wno-unused-result"}
+    "serial": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3"},
+    "omp": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3 -fopenmp"},
+    "mpi": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++20 -O3"},
+    "mpi+omp": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++20 -O3 -fopenmp"},
+    "kokkos": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3 -fopenmp -I../tpl/kokkos/build/include ../tpl/kokkos/build/lib/libkokkoscore.a ../tpl/kokkos/build/lib/libkokkoscontainers.a ../tpl/kokkos/build/lib/libkokkossimd.a"},
+    "cuda": {"CXX": "nvcc", "CXXFLAGS": "-std=c++20 --generate-code arch=compute_80,code=sm_80 -O3 -Xcompiler \"-std=c++17 -O3\""},
+    "hip": {"CXX": "hipcc", "CXXFLAGS": "-std=c++20 -O3 -Xcompiler \"-std=c++17\" -Xcompiler \"-O3\" -Wno-unused-result"}
 }
 
 def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str = "(1<<20)"):
     """ Custom steps for the Kokkos programs, since they require cmake """
-    # cp cmake file into the output directory
-    cmake_path = os.path.join("cpp", "KokkosCMakeLists.txt")
-    cmake_dest = os.path.join(output_root, "CMakeLists.txt")
-    run_command(f"cp {cmake_path} {cmake_dest}", dry=False)
-
-    # run cmake and make
-    pwd = os.getcwd()
-    cmake_flags = f"-DKokkos_DIR=../tpl/kokkos/build -DDRIVER_PATH={pwd} -DDRIVER_SRC_FILE={driver_src} -DDRIVER_PROBLEM_SIZE=\"{problem_size}\""
+    
+    cwd = os.getcwd()
+    
+    # 1. Define the Installation Root (where include/ and lib/ live)
+    #    This corresponds to: ParEval-uec/tpl/kokkos/build
+    kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "kokkos", "build"))
+    # 2. Define the Config Directory (where KokkosConfig.cmake lives)
+    #    We search for it to be sure.
+    possible_config_dirs = [
+        os.path.join(kokkos_install_root, "lib", "cmake", "Kokkos"),
+        os.path.join(kokkos_install_root, "lib64", "cmake", "Kokkos"),
+        kokkos_install_root 
+    ]
+    kokkos_config_dir = kokkos_install_root # Fallback
+    for p in possible_config_dirs:
+        if os.path.exists(os.path.join(p, "KokkosConfig.cmake")):
+            kokkos_config_dir = p
+            break
+    # 3. Patch the CMakeLists.txt to remove hardcoded paths
+    #    The original file likely has 'set(Kokkos_DIR ...)' which breaks our logic.
+    source_cmake = os.path.join("cpp", "KokkosCMakeLists.txt")
+    dest_cmake = os.path.join(output_root, "CMakeLists.txt")
+    
+    with open(source_cmake, 'r') as f:
+        cmake_lines = f.readlines()
+        
+    with open(dest_cmake, 'w') as f:
+        for line in cmake_lines:
+            # We filter out lines that try to hardcode Kokkos_DIR inside the file
+            if "set(Kokkos_DIR" in line or "set( Kokkos_DIR" in line:
+                f.write(f"# Commented out by Python script: {line}")
+            else:
+                f.write(line)
+    # 4. Construct "Shock and Awe" CMake Flags
+    #    We provide BOTH the prefix path (standard) and the specific config dir.
+    cmake_flags = (
+        f"-DCMAKE_PREFIX_PATH={kokkos_install_root} "
+        f"-DKokkos_DIR={kokkos_config_dir} "
+        f"-DKokkos_ROOT={kokkos_install_root} "
+        f"-DDRIVER_PATH={cwd} "
+        f"-DDRIVER_SRC_FILE={driver_src} "
+        f"-DDRIVER_PROBLEM_SIZE=\"{problem_size}\" "
+        f"-DCMAKE_CXX_STANDARD=20 "
+        f"-DCMAKE_CXX_COMPILER=g++"
+    )
+    # 5. Run CMake
     cmake_out = run_command(f"cmake -B{output_root} -S{output_root} {cmake_flags}", dry=False)
+    
     if cmake_out.returncode != 0:
+        print("--- CMake Failed ---")
+        print(f"Target Config Dir: {kokkos_config_dir}")
+        print(f"Target Prefix: {kokkos_install_root}")
+        print(f"StdOut:\n{cmake_out.stdout}")
+        print(f"StdErr:\n{cmake_out.stderr}")
+        # Debug: Print the generated CMakeLists to see what went wrong
+        print(f"--- Content of {dest_cmake} ---")
+        with open(dest_cmake, 'r') as f:
+            print(f.read())
         return cmake_out
+        
     return run_command(f"make -C {output_root}", dry=False)
 
 class CppDriverWrapper(DriverWrapper):
@@ -129,6 +178,7 @@ class CppDriverWrapper(DriverWrapper):
         if self.parallelism_model == "kokkos":
             driver_src = [b for b in binaries if b.endswith(".cc")][0]
             compile_process = build_kokkos(driver_src, os.path.dirname(output_path), problem_size=problem_size)
+            print("compilation successful")
         else:
             binaries_str = ' '.join(binaries)
             if self.parallelism_model == "mpi+omp":

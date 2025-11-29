@@ -266,6 +266,7 @@ class DriverWrapper(ABC):
         outputs = []
         logging.info(f"Testing prompt {name} with {self}...")
         for generated_output in prompt["outputs"]:
+            print("ayam")
             results = self.test_single_output(prompt["prompt"], generated_output, test_driver_file, problem_size)
 
             outputs.append({
