@@ -246,11 +246,11 @@ class DriverWrapper(ABC):
         pass
 
     @abstractmethod
-    def test_single_output(self, prompt: str, output: str, test_driver_file: PathLike) -> GeneratedTextResult:
+    def test_single_output(self, prompt: str, output: str, test_driver_file: PathLike, **kwargs) -> GeneratedTextResult:
         """ Run a single generated output. """
         pass
 
-    def test_all_outputs_in_prompt(self, prompt: dict) -> dict:
+    def test_all_outputs_in_prompt(self, prompt: dict, kokkos_build: str = "openMP") -> dict:
         """ Run all the generated outputs in the given prompt. """
         lang = prompt["language"]
         type = prompt["problem_type"]
@@ -266,8 +266,7 @@ class DriverWrapper(ABC):
         outputs = []
         logging.info(f"Testing prompt {name} with {self}...")
         for generated_output in prompt["outputs"]:
-            print("ayam")
-            results = self.test_single_output(prompt["prompt"], generated_output, test_driver_file, problem_size)
+            results = self.test_single_output(prompt["prompt"], generated_output, test_driver_file, problem_size, kokkos_build=kokkos_build)
 
             outputs.append({
                 "generated_output": generated_output,

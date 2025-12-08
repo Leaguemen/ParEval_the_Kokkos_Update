@@ -34,19 +34,21 @@ COMPILER_SETTINGS = {
     "omp": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3 -fopenmp"},
     "mpi": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++20 -O3"},
     "mpi+omp": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++20 -O3 -fopenmp"},
-    "kokkos": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3 -fopenmp -I../tpl/kokkos/build/include ../tpl/kokkos/build/lib/libkokkoscore.a ../tpl/kokkos/build/lib/libkokkoscontainers.a ../tpl/kokkos/build/lib/libkokkossimd.a"},
     "cuda": {"CXX": "nvcc", "CXXFLAGS": "-std=c++20 --generate-code arch=compute_80,code=sm_80 -O3 -Xcompiler \"-std=c++17 -O3\""},
     "hip": {"CXX": "hipcc", "CXXFLAGS": "-std=c++20 -O3 -Xcompiler \"-std=c++17\" -Xcompiler \"-O3\" -Wno-unused-result"}
 }
 
-def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str = "(1<<20)"):
+def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str = "(1<<20)",kokkos_build:str ="openMP"):
     """ Custom steps for the Kokkos programs, since they require cmake """
-    
+    print("using kokkos build: ",kokkos_build)
     cwd = os.getcwd()
     
     # 1. Define the Installation Root (where include/ and lib/ live)
     #    This corresponds to: ParEval-uec/tpl/kokkos/build
-    kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "kokkos", "build"))
+    if kokkos_build =="CUDA":
+        kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "cudaKokkos"))
+    else: #fallback to openMP    
+        kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "kokkos", "build"))
     # 2. Define the Config Directory (where KokkosConfig.cmake lives)
     #    We search for it to be sure.
     possible_config_dirs = [
@@ -76,6 +78,34 @@ def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str 
                 f.write(line)
     # 4. Construct "Shock and Awe" CMake Flags
     #    We provide BOTH the prefix path (standard) and the specific config dir.
+    # IMPORTANTE :KokkosCMakeLists.txt : 
+    '''
+    When CMake sees find_package(Kokkos), 
+    it uses the paths provided by Python (-DKokkos_DIR) to read the
+    KokkosConfig.cmake file. That file contains the hardcoded lists 
+    of includes and libraries.
+    '''
+    if kokkos_build == "CUDA":
+        # A. Compiler: Must use nvcc_wrapper from the cudaKokkos/bin folder
+        cxx_compiler = os.path.join(kokkos_install_root, "bin", "nvcc_wrapper")
+        
+        # B. Compiler Flags: Derived from your successful manual command
+        #    -arch=sm_86: Target your RTX A6000
+        #    --expt-*: Enable lambdas and relaxed constexpr for C++20
+        #    -fopenmp: Required because your build is "Hybrid" (CUDA + OpenMP)
+        cxx_flags = "-arch=sm_86 --expt-extended-lambda --expt-relaxed-constexpr -fopenmp"
+        
+        # C. Linker Flags: Explicitly link the CUDA Driver API (-lcuda)
+        #    This fixes the "undefined reference to cuStreamGetCtx" error you faced.
+        linker_flags = "-lcuda"
+        
+    else: 
+        # Default to OpenMP (Preserve original behavior)
+        cxx_compiler = "g++"
+        cxx_flags = ""      
+        linker_flags = ""   
+    # ----------------------------------------------------------------
+
     cmake_flags = (
         f"-DCMAKE_PREFIX_PATH={kokkos_install_root} "
         f"-DKokkos_DIR={kokkos_config_dir} "
@@ -84,7 +114,9 @@ def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str 
         f"-DDRIVER_SRC_FILE={driver_src} "
         f"-DDRIVER_PROBLEM_SIZE=\"{problem_size}\" "
         f"-DCMAKE_CXX_STANDARD=20 "
-        f"-DCMAKE_CXX_COMPILER=g++"
+        f"-DCMAKE_CXX_COMPILER={cxx_compiler} "      
+        f"-DCMAKE_CXX_FLAGS=\"{cxx_flags}\" "         
+        f"-DCMAKE_EXE_LINKER_FLAGS=\"{linker_flags}\"" 
     )
     # 5. Run CMake
     cmake_out = run_command(f"cmake -B{output_root} -S{output_root} {cmake_flags}", dry=False)
@@ -172,13 +204,17 @@ class CppDriverWrapper(DriverWrapper):
         output_path: PathLike = "a.out", 
         CXX: str = "g++", 
         CXXFLAGS: str = "-std=c++17 -O3",
-        problem_size: str = "(1<<20)"
+        problem_size: str = "(1<<20)",
+        kokkos_build: str = "openMP"
     ) -> BuildOutput:
         """ Compile the given binaries into a single executable. """
         if self.parallelism_model == "kokkos":
             driver_src = [b for b in binaries if b.endswith(".cc")][0]
-            compile_process = build_kokkos(driver_src, os.path.dirname(output_path), problem_size=problem_size)
-            print("compilation successful")
+            compile_process = build_kokkos(driver_src=driver_src, output_root=os.path.dirname(output_path), problem_size=problem_size,kokkos_build=kokkos_build)
+            if compile_process.returncode == 0:
+                print("Kokkos compilation succeeded")
+            else:
+                print("Kokkos compilation failed")
         else:
             binaries_str = ' '.join(binaries)
             if self.parallelism_model == "mpi+omp":
@@ -207,7 +243,7 @@ class CppDriverWrapper(DriverWrapper):
             return RunOutput(-1, "", f"UnicodeDecodeError: {str(e)}", config=run_config)
         return RunOutput(run_process.returncode, run_process.stdout, run_process.stderr, config=run_config)
 
-    def test_single_output(self, prompt: str, output: str, test_driver_file: PathLike, problem_size: str) -> GeneratedTextResult:
+    def test_single_output(self, prompt: str, output: str, test_driver_file: PathLike, problem_size: str,kokkos_build:str = "openMP") -> GeneratedTextResult:
         """ Test a single generated output. """
         logging.debug(f"Testing output:\n{output}")
         with tempfile.TemporaryDirectory(dir=self.scratch_dir) as tmpdir:
@@ -226,11 +262,11 @@ class CppDriverWrapper(DriverWrapper):
             compiler_kwargs = copy.deepcopy(self.build_configs[self.parallelism_model])
             compiler_kwargs["problem_size"] = problem_size  # for kokkos
             compiler_kwargs["CXXFLAGS"] += f" -I{tmpdir} -DDRIVER_PROBLEM_SIZE=\"{problem_size}\""
-            build_result = self.compile(self.model_driver_file, test_driver_file, output_path=exec_path, **compiler_kwargs)
+            build_result = self.compile(self.model_driver_file, test_driver_file, output_path=exec_path, **compiler_kwargs,kokkos_build=kokkos_build)
             logging.debug(f"Build result: {build_result}")
             if self.display_build_errors and build_result.stderr and not build_result.did_build:
                 logging.debug(build_result.stderr)
-
+            
             # run the code
             configs = self.launch_configs["params"]
             if build_result.did_build:

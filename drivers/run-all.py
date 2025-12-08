@@ -57,6 +57,7 @@ def get_args():
         type=str.upper, help="logging level")
     parser.add_argument("--log-build-errors", action="store_true", help="On build error, display the stderr of the build process.")
     parser.add_argument("--log-runs", action="store_true", help="Display the stderr and stdout of runs.")
+    parser.add_argument("--kokkos-build", type=str, default="openMP", help="Kokkos build backend: 'openMP' or 'CUDA'")
     return parser.parse_args()
 
 def get_driver(
@@ -88,9 +89,7 @@ def already_has_results(prompt: dict) -> bool:
     raise ValueError(f"Prompt {prompt.get('name', 'unknown')} has invalid outputs.")
 
 def main():
-    print("main 1")
     args = get_args()
-
     # setup logging
     numeric_level = getattr(logging, args.log.upper(), None)
     if not isinstance(numeric_level, int):
@@ -180,7 +179,7 @@ def main():
         old_cwd = os.getcwd()
         try:
             os.chdir(DRIVER_ROOT)
-            driver.test_all_outputs_in_prompt(prompt)
+            driver.test_all_outputs_in_prompt(prompt, kokkos_build=args.kokkos_build)
         finally:
             os.chdir(old_cwd)
 
