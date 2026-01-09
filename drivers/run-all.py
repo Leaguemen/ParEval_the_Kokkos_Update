@@ -66,13 +66,14 @@ def get_driver(
     launch_configs: dict, 
     build_configs: dict, 
     problem_sizes: dict, 
-    dry: bool, 
+    dry: bool,
+    kokkos_build : str="openMP", 
     **kwargs
 ) -> DriverWrapper:
     """ Get the language drive wrapper for this prompt """
     driver_cls = LANGUAGE_DRIVERS[prompt["language"]]
     return driver_cls(parallelism_model=prompt["parallelism_model"], launch_configs=launch_configs, 
-        build_configs=build_configs, problem_sizes=problem_sizes, scratch_dir=scratch_dir, dry=dry, **kwargs)
+        build_configs=build_configs, problem_sizes=problem_sizes, scratch_dir=scratch_dir, dry=dry,kokkos_build=kokkos_build,**kwargs)
 
 def already_has_results(prompt: dict) -> bool:
     """ Check if a prompt already has results stored in it. """
@@ -168,6 +169,7 @@ def main():
             build_configs,
             problem_sizes,
             args.dry, 
+            args.kokkos_build,
             display_build_errors=args.log_build_errors,
             display_runs=args.log_runs,
             early_exit_runs=args.early_exit_runs,

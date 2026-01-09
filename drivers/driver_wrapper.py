@@ -212,12 +212,20 @@ class DriverWrapper(ABC):
         display_build_errors: bool = False,
         display_runs: bool = False,
         early_exit_runs: bool = False,
-        dry: bool = False
+        dry: bool = False,
+        kokkos_build: str = "openMP"
     ):
         self.parallelism_model = parallelism_model
         self.validator = VALIDATORS[parallelism_model]
         self.scratch_dir = scratch_dir
-        self.launch_configs = launch_configs[parallelism_model]
+        self.kokkos_build = kokkos_build
+        launch_config_temp = parallelism_model
+        if parallelism_model == "kokkos":
+            if kokkos_build == "CUDA":
+                launch_config_temp = "kokkos-CUDA"
+            else:
+                launch_config_temp = "kokkos-openMP"
+        self.launch_configs = launch_configs[launch_config_temp]
         self.build_configs = build_configs
         self.problem_sizes = problem_sizes
         self.build_timeout = build_timeout

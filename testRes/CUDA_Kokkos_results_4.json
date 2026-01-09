@@ -1,0 +1,470 @@
+[
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "13_geometry_closest_pair_2d",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the distance between the closest two points in the vector points.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example: \n\n   input: [{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}]\n   output: 1.41421\n*/\ndouble closestPair(Kokkos::View<const Point*> &points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 1024,
+        "outputs": [
+            {
+                "generated_output": "\ndouble closestPair(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 2) return 0.0;\n\n    Kokkos::View<double*> distances(\"distances\", n * (n - 1) / 2);\n    Kokkos::parallel_for(\"compute_distances\", Kokkos::RangePolicy<>(0, n * (n - 1) / 2), KOKKOS_LAMBDA(const int index) {\n        int k = 0;\n        for (int i = 0; i < n; ++i) {\n            for (int j = i + 1; j < n; ++j) {\n                if (k == index) {\n                    double dx = points(i).x - points(j).x;\n                    double dy = points(i).y - points(j).y;\n                    distances(index) = sqrt(dx * dx + dy * dy);\n                    return;\n                }\n                ++k;\n            }\n        }\n    });\n\n    double min_distance = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_distance\", Kokkos::RangePolicy<>(0, distances.extent(0)),\n        KOKKOS_LAMBDA(const int i, double& local_min) {\n            if (distances(i) < local_min) {\n                local_min = distances(i);\n            }\n        }, Kokkos::Min<double>(min_distance));\n\n    return min_distance;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/13_geometry_closest_pair_2d/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl7e_ri85' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55bf88947b19] \n[0x55bf88924180] \n[0x55bf8890e4dc] \n[0x55bf889162e0] \n[0x55bf889131d2] \n[0x55bf88916d78] \n[0x55bf88913f5f] \n[0x55bf8890b3ce] \n[0x55bf8890b55d] \n[0x55bf88908f0d] \n[0x14f55a8edd90] \n[0x14f55a8ede40] __libc_start_main\n[0x55bf8890a805] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble closestPair(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 2) return 0.0;\n\n    Kokkos::View<double*> distances(\"distances\", n * (n - 1) / 2);\n    Kokkos::parallel_for(\"compute_distances\", Kokkos::RangePolicy<>(0, n * (n - 1) / 2), KOKKOS_LAMBDA(int idx) {\n        int k = 0;\n        for (int i = 0; i < n; ++i) {\n            for (int j = i + 1; j < n; ++j) {\n                if (k == idx) {\n                    double dx = points(i).x - points(j).x;\n                    double dy = points(i).y - points(j).y;\n                    distances(idx) = sqrt(dx * dx + dy * dy);\n                }\n                ++k;\n            }\n        }\n    });\n\n    double min_distance = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_distance\", Kokkos::RangePolicy<>(0, n * (n - 1) / 2),\n                            KOKKOS_LAMBDA(int idx, double &local_min) {\n                                if (distances(idx) < local_min) {\n                                    local_min = distances(idx);\n                                }\n                            }, Kokkos::Min<double>(min_distance));\n\n    return min_distance;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/13_geometry_closest_pair_2d/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcpn7bq_8' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55e52e74c519] \n[0x55e52e728b80] \n[0x55e52e71333c] \n[0x55e52e71af20] \n[0x55e52e717f02] \n[0x55e52e71b8c8] \n[0x55e52e718b9f] \n[0x55e52e7103ce] \n[0x55e52e71055d] \n[0x55e52e70df0d] \n[0x154e848cdd90] \n[0x154e848cde40] __libc_start_main\n[0x55e52e70f805] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble closestPair(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 2) return 0.0;\n\n    Kokkos::View<double*> distances(\"distances\", n * (n - 1) / 2);\n\n    Kokkos::parallel_for(\"ComputeDistances\", Kokkos::RangePolicy<>(0, n), KOKKOS_LAMBDA(int i) {\n        for (int j = i + 1; j < n; ++j) {\n            double dx = points(i).x - points(j).x;\n            double dy = points(i).y - points(j).y;\n            distances(i * (n - 1) - (i * (i + 1)) / 2 + j - 1) = sqrt(dx * dx + dy * dy);\n        }\n    });\n\n    double minDistance = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"FindMinDistance\", distances.extent(0),\n        KOKKOS_LAMBDA(const int i, double& localMin) {\n            if (distances(i) < localMin) {\n                localMin = distances(i);\n            }\n        }, Kokkos::Min<double>(minDistance));\n\n    return minDistance;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/13_geometry_closest_pair_2d/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmplc4zdooy' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x56467eae38f9] \n[0x56467eabff60] \n[0x56467eaa94bc] \n[0x56467eab1140] \n[0x56467eaae1b2] \n[0x56467eab1c38] \n[0x56467eaaedbf] \n[0x56467eaa63ae] \n[0x56467eaa653d] \n[0x56467eaa3efd] \n[0x1491d00edd90] \n[0x1491d00ede40] __libc_start_main\n[0x56467eaa57f5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble closestPair(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 2) return 0.0;\n\n    Kokkos::View<double*> distances(\"distances\", n * (n - 1) / 2);\n\n    Kokkos::parallel_for(\"compute_distances\", Kokkos::RangePolicy<>(0, n), KOKKOS_LAMBDA(int i) {\n        for (int j = i + 1; j < n; ++j) {\n            int index = i * (n - 1) - (i * (i + 1)) / 2 + (j - i - 1);\n            double dx = points(i).x - points(j).x;\n            double dy = points(i).y - points(j).y;\n            distances(index) = sqrt(dx * dx + dy * dy);\n        }\n    });\n\n    double minDistance = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_distance\", distances.extent(0),\n        KOKKOS_LAMBDA(const int i, double &local_min) {\n            if (distances(i) < local_min) {\n                local_min = distances(i);\n            }\n        }, Kokkos::Min<double>(minDistance));\n\n    return minDistance;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/13_geometry_closest_pair_2d/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpzs6rrg5q' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55ea50b0d8c9] \n[0x55ea50ae9f30] \n[0x55ea50ad348c] \n[0x55ea50adb110] \n[0x55ea50ad8182] \n[0x55ea50adbc08] \n[0x55ea50ad8d8f] \n[0x55ea50ad037e] \n[0x55ea50ad050d] \n[0x55ea50acdefd] \n[0x1530529d4d90] \n[0x1530529d4e40] __libc_start_main\n[0x55ea50acf7f5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble closestPair(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 2) return 0.0;\n\n    Kokkos::View<double*> distances(\"distances\", n * (n - 1) / 2);\n    Kokkos::parallel_for(\"compute_distances\", Kokkos::RangePolicy<>(0, n * (n - 1) / 2), KOKKOS_LAMBDA(const int idx) {\n        int k = 0;\n        for (int i = 0; i < n - 1; ++i) {\n            for (int j = i + 1; j < n; ++j) {\n                if (k == idx) {\n                    double dx = points(i).x - points(j).x;\n                    double dy = points(i).y - points(j).y;\n                    distances(idx) = sqrt(dx * dx + dy * dy);\n                    return;\n                }\n                ++k;\n            }\n        }\n    });\n\n    double min_distance = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_distance\", Kokkos::RangePolicy<>(0, distances.extent(0)),\n                            KOKKOS_LAMBDA(const int i, double &local_min) {\n                                if (distances(i) < local_min) {\n                                    local_min = distances(i);\n                                }\n                            }, Kokkos::Min<double>(min_distance));\n\n    return min_distance;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/13_geometry_closest_pair_2d/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpcmi5e0sq' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55c6abbcfb09] \n[0x55c6abbac170] \n[0x55c6abb964cc] \n[0x55c6abb9e2d0] \n[0x55c6abb9b1c2] \n[0x55c6abb9ed68] \n[0x55c6abb9bf4f] \n[0x55c6abb933be] \n[0x55c6abb9354d] \n[0x55c6abb90f0d] \n[0x146b331b4d90] \n[0x146b331b4e40] __libc_start_main\n[0x55c6abb92805] \n",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "13_geometry_closest_pair_2d",
+        "parallelism_model": "serial",
+        "prompt": "struct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the distance between the closest two points in the vector points.\n   Example: \n\n   input: [{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}]\n   output: 1.41421\n*/\ndouble closestPair(std::vector<Point> const& points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 1024,
+        "outputs": [
+            "\ndouble closestPair(std::vector<Point> const& points) {\n    if (points.size() < 2) return 0.0;\n\n    auto compareX = [](const Point& a, const Point& b) { return a.x < b.x; };\n    auto compareY = [](const Point& a, const Point& b) { return a.y < b.y; };\n\n    std::vector<Point> sortedPoints(points);\n    std::sort(sortedPoints.begin(), sortedPoints.end(), compareX);\n\n    std::function<double(int, int)> closestUtil = [&](int left, int right) -> double {\n        if (right - left <= 3) {\n            double minDist = std::numeric_limits<double>::infinity();\n            for (int i = left; i < right; ++i) {\n                for (int j = i + 1; j < right; ++j) {\n                    minDist = std::min(minDist, distance(sortedPoints[i], sortedPoints[j]));\n                }\n            }\n            return minDist;\n        }\n\n        int mid = left + (right - left) / 2;\n        double dl = closestUtil(left, mid);\n        double dr = closestUtil(mid, right);\n        double d = std::min(dl, dr);\n\n        std::vector<Point> strip;\n        for (int i = left; i < right; ++i) {\n            if (std::abs(sortedPoints[i].x - sortedPoints[mid].x) < d) {\n                strip.push_back(sortedPoints[i]);\n            }\n        }\n\n        std::sort(strip.begin(), strip.end(), compareY);\n\n        for (size_t i = 0; i < strip.size(); ++i) {\n            for (size_t j = i + 1; j < strip.size() && (strip[j].y - strip[i].y) < d; ++j) {\n                d = std::min(d, distance(strip[i], strip[j]));\n            }\n        }\n\n        return d;\n    };\n\n    return closestUtil(0, sortedPoints.size());\n}\n",
+            "\ndouble closestPair(std::vector<Point> const& points) {\n    if (points.size() < 2) return 0.0;\n\n    auto compareX = [](const Point& a, const Point& b) { return a.x < b.x; };\n    auto compareY = [](const Point& a, const Point& b) { return a.y < b.y; };\n\n    std::vector<Point> sortedPoints = points;\n    std::sort(sortedPoints.begin(), sortedPoints.end(), compareX);\n\n    std::function<double(int, int)> closestUtil = [&](int left, int right) -> double {\n        if (right - left <= 3) {\n            double minDist = std::numeric_limits<double>::infinity();\n            for (int i = left; i < right; ++i) {\n                for (int j = i + 1; j < right; ++j) {\n                    minDist = std::min(minDist, distance(sortedPoints[i], sortedPoints[j]));\n                }\n            }\n            return minDist;\n        }\n\n        int mid = left + (right - left) / 2;\n        double dl = closestUtil(left, mid);\n        double dr = closestUtil(mid, right);\n        double d = std::min(dl, dr);\n\n        std::vector<Point> strip;\n        for (int i = left; i < right; ++i) {\n            if (std::abs(sortedPoints[i].x - sortedPoints[mid].x) < d) {\n                strip.push_back(sortedPoints[i]);\n            }\n        }\n\n        std::sort(strip.begin(), strip.end(), compareY);\n\n        for (size_t i = 0; i < strip.size(); ++i) {\n            for (size_t j = i + 1; j < strip.size() && (strip[j].y - strip[i].y) < d; ++j) {\n                d = std::min(d, distance(strip[i], strip[j]));\n            }\n        }\n\n        return d;\n    };\n\n    return closestUtil(0, sortedPoints.size());\n}\n",
+            "\ndouble closestPair(std::vector<Point> const& points) {\n    if (points.size() < 2) return 0.0;\n\n    auto compareX = [](const Point& a, const Point& b) { return a.x < b.x; };\n    auto compareY = [](const Point& a, const Point& b) { return a.y < b.y; };\n\n    std::vector<Point> sortedPoints = points;\n    std::sort(sortedPoints.begin(), sortedPoints.end(), compareX);\n\n    return closestPairRecursive(sortedPoints, 0, sortedPoints.size(), compareY);\n}\n\ndouble closestPairRecursive(std::vector<Point>& points, int left, int right, auto& compareY) {\n    if (right - left <= 3) {\n        double minDist = std::numeric_limits<double>::infinity();\n        for (int i = left; i < right; ++i) {\n            for (int j = i + 1; j < right; ++j) {\n                minDist = std::min(minDist, distance(points[i], points[j]));\n            }\n        }\n        std::sort(points.begin() + left, points.begin() + right, compareY);\n        return minDist;\n    }\n\n    int mid = left + (right - left) / 2;\n    Point midPoint = points[mid];\n\n    double dl = closestPairRecursive(points, left, mid, compareY);\n    double dr = closestPairRecursive(points, mid, right, compareY);\n    double d = std::min(dl, dr);\n\n    std::vector<Point> strip;\n    for (int i = left; i < right; ++i) {\n        if (std::abs(points[i].x - midPoint.x) < d) {\n            strip.push_back(points[i]);\n        }\n    }\n\n    std::sort(strip.begin(), strip.end(), compareY);\n\n    double minStripDist = std::numeric_limits<double>::infinity();\n    for (size_t i = 0; i < strip.size(); ++i) {\n        for (size_t j = i + 1; j < strip.size() && (strip[j].y - strip[i].y) < d; ++j) {\n            minStripDist = std::min(minStripDist, distance(strip[i], strip[j]));\n        }\n    }\n\n    return std::min(d, minStripDist);\n}\n",
+            "\ndouble closestPair(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 2) return 0.0;\n\n    auto compareX = [](const Point& a, const Point& b) { return a.x < b.x; };\n    auto compareY = [](const Point& a, const Point& b) { return a.y < b.y; };\n\n    std::vector<Point> sortedPoints = points;\n    std::sort(sortedPoints.begin(), sortedPoints.end(), compareX);\n\n    std::function<double(int, int)> closestUtil = [&](int left, int right) -> double {\n        if (right - left <= 3) {\n            double minDist = std::numeric_limits<double>::infinity();\n            for (int i = left; i < right; ++i) {\n                for (int j = i + 1; j < right; ++j) {\n                    minDist = std::min(minDist, distance(sortedPoints[i], sortedPoints[j]));\n                }\n            }\n            return minDist;\n        }\n\n        int mid = left + (right - left) / 2;\n        double dl = closestUtil(left, mid);\n        double dr = closestUtil(mid, right);\n        double d = std::min(dl, dr);\n\n        std::vector<Point> strip;\n        for (int i = left; i < right; ++i) {\n            if (std::abs(sortedPoints[i].x - sortedPoints[mid].x) < d) {\n                strip.push_back(sortedPoints[i]);\n            }\n        }\n\n        std::sort(strip.begin(), strip.end(), compareY);\n\n        double minStripDist = d;\n        for (size_t i = 0; i < strip.size(); ++i) {\n            for (size_t j = i + 1; j < strip.size() && (strip[j].y - strip[i].y) < minStripDist; ++j) {\n                minStripDist = std::min(minStripDist, distance(strip[i], strip[j]));\n            }\n        }\n\n        return std::min(d, minStripDist);\n    };\n\n    return closestUtil(0, n);\n}\n",
+            "\ndouble closestPair(std::vector<Point> const& points) {\n    if (points.size() < 2) return 0.0;\n\n    auto compareX = [](const Point& a, const Point& b) { return a.x < b.x; };\n    auto compareY = [](const Point& a, const Point& b) { return a.y < b.y; };\n\n    std::vector<Point> sortedPoints = points;\n    std::sort(sortedPoints.begin(), sortedPoints.end(), compareX);\n\n    return closestPairRecursive(sortedPoints, 0, sortedPoints.size(), compareY);\n}\n\ndouble closestPairRecursive(std::vector<Point>& points, int left, int right, auto& compareY) {\n    if (right - left <= 3) {\n        double minDist = std::numeric_limits<double>::infinity();\n        for (int i = left; i < right; ++i) {\n            for (int j = i + 1; j < right; ++j) {\n                minDist = std::min(minDist, distance(points[i], points[j]));\n            }\n        }\n        std::sort(points.begin() + left, points.begin() + right, compareY);\n        return minDist;\n    }\n\n    int mid = left + (right - left) / 2;\n    Point midPoint = points[mid];\n\n    double dl = closestPairRecursive(points, left, mid, compareY);\n    double dr = closestPairRecursive(points, mid, right, compareY);\n\n    double d = std::min(dl, dr);\n\n    std::vector<Point> strip;\n    for (int i = left; i < right; ++i) {\n        if (std::abs(points[i].x - midPoint.x) < d) {\n            strip.push_back(points[i]);\n        }\n    }\n\n    std::sort(strip.begin(), strip.end(), compareY);\n\n    double minStripDist = std::numeric_limits<double>::infinity();\n    for (size_t i = 0; i < strip.size(); ++i) {\n        for (size_t j = i + 1; j < strip.size() && (strip[j].y - strip[i].y) < d; ++j) {\n            minStripDist = std::min(minStripDist, distance(strip[i], strip[j]));\n        }\n    }\n\n    return std::min(d, minStripDist);\n}\n"
+        ]
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "11_geometry_convex_hull_perimeter",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the perimeter of the smallest convex polygon that contains all the points in the vector points.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n\n   input: [{0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}]\n   output: 13.4477\n*/\ndouble convexHullPerimeter(Kokkos::View<const Point*> &points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 1024,
+        "outputs": [
+            {
+                "generated_output": "\ndouble convexHullPerimeter(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0; // Convex hull is not possible with less than 3 points\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++) {\n        if (points(i).x < points(l).x) {\n            l = i;\n        }\n    }\n\n    // To store the convex hull points\n    std::vector<Point> hull;\n\n    // Start from leftmost point, keep moving counterclockwise\n    // until we reach the start point again\n    int p = l, q;\n    do {\n        // Add current point to result\n        hull.push_back(points(p));\n\n        // Search for a point 'q' such that orientation(p, x, q) is counterclockwise\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            // If i is more counterclockwise than current q, then update q\n            double crossProduct = (points(i).y - points(p).y) * (points(q).x - points(p).x) -\n                                  (points(i).x - points(p).x) * (points(q).y - points(p).y);\n            if (crossProduct > 0) {\n                q = i;\n            }\n        }\n\n        // Now q is the most counterclockwise with respect to p\n        // Set p as q for next iteration, so that q is added to result 'hull'\n        p = q;\n\n    } while (p != l); // While we don't come to the first point\n\n    // Calculate the perimeter of the convex hull\n    double perimeter = 0.0;\n    Kokkos::parallel_reduce(hull.size(), KOKKOS_LAMBDA(const int i, double &local_sum) {\n        int next = (i + 1) % hull.size();\n        local_sum += distance(hull[i], hull[next]);\n    }, perimeter);\n\n    return perimeter;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/11_geometry_convex_hull_perimeter/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp0nuo2gd6' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmp0nuo2gd6/generated-code.hpp(62): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::size() const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n/tmp/tmp0nuo2gd6/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmp0nuo2gd6/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmp0nuo2gd6/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"distance(const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmp0nuo2gd6/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::vector(const ::std::vector<    ::Point, ::std::allocator<    ::Point> > &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::[lambda(int, double &) (instance 1)]\") is not allowed\n\n/tmp/tmp0nuo2gd6/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::~vector()\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::~[lambda(int, double &) (instance 1)]\") is not allowed\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x564930a48a49] \n[0x564930a250b0] \n[0x564930a0fd7c] \n[0x564930a19540] \n[0x564930a16dc2] \n[0x564930a17888] \n[0x564930a151ef] \n[0x564930a0c3ce] \n[0x564930a0c55d] \n[0x564930a09e9d] \n[0x150b735d4d90] \n[0x150b735d4e40] __libc_start_main\n[0x564930a0b795] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble convexHullPerimeter(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0;\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++) {\n        if (points(i).x < points(l).x) {\n            l = i;\n        }\n    }\n\n    // To store the convex hull points\n    std::vector<int> hull;\n\n    // Start from leftmost point, keep moving counterclockwise\n    // until reach the start point again. This is the main loop.\n    int p = l, q;\n    do {\n        // Add current point to result\n        hull.push_back(p);\n\n        // Search for a point 'q' such that orientation(p, x, q) is\n        // counterclockwise for all points 'x'. The idea is to keep track of last visited most counterclockwise point in q.\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            // If i is more counterclockwise than current q, then update q\n            double cross = (points(i).y - points(p).y) * (points(q).x - points(p).x) -\n                           (points(i).x - points(p).x) * (points(q).y - points(p).y);\n            if (cross > 0) {\n                q = i;\n            }\n        }\n\n        // Now q is the most counterclockwise with respect to p\n        // Set p as q for next iteration, so that q is added to result 'hull'\n        p = q;\n\n    } while (p != l);  // While we don't come to first point\n\n    // Calculate the perimeter of the convex hull\n    double perimeter = 0.0;\n    Kokkos::parallel_reduce(hull.size(), KOKKOS_LAMBDA(const int i, double &local_sum) {\n        int j = (i + 1) % hull.size();\n        local_sum += distance(points(hull[i]), points(hull[j]));\n    }, perimeter);\n\n    return perimeter;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/11_geometry_convex_hull_perimeter/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp31fubc_g' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmp31fubc_g/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<int, ::std::allocator<int> > ::size() const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n/tmp/tmp31fubc_g/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<int, ::std::allocator<int> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmp31fubc_g/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<int, ::std::allocator<int> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmp31fubc_g/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"distance(const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmp31fubc_g/generated-code.hpp(65): warning #20011-D: calling a __host__ function(\"std::vector<int, ::std::allocator<int> > ::vector(const ::std::vector<int, ::std::allocator<int> > &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::[lambda(int, double &) (instance 1)]\") is not allowed\n\n/tmp/tmp31fubc_g/generated-code.hpp(65): warning #20011-D: calling a __host__ function(\"std::vector<int, ::std::allocator<int> > ::~vector()\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::~[lambda(int, double &) (instance 1)]\") is not allowed\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x563a34791fd9] \n[0x563a3476e7c0] \n[0x563a34757e9c] \n[0x563a347622c0] \n[0x563a3475f652] \n[0x563a347603c8] \n[0x563a3475d80f] \n[0x563a3475442e] \n[0x563a347545bd] \n[0x563a34751ead] \n[0x1545aa2edd90] \n[0x1545aa2ede40] __libc_start_main\n[0x563a347537a5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble convexHullPerimeter(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0;\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++) {\n        if (points(i).x < points(l).x) {\n            l = i;\n        }\n    }\n\n    // To store the convex hull points\n    std::vector<Point> hull;\n\n    // Start from leftmost point, keep moving counterclockwise\n    // until reach the start point again\n    int p = l, q;\n    do {\n        // Add current point to result\n        hull.push_back(points(p));\n\n        // Search for a point 'q' such that orientation(p, x, q) is counterclockwise\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            // If i is more counterclockwise than current q, then update q\n            double cross = (points(i).y - points(p).y) * (points(q).x - points(p).x) -\n                           (points(i).x - points(p).x) * (points(q).y - points(p).y);\n            if (cross > 0) {\n                q = i;\n            }\n        }\n\n        // Now q is the most counterclockwise with respect to p\n        // Set p as q for next iteration, so that q is added to result 'hull'\n        p = q;\n\n    } while (p != l);  // While we don't come to first point\n\n    // Calculate the perimeter of the convex hull\n    double perimeter = 0.0;\n    Kokkos::parallel_reduce(hull.size(), KOKKOS_LAMBDA(const int i, double& local_sum) {\n        int next = (i + 1) % hull.size();\n        local_sum += distance(hull[i], hull[next]);\n    }, perimeter);\n\n    return perimeter;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/11_geometry_convex_hull_perimeter/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpx827n6pz' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmpx827n6pz/generated-code.hpp(62): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::size() const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n/tmp/tmpx827n6pz/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmpx827n6pz/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmpx827n6pz/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"distance(const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmpx827n6pz/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::vector(const ::std::vector<    ::Point, ::std::allocator<    ::Point> > &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::[lambda(int, double &) (instance 1)]\") is not allowed\n\n/tmp/tmpx827n6pz/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::~vector()\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::~[lambda(int, double &) (instance 1)]\") is not allowed\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x558be0b66a49] \n[0x558be0b430b0] \n[0x558be0b2dd7c] \n[0x558be0b37540] \n[0x558be0b34dc2] \n[0x558be0b35888] \n[0x558be0b331ef] \n[0x558be0b2a3ce] \n[0x558be0b2a55d] \n[0x558be0b27e9d] \n[0x1500219d4d90] \n[0x1500219d4e40] __libc_start_main\n[0x558be0b29795] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble convexHullPerimeter(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0;\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++) {\n        if (points(i).x < points(l).x) {\n            l = i;\n        }\n    }\n\n    // To store the convex hull points\n    std::vector<Point> hull;\n\n    // Start from leftmost point, keep moving counterclockwise\n    // until we reach the start point again. This is the Jarvis March algorithm.\n    int p = l, q;\n    do {\n        // Add current point to result\n        hull.push_back(points(p));\n\n        // Search for a point 'q' such that orientation(p, x, q) is counterclockwise\n        // for all points 'x'. The idea is to keep track of last visited most\n        // counterclockwise point in q. If any point 'i' is more counterclockwise\n        // than q, then update q.\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            // If i is more counterclockwise than current q, then update q\n            double cross = (points(i).y - points(p).y) * (points(q).x - points(p).x) -\n                           (points(i).x - points(p).x) * (points(q).y - points(p).y);\n            if (cross > 0) {\n                q = i;\n            }\n        }\n\n        // Now q is the most counterclockwise with respect to p\n        // Set p as q for next iteration, so that q is added to result 'hull'\n        p = q;\n\n    } while (p != l);  // While we don't come to first point\n\n    // Calculate the perimeter of the convex hull\n    double perimeter = 0.0;\n    for (size_t i = 0; i < hull.size(); i++) {\n        perimeter += distance(hull[i], hull[(i + 1) % hull.size()]);\n    }\n\n    return perimeter;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/11_geometry_convex_hull_perimeter/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpl9tyge_1' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x5574ffe25619] \n[0x5574ffe02480] \n[0x5574ffdf412c] \n[0x5574ffdfc400] \n[0x5574ffdf9ff2] \n[0x5574ffdfa918] \n[0x5574ffdf86ff] \n[0x5574ffdf12be] \n[0x5574ffdf144d] \n[0x5574ffdeee5d] \n[0x14cb6d9d4d90] \n[0x14cb6d9d4e40] __libc_start_main\n[0x5574ffdf0755] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble convexHullPerimeter(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0;\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++) {\n        if (points(i).x < points(l).x) {\n            l = i;\n        }\n    }\n\n    // To store the convex hull points\n    std::vector<Point> hull;\n\n    // Start from leftmost point, keep moving counterclockwise\n    // until we reach the start point again\n    int p = l, q;\n    do {\n        // Add current point to result\n        hull.push_back(points(p));\n\n        // Search for a point 'q' such that orientation(p, x, q) is counterclockwise\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            // If i is more counterclockwise than current q, then update q\n            double cross = (points(i).y - points(p).y) * (points(q).x - points(p).x) -\n                           (points(i).x - points(p).x) * (points(q).y - points(p).y);\n            if (cross > 0) {\n                q = i;\n            }\n        }\n\n        // Now q is the most counterclockwise with respect to p\n        // Set p as q for next iteration, so that q is added to result 'hull'\n        p = q;\n\n    } while (p != l); // While we don't come to first point\n\n    // Calculate the perimeter of the convex hull\n    double perimeter = 0.0;\n    Kokkos::parallel_reduce(hull.size(), KOKKOS_LAMBDA(const int i, double& local_sum) {\n        int next = (i + 1) % hull.size();\n        local_sum += distance(hull[i], hull[next]);\n    }, perimeter);\n\n    return perimeter;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/11_geometry_convex_hull_perimeter/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmptzv0nnhc' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmptzv0nnhc/generated-code.hpp(62): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::size() const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n/tmp/tmptzv0nnhc/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmptzv0nnhc/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::operator [](unsigned long) const\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmptzv0nnhc/generated-code.hpp(63): warning #20011-D: calling a __host__ function(\"distance(const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::operator () const\") is not allowed\n\n/tmp/tmptzv0nnhc/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::vector(const ::std::vector<    ::Point, ::std::allocator<    ::Point> > &)\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::[lambda(int, double &) (instance 1)]\") is not allowed\n\n/tmp/tmptzv0nnhc/generated-code.hpp(64): warning #20011-D: calling a __host__ function(\"std::vector<    ::Point, ::std::allocator<    ::Point> > ::~vector()\") from a __host__ __device__ function(\"convexHullPerimeter( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int, double &) (instance 1)]::~[lambda(int, double &) (instance 1)]\") is not allowed\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x555b4a2ffa49] \n[0x555b4a2dc0b0] \n[0x555b4a2c6d7c] \n[0x555b4a2d0540] \n[0x555b4a2cddc2] \n[0x555b4a2ce888] \n[0x555b4a2cc1ef] \n[0x555b4a2c33ce] \n[0x555b4a2c355d] \n[0x555b4a2c0e9d] \n[0x15141118ad90] \n[0x15141118ae40] __libc_start_main\n[0x555b4a2c2795] \n",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "11_geometry_convex_hull_perimeter",
+        "parallelism_model": "serial",
+        "prompt": "struct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the perimeter of the smallest convex polygon that contains all the points in the vector points.\n   Example:\n\n   input: [{0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}]\n   output: 13.4477\n*/\ndouble convexHullPerimeter(std::vector<Point> const& points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 1024,
+        "outputs": [
+            "\n#include <vector>\n#include <algorithm>\n#include <cmath>\n\nstruct Point {\n    double x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n return std::sqrt(std::pow(p2.x - p1.x, 2) + std::pow(p2.y - p1.y, 2));\n}\n\nint orientation(Point const& p, Point const& q, Point const& r) {\n    double val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);\n    if (val == 0) return 0;  // collinear\n    return (val > 0) ? 1 : 2; // clock or counterclock wise\n}\n\ndouble convexHullPerimeter(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0;\n\n    std::vector<Point> hull;\n\n    int l = 0;\n    for (int i = 1; i < n; i++)\n        if (points[i].x < points[l].x)\n            l = i;\n\n    int p = l, q;\n    do {\n        hull.push_back(points[p]);\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            if (orientation(points[p], points[i], points[q]) == 2)\n                q = i;\n        }\n        p = q;\n    } while (p != l);\n\n    double perimeter = 0.0;\n    for (size_t i = 0; i < hull.size(); i++) {\n        perimeter += distance(hull[i], hull[(i + 1) % hull.size()]);\n    }\n\n    return perimeter;\n}\n",
+            "\n#include <vector>\n#include <cmath>\n#include <algorithm>\n\nstruct Point {\n    double x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n    return std::sqrt(std::pow(p2.x - p1.x, 2) + std::pow(p2.y - p1.y, 2));\n}\n\nint orientation(Point const& p, Point const& q, Point const& r) {\n    double val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);\n    if (val == 0) return 0; // collinear\n    return (val > 0) ? 1 : 2; // clock or counterclock wise\n}\n\ndouble convexHullPerimeter(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0;\n\n    std::vector<Point> hull;\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++)\n        if (points[i].x < points[l].x)\n            l = i;\n\n    int p = l, q;\n    do {\n        hull.push_back(points[p]);\n\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            if (orientation(points[p], points[i], points[q]) == 2)\n                q = i;\n        }\n\n        p = q;\n\n    } while (p != l);\n\n    double perimeter = 0.0;\n    for (size_t i = 0; i < hull.size(); i++) {\n        perimeter += distance(hull[i], hull[(i + 1) % hull.size()]);\n    }\n\n    return perimeter;\n}\n",
+            "\n#include <vector>\n#include <algorithm>\n#include <cmath>\n\nstruct Point {\n    double x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n    return std::sqrt(std::pow(p2.x - p1.x, 2) + std::pow(p2.y - p1.y, 2));\n}\n\nint orientation(Point const& p, Point const& q, Point const& r) {\n    double val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);\n    if (val == 0) return 0; // collinear\n    return (val > 0) ? 1 : 2; // clock or counterclock wise\n}\n\ndouble convexHullPerimeter(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0;\n\n    std::vector<Point> hull;\n\n    // Find the leftmost point\n    int l = 0;\n    for (int i = 1; i < n; i++)\n        if (points[i].x < points[l].x)\n            l = i;\n\n    int p = l, q;\n    do {\n        hull.push_back(points[p]);\n\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            if (orientation(points[p], points[i], points[q]) == 2)\n                q = i;\n        }\n\n        p = q;\n\n    } while (p != l);\n\n    double perimeter = 0.0;\n    for (size_t i = 0; i < hull.size(); i++) {\n        perimeter += distance(hull[i], hull[(i + 1) % hull.size()]);\n    }\n\n    return perimeter;\n}\n",
+            "\n#include <vector>\n#include <algorithm>\n#include <cmath>\n\nstruct Point {\n    double x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n    return std::sqrt(std::pow(p2.x - p1.x, 2) + std::pow(p2.y - p1.y, 2));\n}\n\nint orientation(Point const& p, Point const& q, Point const& r) {\n    double val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);\n    if (val == 0) return 0; // collinear\n    return (val > 0) ? 1 : 2; // clock or counterclock wise\n}\n\ndouble convexHullPerimeter(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0;\n\n    std::vector<Point> hull;\n\n    int l = 0;\n    for (int i = 1; i < n; i++)\n        if (points[i].x < points[l].x)\n            l = i;\n\n    int p = l, q;\n    do {\n        hull.push_back(points[p]);\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            if (orientation(points[p], points[i], points[q]) == 2)\n                q = i;\n        }\n        p = q;\n    } while (p != l);\n\n    double perimeter = 0.0;\n    for (size_t i = 0; i < hull.size(); i++) {\n        perimeter += distance(hull[i], hull[(i + 1) % hull.size()]);\n    }\n\n    return perimeter;\n}\n",
+            "\n#include <vector>\n#include <cmath>\n#include <algorithm>\n\nstruct Point {\n    double x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n    return std::sqrt(std::pow(p2.x - p1.x, 2) + std::pow(p2.y - p1.y, 2));\n}\n\nint orientation(Point const& p, Point const& q, Point const& r) {\n    double val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);\n    if (val == 0) return 0; // collinear\n    return (val > 0) ? 1 : 2; // clock or counterclock wise\n}\n\ndouble convexHullPerimeter(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0;\n\n    std::vector<Point> hull;\n\n    int l = 0;\n    for (int i = 1; i < n; i++) {\n        if (points[i].x < points[l].x) {\n            l = i;\n        }\n    }\n\n    int p = l, q;\n    do {\n        hull.push_back(points[p]);\n        q = (p + 1) % n;\n        for (int i = 0; i < n; i++) {\n            if (orientation(points[p], points[i], points[q]) == 2) {\n                q = i;\n            }\n        }\n        p = q;\n    } while (p != l);\n\n    double perimeter = 0.0;\n    for (size_t i = 0; i < hull.size(); i++) {\n        perimeter += distance(hull[i], hull[(i + 1) % hull.size()]);\n    }\n\n    return perimeter;\n}\n"
+        ]
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "12_geometry_smallest_triangle",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Point {\n\tdouble x, y;\n};\n\ndouble triangleArea(Point const& A, Point const& B, Point const& C) {\n  return 0.5 * std::abs( A.x*(B.y-C.y) + B.x*(C.y-A.y) + C.x*(A.y-B.y) );\n}\n\n/* Return the area of the smallest triangle that can be formed by any 3 points.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n\n   input: [{0, 10}, {5, 5}, {1,0}, {-1, 1}, {-10, 0}]\n   output: 5.5\n*/\ndouble smallestArea(Kokkos::View<const Point*> &points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 1024,
+        "outputs": [
+            {
+                "generated_output": "\ndouble smallestArea(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0;\n\n    Kokkos::View<double*> areas(\"areas\", n * (n - 1) * (n - 2) / 6);\n    Kokkos::parallel_for(\"compute_areas\", Kokkos::RangePolicy<>(0, n * (n - 1) * (n - 2) / 6), KOKKOS_LAMBDA(int index) {\n        int count = 0;\n        for (int i = 0; i < n - 2; ++i) {\n            for (int j = i + 1; j < n - 1; ++j) {\n                for (int k = j + 1; k < n; ++k) {\n                    if (count == index) {\n                        areas(index) = triangleArea(points(i), points(j), points(k));\n                        return;\n                    }\n                    ++count;\n                }\n            }\n        }\n    });\n\n    double min_area = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_area\", n * (n - 1) * (n - 2) / 6, KOKKOS_LAMBDA(int i, double& local_min) {\n        if (areas(i) < local_min) {\n            local_min = areas(i);\n        }\n    }, Kokkos::Min<double>(min_area));\n\n    return min_area;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/12_geometry_smallest_triangle/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp6fdu4kx8' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmp6fdu4kx8/generated-code.hpp(31): warning #20011-D: calling a __host__ function(\"triangleArea(const     ::Point &, const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"smallestArea( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55b05b975819] \n[0x55b05b951e80] \n[0x55b05b93b4ac] \n[0x55b05b943620] \n[0x55b05b940772] \n[0x55b05b943af8] \n[0x55b05b940cbf] \n[0x55b05b93839e] \n[0x55b05b93852d] \n[0x55b05b935ecd] \n[0x14838cfb4d90] \n[0x14838cfb4e40] __libc_start_main\n[0x55b05b9377c5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble smallestArea(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    Kokkos::View<double*> areas(\"areas\", n * (n - 1) * (n - 2) / 6);\n    Kokkos::parallel_for(\"compute_areas\", Kokkos::RangePolicy<>(0, n * (n - 1) * (n - 2) / 6), KOKKOS_LAMBDA(const int index) {\n        int count = 0;\n        for (int i = 0; i < n - 2; ++i) {\n            for (int j = i + 1; j < n - 1; ++j) {\n                for (int k = j + 1; k < n; ++k) {\n                    if (count == index) {\n                        areas(index) = triangleArea(points(i), points(j), points(k));\n                        return;\n                    }\n                    ++count;\n                }\n            }\n        }\n    });\n\n    double min_area = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_area\", Kokkos::RangePolicy<>(0, areas.extent(0)), KOKKOS_LAMBDA(const int i, double& local_min) {\n        if (areas(i) > 0.0 && areas(i) < local_min) {\n            local_min = areas(i);\n        }\n    }, Kokkos::Min<double>(min_area));\n\n    return min_area;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/12_geometry_smallest_triangle/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmp_4cszs67' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmp_4cszs67/generated-code.hpp(31): warning #20011-D: calling a __host__ function(\"triangleArea(const     ::Point &, const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"smallestArea( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55c6fa8e0ad9] \n[0x55c6fa8bd140] \n[0x55c6fa8a74dc] \n[0x55c6fa8af910] \n[0x55c6fa8ac892] \n[0x55c6fa8afcd8] \n[0x55c6fa8acebf] \n[0x55c6fa8a43ce] \n[0x55c6fa8a455d] \n[0x55c6fa8a1ecd] \n[0x1473dfdd4d90] \n[0x1473dfdd4e40] __libc_start_main\n[0x55c6fa8a37c5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble smallestArea(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    Kokkos::View<double*> areas(\"areas\", n * (n - 1) * (n - 2) / 6);\n    Kokkos::parallel_for(\"compute_areas\", Kokkos::RangePolicy<>(0, n * (n - 1) * (n - 2) / 6), KOKKOS_LAMBDA(const int idx) {\n        int count = 0;\n        for (int i = 0; i < n - 2; ++i) {\n            for (int j = i + 1; j < n - 1; ++j) {\n                for (int k = j + 1; k < n; ++k) {\n                    if (count == idx) {\n                        areas(idx) = triangleArea(points(i), points(j), points(k));\n                        return;\n                    }\n                    count++;\n                }\n            }\n        }\n    });\n\n    double min_area = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_area\", Kokkos::RangePolicy<>(0, areas.extent(0)), KOKKOS_LAMBDA(const int i, double& local_min) {\n        if (areas(i) < local_min) {\n            local_min = areas(i);\n        }\n    }, Kokkos::Min<double>(min_area));\n\n    return min_area;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/12_geometry_smallest_triangle/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpesdsdqk2' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmpesdsdqk2/generated-code.hpp(31): warning #20011-D: calling a __host__ function(\"triangleArea(const     ::Point &, const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"smallestArea( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x56495a2aeac9] \n[0x56495a28b130] \n[0x56495a2754cc] \n[0x56495a27d900] \n[0x56495a27a882] \n[0x56495a27dcc8] \n[0x56495a27aeaf] \n[0x56495a2723be] \n[0x56495a27254d] \n[0x56495a26fecd] \n[0x14f7c656ad90] \n[0x14f7c656ae40] __libc_start_main\n[0x56495a2717c5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble smallestArea(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    Kokkos::View<double*> areas(\"areas\", n * (n - 1) * (n - 2) / 6);\n    Kokkos::parallel_for(\"compute_areas\", Kokkos::RangePolicy<>(0, n * (n - 1) * (n - 2) / 6), KOKKOS_LAMBDA(const int index) {\n        int count = 0;\n        for (int i = 0; i < n - 2; ++i) {\n            for (int j = i + 1; j < n - 1; ++j) {\n                for (int k = j + 1; k < n; ++k) {\n                    if (count == index) {\n                        areas(index) = triangleArea(points(i), points(j), points(k));\n                        return;\n                    }\n                    ++count;\n                }\n            }\n        }\n    });\n\n    double min_area = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_area\", Kokkos::RangePolicy<>(0, areas.extent(0)), KOKKOS_LAMBDA(const int i, double &local_min) {\n        if (areas(i) < local_min) {\n            local_min = areas(i);\n        }\n    }, Kokkos::Min<double>(min_area));\n\n    return min_area;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/12_geometry_smallest_triangle/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmph7r8b7vw' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmph7r8b7vw/generated-code.hpp(31): warning #20011-D: calling a __host__ function(\"triangleArea(const     ::Point &, const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"smallestArea( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55f2a55ffac9] \n[0x55f2a55dc130] \n[0x55f2a55c64cc] \n[0x55f2a55ce900] \n[0x55f2a55cb882] \n[0x55f2a55cecc8] \n[0x55f2a55cbeaf] \n[0x55f2a55c33be] \n[0x55f2a55c354d] \n[0x55f2a55c0ecd] \n[0x152a77dd4d90] \n[0x152a77dd4e40] __libc_start_main\n[0x55f2a55c27c5] \n",
+                "tle": false
+            },
+            {
+                "generated_output": "\ndouble smallestArea(Kokkos::View<const Point*> &points) {\n    int n = points.extent(0);\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    Kokkos::View<double*> areas(\"areas\", n * (n - 1) * (n - 2) / 6);\n    Kokkos::parallel_for(\"compute_areas\", Kokkos::RangePolicy<>(0, n * (n - 1) * (n - 2) / 6), KOKKOS_LAMBDA(const int index) {\n        int count = 0;\n        for (int i = 0; i < n - 2; ++i) {\n            for (int j = i + 1; j < n - 1; ++j) {\n                for (int k = j + 1; k < n; ++k) {\n                    if (count == index) {\n                        areas(index) = triangleArea(points(i), points(j), points(k));\n                        return;\n                    }\n                    ++count;\n                }\n            }\n        }\n    });\n\n    double min_area = std::numeric_limits<double>::max();\n    Kokkos::parallel_reduce(\"find_min_area\", n * (n - 1) * (n - 2) / 6, KOKKOS_LAMBDA(const int i, double &local_min) {\n        if (areas(i) < local_min) {\n            local_min = areas(i);\n        }\n    }, Kokkos::Min<double>(min_area));\n\n    return min_area;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": -6,
+                        "device_id": 0
+                    }
+                ],
+                "compile_stdout": "make: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3'\u3000\u306b\u5165\u308a\u307e\u3059\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u306b\u5165\u308a\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u304b\u3089\u51fa\u307e\u3059\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u306b\u5165\u308a\u307e\u3059\n[ 50%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/12_geometry_smallest_triangle/kokkos.cc.o\n[100%] Linking CXX executable a.out\nmake[2]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u304b\u3089\u51fa\u307e\u3059\n[100%] Built target a.out\nmake[1]: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u304b\u3089\u51fa\u307e\u3059\nmake: \u30c7\u30a3\u30ec\u30af\u30c8\u30ea '/tmp/tmpn3rszsx3' \u304b\u3089\u51fa\u307e\u3059\n",
+                "compile_stderr": "/tmp/tmpn3rszsx3/generated-code.hpp(31): warning #20011-D: calling a __host__ function(\"triangleArea(const     ::Point &, const     ::Point &, const     ::Point &)\") from a __host__ __device__ function(\"smallestArea( ::Kokkos::View<const     ::Point *  >  &)::[lambda(int) (instance 1)]::operator () const\") is not allowed\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n",
+                "run_stdout": "",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"points\")\nBacktrace:\n[0x55f991bd3819] \n[0x55f991bafe80] \n[0x55f991b994ac] \n[0x55f991ba1620] \n[0x55f991b9e772] \n[0x55f991ba1af8] \n[0x55f991b9ecbf] \n[0x55f991b9639e] \n[0x55f991b9652d] \n[0x55f991b93ecd] \n[0x154c3ebb4d90] \n[0x154c3ebb4e40] __libc_start_main\n[0x55f991b957c5] \n",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "12_geometry_smallest_triangle",
+        "parallelism_model": "serial",
+        "prompt": "struct Point {\n\tdouble x, y;\n};\n\ndouble triangleArea(Point const& A, Point const& B, Point const& C) {\n  return 0.5 * std::abs( A.x*(B.y-C.y) + B.x*(C.y-A.y) + C.x*(A.y-B.y) );\n}\n\n/* Return the area of the smallest triangle that can be formed by any 3 points.\n   Example:\n\n   input: [{0, 10}, {5, 5}, {1,0}, {-1, 1}, {-10, 0}]\n   output: 5.5\n*/\ndouble smallestArea(std::vector<Point> const& points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 1024,
+        "outputs": [
+            "\ndouble smallestArea(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    double minArea = std::numeric_limits<double>::max();\n\n    for (int i = 0; i < n - 2; ++i) {\n        for (int j = i + 1; j < n - 1; ++j) {\n            for (int k = j + 1; k < n; ++k) {\n                double area = triangleArea(points[i], points[j], points[k]);\n                if (area > 0) { // Consider only non-degenerate triangles\n                    minArea = std::min(minArea, area);\n                }\n            }\n        }\n    }\n\n    return minArea == std::numeric_limits<double>::max() ? 0.0 : minArea;\n}\n",
+            "\ndouble smallestArea(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    double minArea = std::numeric_limits<double>::max();\n\n    for (int i = 0; i < n - 2; ++i) {\n        for (int j = i + 1; j < n - 1; ++j) {\n            for (int k = j + 1; k < n; ++k) {\n                double area = triangleArea(points[i], points[j], points[k]);\n                if (area > 0) { // Consider only non-degenerate triangles\n                    minArea = std::min(minArea, area);\n                }\n            }\n        }\n    }\n\n    return minArea == std::numeric_limits<double>::max() ? 0.0 : minArea;\n}\n",
+            "\ndouble smallestArea(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    double minArea = std::numeric_limits<double>::max();\n\n    for (int i = 0; i < n - 2; ++i) {\n        for (int j = i + 1; j < n - 1; ++j) {\n            for (int k = j + 1; k < n; ++k) {\n                double area = triangleArea(points[i], points[j], points[k]);\n                if (area > 0) { // Only consider non-degenerate triangles\n                    minArea = std::min(minArea, area);\n                }\n            }\n        }\n    }\n\n    return (minArea == std::numeric_limits<double>::max()) ? 0.0 : minArea;\n}\n",
+            "\ndouble smallestArea(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    double minArea = std::numeric_limits<double>::max();\n\n    for (int i = 0; i < n - 2; ++i) {\n        for (int j = i + 1; j < n - 1; ++j) {\n            for (int k = j + 1; k < n; ++k) {\n                double area = triangleArea(points[i], points[j], points[k]);\n                if (area > 0) { // Consider only non-degenerate triangles\n                    minArea = std::min(minArea, area);\n                }\n            }\n        }\n    }\n\n    return minArea == std::numeric_limits<double>::max() ? 0.0 : minArea;\n}\n",
+            "\ndouble smallestArea(std::vector<Point> const& points) {\n    int n = points.size();\n    if (n < 3) return 0.0; // Not enough points to form a triangle\n\n    double minArea = std::numeric_limits<double>::max();\n\n    for (int i = 0; i < n - 2; ++i) {\n        for (int j = i + 1; j < n - 1; ++j) {\n            for (int k = j + 1; k < n; ++k) {\n                double area = triangleArea(points[i], points[j], points[k]);\n                if (area > 0) { // Consider only non-degenerate triangles\n                    minArea = std::min(minArea, area);\n                }\n            }\n        }\n    }\n\n    return minArea == std::numeric_limits<double>::max() ? 0.0 : minArea;\n}\n"
+        ]
+    }
+]

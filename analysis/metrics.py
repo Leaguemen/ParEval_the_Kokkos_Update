@@ -22,8 +22,11 @@ def get_args():
     return parser.parse_args()
 
 def get_correctness_df(df: pd.DataFrame) -> pd.DataFrame:
-    """ Group by name, parallelism_model, and output_idx, and set is_valid to true only if all rows in the group have is_valid = true.
-        Set it to false otherwise.
+    """ 
+    outputs a pandas dataframe
+    Group by name, parallelism_model, and output_idx, and set is_valid to true 
+    only if all rows in the group have is_valid = true.
+    Set it to false otherwise.
     """
     # group all the runs for this LLM output
     df = df.copy()
@@ -37,7 +40,6 @@ def get_correctness_df(df: pd.DataFrame) -> pd.DataFrame:
     
     # add problem_type column from df
     agg = agg.merge(df[["name", "problem_type"]].drop_duplicates(), on="name", how="left")
-
     return agg
 
 def nCr(n: int, r: int) -> int:

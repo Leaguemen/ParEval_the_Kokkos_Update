@@ -141,7 +141,12 @@ class CppDriverWrapper(DriverWrapper):
         super().__init__(**kwargs)
 
         self.build_configs = self.build_configs or COMPILER_SETTINGS
-        self.model_driver_file = os.path.join("cpp", "models", DRIVER_MAP[self.parallelism_model])
+        driver_path_object_resolve = DRIVER_MAP[self.parallelism_model]
+        if self.kokkos_build == "CUDA":
+            print("idi amin")
+            driver_path_object_resolve = "BREAKER"
+        self.model_driver_file = os.path.join("cpp", "models",driver_path_object_resolve)
+        print(self.model_driver_file)
 
     def write_source(self, content: str, fpath: PathLike) -> bool:
         """ Write the given c++ source to the given file. """
@@ -233,14 +238,15 @@ class CppDriverWrapper(DriverWrapper):
         launch_format = self.launch_configs["format"]
         launch_cmd = launch_format.format(exec_path=executable, args="", **run_config).strip()
         try:
+            # Added flush=True to ensure logs appear immediately in case of crash
+            print(f"Executing: {launch_cmd}") 
             run_process = run_command(launch_cmd, timeout=self.run_timeout, dry=self.dry)
         except subprocess.TimeoutExpired as e:
-            # modifyied
             # linuxのTLE 124に合わせる
             return RunOutput(124, str(e.stdout), f"[Timeout] {str(e.stderr)}", config=run_config)
         except UnicodeDecodeError as e:
             logging.warning(f"UnicodeDecodeError: {str(e)}\nRunnning command: {launch_cmd}")
-            return RunOutput(-1, "", f"UnicodeDecodeError: {str(e)}", config=run_config)
+            return RunOutput(-1, "", f"UnicodeDecodeError: {str(e)}", config=run_config)  
         return RunOutput(run_process.returncode, run_process.stdout, run_process.stderr, config=run_config)
 
     def test_single_output(self, prompt: str, output: str, test_driver_file: PathLike, problem_size: str,kokkos_build:str = "openMP") -> GeneratedTextResult:
@@ -277,6 +283,7 @@ class CppDriverWrapper(DriverWrapper):
                     if self.display_runs:
                         logging.debug(run_result.stderr)
                         logging.debug(run_result.stdout)
+                    #CUDA code went here
                     if self.early_exit_runs and (run_result.exit_code != 0 or not run_result.is_valid):
                         break
             else:

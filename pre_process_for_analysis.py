@@ -82,11 +82,14 @@ def create_files(df: pd.DataFrame, root_path: str, file_name: str):
     dir_name = os.path.join( root_path, "results/codes", model_name )
     os.makedirs( dir_name, exist_ok=True )
     codes_df = df.groupby(["problem_type","name", "output_idx"])["generated_output"].apply(lambda x: x.iloc[0]).reset_index(name="generated_output")
+    count = 1
     for _, row in codes_df.iterrows():
         problem_type = row["problem_type"]
         name = row["name"]
         output_idx = str(row["output_idx"]).zfill(6)
         generated_output = row["generated_output"]
+        if(isinstance(generated_output,float)): #ONLY TEMP FIX, sometimes the generated code is "" which is treated as falsy rather than string
+            generated_output = "//empty string error"
         dir_path = os.path.join(dir_name,problem_type, name, output_idx)
         os.makedirs(dir_path, exist_ok=True)
         file_path = os.path.join(dir_path, "generated-code.hpp")

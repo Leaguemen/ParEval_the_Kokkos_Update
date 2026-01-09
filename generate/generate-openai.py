@@ -7,16 +7,15 @@ from argparse import ArgumentParser
 import json
 import os
 import re
-import sys
 import time
+from dotenv import load_dotenv
 from typing import Optional
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from env import OPEN_API_KEY
 
 # tpl imports
 from tqdm import tqdm
 from openai import OpenAI
 
+load_dotenv()
 """ Prompt template: """
 #SYSTEM_TEMPLATE = """You are a helpful coding assistant.
 #You are helping a programmer write a C++ function. Write the body of the function and put it in a markdown code block.
@@ -38,10 +37,10 @@ PROMPT_TEMPLATE = """Complete the C++ function {function_name}.
 ```
 """
 
-
+#, choices=["gpt-4-1106-preview", "gpt-3.5-turbo-1106", "o1-preview-2024-09-12", "gpt-4o-2024-08-06","o3-2025-04-16","gpt-4.1-2025-04-14","gpt-4.5-preview-2025-02-27"]
 def get_args():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("-m", "--model", choices=["gpt-4-1106-preview", "gpt-3.5-turbo-1106", "o1-preview-2024-09-12", "gpt-4o-2024-08-06","o3-2025-04-16","gpt-4.1-2025-04-14","gpt-4.5-preview-2025-02-27"], required=True, help="The model to use.")
+    parser.add_argument("-m", "--model", required=True, help="The model to use.")
     parser.add_argument("-p", "--prompts", type=str, required=True, help="Path to prompts json")
     parser.add_argument("-o", "--output", type=str, required=True, help="Path to output json")
     parser.add_argument("--api-key", type=str, help="OpenAI API key. " +
@@ -55,9 +54,16 @@ def get_args():
     parser.add_argument("--overwrite", action="store_true", help="If provided, then overwrite outputs already in file.")
     parser.add_argument("--temperature", type=float, default=0.2, help="The temperature to use for sampling.")
     parser.add_argument("--top-p", type=float, default=0.95, help="The top p to use for sampling.")
-    parser.add_argument("--max-new-tokens", type=int, default=1024, help="The maximum number of tokens to generate.")
+    parser.add_argument("--max-new-tokens", type=int, default=128000, help="The maximum number of tokens to generate.")
     parser.add_argument("--num-samples-per-prompt", type=int, default=20, help="The number of samples to generate per prompt.")
-    parser.add_argument("--max-prompts", type=int, help="If provided, only execute the first N prompts from the prompts file.")
+    parser.add_argument(
+        "--reasoning-effort",
+        type=str,
+        default="none",
+        choices=["none", "low", "medium", "high", "xhigh"],
+        help="Reasoning effort for gpt-5/o-series models. "
+             "Note: for gpt-5.1/5.2, temperature/top_p are only supported with effort='none'."
+    )
     return parser.parse_args()
 
 
@@ -65,7 +71,7 @@ def get_env_var(name: str) -> str:
     """ Get an environment variable. """
     if name not in os.environ:
         raise ValueError(f"Environment variable {name} not set.")
-    return os.environ[name]
+    return os.environ.get(name)
 
 GPU_FUNCTION_NAME_PATTERN = re.compile(r"__global__ void ([a-zA-Z0-9_]+)\(")
 CPU_FUNCTION_NAME_PATTERN = re.compile(r"\s*[a-zA-Z_]+ ([a-zA-Z0-9_]+)\(")
@@ -147,6 +153,24 @@ def postprocess(prompt: str, output: str) -> str:
 
     return output
 
+def _supports_sampling_for_gpt5(reasoning_effort: str) -> bool:
+    # GPT-5.1/5.2: temperature/top_p only supported when reasoning effort is "none"
+    return reasoning_effort == "none"
+
+def _get_usage_total_tokens(obj) -> int:
+    # Best-effort across endpoints/SDK versions
+    usage = getattr(obj, "usage", None)
+    if usage is None:
+        return 0
+    # ChatCompletions: usage.total_tokens
+    if hasattr(usage, "total_tokens") and usage.total_tokens is not None:
+        return usage.total_tokens
+    # Responses: sometimes usage has input_tokens/output_tokens
+    it = getattr(usage, "input_tokens", 0) or 0
+    ot = getattr(usage, "output_tokens", 0) or 0
+    rt = getattr(usage, "reasoning_tokens", 0) or 0
+    return it + ot + rt
+
 def main():
     args = get_args()
 
@@ -154,13 +178,6 @@ def main():
     with open(args.prompts, 'r') as prompts_json:
         prompts = json.load(prompts_json)
 
-    original_prompt_count = len(prompts)
-    if args.max_prompts is not None:
-        prompts = prompts[:args.max_prompts]
-        print(f"Limited to first {len(prompts)} prompts out of {original_prompt_count} total prompts.")
-    else:
-        print(f"Processing all {len(prompts)} prompts.")
-        
     # read in outputs
     if not args.overwrite and os.path.exists(args.output):
         with open(args.output, 'r') as output_json:
@@ -184,8 +201,8 @@ def main():
         print(f"Copied {copy_count} existing outputs.")
 
     # get the keys
-    api_key = OPEN_API_KEY
-    organization = args.openai_organization
+    api_key = args.api_key or get_env_var("OPENAI_API_KEY")
+    organization = args.openai_organization or get_env_var("OPENAI_ORGANIZATION")
 
     # create the client
     client = OpenAI(api_key=api_key, organization=organization)
@@ -225,20 +242,43 @@ def main():
         prompt["max_new_tokens"] = args.max_new_tokens
 
         # generate the outputs
-        if args.model == "o1-preview-2024-09-12":
-            completion = client.chat.completions.create(
-                model=args.model,
-                messages=[
-                    {"role": "user", "content": SYSTEM_TEMPLATE+"\n"+prompt_text}
-                ],
-                max_completion_tokens=args.max_new_tokens,
-                #reasoning_effort="high",
-                #temperature=args.temperature,
-                #top_p=args.top_p,
-                stream=False,
-                n=args.num_samples_per_prompt
-            )
+        if args.model.startswith("gpt-5"):
+            # Responses API (recommended for GPT-5 family)
+            outputs = []
+            for _ in range(args.num_samples_per_prompt):
+                req = dict(
+                    model=args.model,
+                    instructions=SYSTEM_TEMPLATE,
+                    input=prompt_text,
+                    max_output_tokens=args.max_new_tokens,
+                    reasoning={"effort": args.reasoning_effort},
+                )
+
+                # Only include sampling knobs when allowed
+                if _supports_sampling_for_gpt5(args.reasoning_effort):
+                    req["temperature"] = args.temperature
+                    req["top_p"] = args.top_p
+
+                resp = client.responses.create(**req)
+
+                # The migration guide demonstrates reading text via response.output_text
+                # (Python SDK convenience property).
+                out_text = getattr(resp, "output_text", None)
+                if out_text is None:
+                    # Fallback (rare): if SDK returns a dict-like structure
+                    out_text = str(resp)
+
+                outputs.append(out_text)
+
+                # token accounting
+                token_counter += _get_usage_total_tokens(resp)
+                token_rate_counter += _get_usage_total_tokens(resp)
+
+            outputs = [postprocess(original_prompt, o) for o in outputs]
+            prompt["outputs"] = outputs
+
         else:
+            # Your existing chat.completions path for older models
             completion = client.chat.completions.create(
                 model=args.model,
                 messages=[
@@ -251,17 +291,12 @@ def main():
                 stream=False,
                 n=args.num_samples_per_prompt
             )
+            outputs = [c.message.content for c in completion.choices]
+            outputs = [postprocess(original_prompt, o) for o in outputs]
+            prompt["outputs"] = outputs
 
-        outputs = [c.message.content for c in completion.choices]
-        outputs = [postprocess(original_prompt, o) for o in outputs]
-        prompt["outputs"] = outputs
-
-        # update counters
-        request_counter += 1
-        request_rate_counter += 1
-        token_counter += completion.usage.total_tokens
-        token_rate_counter += completion.usage.total_tokens
-
+            token_counter += completion.usage.total_tokens
+            token_rate_counter += completion.usage.total_tokens
         # check if we should stop
         if MAX_REQUESTS is not None and request_counter >= MAX_REQUESTS:
             print(f"Stopping after {request_counter} requests.")
