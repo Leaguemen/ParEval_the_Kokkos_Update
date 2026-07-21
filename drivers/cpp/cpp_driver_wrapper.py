@@ -12,10 +12,10 @@ import subprocess
 import sys
 import tempfile
 
-# local imports
-sys.path.append("..")
-from drivers.driver_wrapper import DriverWrapper, BuildOutput, RunOutput, GeneratedTextResult
+# local imports\
 from util import run_command
+from driver_wrapper import DriverWrapper, BuildOutput, RunOutput, GeneratedTextResult
+
 
 """ Map parallelism models to driver files """
 DRIVER_MAP = {
@@ -38,6 +38,8 @@ COMPILER_SETTINGS = {
     "hip": {"CXX": "hipcc", "CXXFLAGS": "-std=c++20 -O3 -Xcompiler \"-std=c++17\" -Xcompiler \"-O3\" -Wno-unused-result"}
 }
 
+
+
 def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str = "(1<<20)",kokkos_build:str ="openMP"):
     """ Custom steps for the Kokkos programs, since they require cmake """
     print("using kokkos build: ",kokkos_build)
@@ -45,10 +47,7 @@ def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str 
     
     # 1. Define the Installation Root (where include/ and lib/ live)
     #    This corresponds to: ParEval-uec/tpl/kokkos/build
-    if kokkos_build =="CUDA":
-        kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "cudaKokkos"))
-    else: #fallback to openMP    
-        kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "kokkos", "build"))
+    kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "kokkos", "build"))
     # 2. Define the Config Directory (where KokkosConfig.cmake lives)
     #    We search for it to be sure.
     possible_config_dirs = [
@@ -143,10 +142,8 @@ class CppDriverWrapper(DriverWrapper):
         self.build_configs = self.build_configs or COMPILER_SETTINGS
         driver_path_object_resolve = DRIVER_MAP[self.parallelism_model]
         if self.kokkos_build == "CUDA":
-            print("idi amin")
             driver_path_object_resolve = "BREAKER"
         self.model_driver_file = os.path.join("cpp", "models",driver_path_object_resolve)
-        print(self.model_driver_file)
 
     def write_source(self, content: str, fpath: PathLike) -> bool:
         """ Write the given c++ source to the given file. """
@@ -235,7 +232,7 @@ class CppDriverWrapper(DriverWrapper):
 
     def run(self, executable: PathLike, **run_config) -> RunOutput:
         """ Run the given executable. """
-        launch_format = self.launch_configs["format"]
+        launch_format = self.launch_configs["format"] # in the launch config (a dictionary)
         launch_cmd = launch_format.format(exec_path=executable, args="", **run_config).strip()
         try:
             # Added flush=True to ensure logs appear immediately in case of crash

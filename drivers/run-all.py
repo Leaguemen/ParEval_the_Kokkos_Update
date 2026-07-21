@@ -27,20 +27,20 @@ LANGUAGE_DRIVERS = {
 
 def get_args():
     parser = ArgumentParser(description="Run all the generated code.")
-    parser.add_argument("input_json", type=str, help="Input JSON file containing the test cases.")
+    parser.add_argument("--input_json", type=str, help="Input JSON file containing the test cases.")
     parser.add_argument("-o", "--output", type=str, help="Output JSON file containing the results.")
     parser.add_argument("--scratch-dir", type=str, help="If provided, put scratch files here.")
     parser.add_argument("--driver-root", type=str, help="Where to look for the driver files, if not in cwd.")
-    parser.add_argument("--launch-configs", type=str, default="launch-configs.json", 
+    parser.add_argument("--launch-configs", type=str, default="configs/launch_configs/launch_config_build_test.json", 
         help="config for how to run samples.")
-    parser.add_argument("--build-configs", type=str, default="build-configs.json",
+    parser.add_argument("--build-configs", type=str, default="configs/build_configs/build_configs.json",
         help="config for how to build samples. If not provided, will use the default build settings for each model.")
-    parser.add_argument("--problem-sizes", type=str, default="problem-sizes.json", 
+    parser.add_argument("--problem-sizes", type=str, default="configs/problem_sizes/problem_sizes.json", 
         help="config for how to run samples.")
     parser.add_argument("--yes-to-all", action="store_true", help="If provided, automatically answer yes to all prompts.")
     parser.add_argument("--dry", action="store_true", help="Dry run. Do not actually run the code snippets.")
     parser.add_argument("--overwrite", action="store_true", help="If ouputs are already in DB for a given prompt, \
-        then overwrite them. Default behavior is to skip existing results.")
+        then overwrzite them. Default behavior is to skip existing results.")
     parser.add_argument("--hide-progress", action="store_true", help="If provided, do not show progress bar.")
     model_group = parser.add_mutually_exclusive_group()
     model_group.add_argument("--exclude-models", nargs="+", type=str, choices=["serial", "omp", "mpi", "mpi+omp", "kokkos", "cuda", "hip"], 
