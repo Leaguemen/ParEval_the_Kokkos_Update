@@ -1,0 +1,137 @@
+[
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "13_geometry_closest_pair_2d",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the distance between the closest two points in the vector points.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example: \n\n   input: [{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}]\n   output: 1.41421\n*/\ndouble closestPair(Kokkos::View<const Point*> &points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 128000,
+        "outputs": [
+            {
+                "generated_output": "\ndouble closestPair(Kokkos::View<const Point*> &points) {\n    const int N = static_cast<int>(points.extent(0));\n    if (N < 2) {\n        return 0.0;\n    }\n\n    double min_dist;\n    Kokkos::parallel_reduce(\n        \"closestPair\",\n        Kokkos::RangePolicy<>(0, N),\n        KOKKOS_LAMBDA(const int i, double& thread_min) {\n            double local_min = thread_min;\n            for (int j = i + 1; j < N; ++j) {\n                double dx = points(j).x - points(i).x;\n                double dy = points(j).y - points(i).y;\n                double d = sqrt(dx * dx + dy * dy);\n                if (d < local_min) {\n                    local_min = d;\n                }\n            }\n            if (local_min < thread_min) {\n                thread_min = local_min;\n            }\n        },\n        Kokkos::Min<double>(min_dist)\n    );\n\n    return min_dist;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0696753954,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0167070616,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0065883972,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval-uec/tpl/kokkos/build/lib/cmake/Kokkos\n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;SERIAL\n-- Enabled Kokkos devices: OPENMP;SERIAL\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpm0w6azc6\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/geometry/13_geometry_closest_pair_2d/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.01670706160000\nBestSequential: 0.06967539540000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00658839720000\nBestSequential: 0.07137077320000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "reduce",
+        "language": "cpp",
+        "name": "25_reduce_xor",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\n/* Return the logical XOR reduction of the vector of bools x.\n   Use Kokkos to reduce in parallel. Assume Kokkos is already initialized.\n   Example:\n\n   input: [false, false, false, true]\n   output: true\n*/\nbool reduceLogicalXOR(Kokkos::View<const bool*> const& x) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 128000,
+        "outputs": [
+            {
+                "generated_output": "\nbool reduceLogicalXOR(Kokkos::View<const bool*> const& x) {\n  using size_type = Kokkos::View<const bool*>::size_type;\n  const size_type n = x.extent(0);\n\n  int sum = 0;\n  Kokkos::parallel_reduce(\n      \"reduceLogicalXOR\",\n      Kokkos::RangePolicy<>(0, n),\n      KOKKOS_LAMBDA(const size_type i, int& local_sum) {\n        local_sum += x(i) ? 1 : 0;\n      },\n      sum);\n\n  return (sum % 2) == 1;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0039330084,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.000401309,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0004194756,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval-uec/tpl/kokkos/build/lib/cmake/Kokkos\n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;SERIAL\n-- Enabled Kokkos devices: OPENMP;SERIAL\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp5e943lwc\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/reduce/25_reduce_xor/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00040130900000\nBestSequential: 0.00393300840000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00041947560000\nBestSequential: 0.00399768740000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "histogram",
+        "language": "cpp",
+        "name": "20_histogram_pixel_histogram",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\n/* Count the number of pixels in image with each grayscale intensity.\n   The vector `image` is a grayscale image with values 0-255.\n   Store the results in `bins`.\n   Use Kokkos to count in parallel. Assume Kokkos has already been initialized.\n   Example:\n   \n   input: image=[2, 116, 201, 11, 92, 92, 201, 4, 2]\n   output: [0, 0, 2, 0, 1, ...]\n*/\n void pixelCounts(Kokkos::View<const int*> const& image, Kokkos::View<size_t[256]> &bins) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 128000,
+        "outputs": [
+            {
+                "generated_output": "\nvoid pixelCounts(Kokkos::View<const int*> const& image, Kokkos::View<size_t[256]> &bins) {\n  // Initialize bins to zero\n  Kokkos::parallel_for(\n      \"InitBins\",\n      256,\n      KOKKOS_LAMBDA(const int i) { bins(i) = 0; });\n\n  auto image_view = image;\n  auto bins_view  = bins;\n  const size_t n  = image.extent(0);\n\n  // Count pixels in parallel\n  Kokkos::parallel_for(\n      \"PixelCounts\",\n      Kokkos::RangePolicy<>(0, n),\n      KOKKOS_LAMBDA(const size_t i) {\n        int val = image_view(i);\n        if (val >= 0 && val < 256) {\n          Kokkos::atomic_fetch_add(&bins_view(val), size_t(1));\n        }\n      });\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0018845854,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0645763808,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0252843236,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval-uec/tpl/kokkos/build/lib/cmake/Kokkos\n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;SERIAL\n-- Enabled Kokkos devices: OPENMP;SERIAL\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp1p9hhnr7\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/benchmarks/histogram/20_histogram_pixel_histogram/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval-uec/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.06457638080000\nBestSequential: 0.00188458540000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.02528432360000\nBestSequential: 0.00242020980000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ]
+    }
+]
