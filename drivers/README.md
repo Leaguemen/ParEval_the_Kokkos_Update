@@ -12,6 +12,35 @@ cd cpp
 make
 ```
 
+Kokkos benchmarks are compiled from their model-driver source by `run-all.py`,
+so they do not depend on a precompiled `kokkos-driver.o`. The selected backend
+controls the Kokkos package, compiler, model driver, and launch configuration:
+
+| `--kokkos-build` | Kokkos package | Model driver |
+|---|---|---|
+| `openMP` | `tpl/kokkos/build` | `kokkos-driver.cc` |
+| `CUDA` | `tpl/cudaKokkos` | `kokkos-cuda-driver.cc` |
+
+The OpenMP build can be prepared with:
+
+```sh
+git submodule update --init tpl/kokkos
+cmake -S tpl/kokkos -B tpl/kokkos/build \
+    -DKokkos_ENABLE_OPENMP=ON \
+    -DKokkos_ENABLE_SERIAL=OFF \
+    -DCMAKE_BUILD_TYPE=Release
+cmake --build tpl/kokkos/build
+```
+
+Use `PAREVAL_KOKKOS_OPENMP_ROOT` or `PAREVAL_KOKKOS_CUDA_ROOT` to select an
+installed Kokkos package outside the repository. The chosen package must enable
+the requested backend, and that backend must be its default execution space.
+Every successful Kokkos run prints `KokkosDefaultExecutionSpace` so the result
+JSON records whether `RangePolicy<>` used `OpenMP` or `Cuda`.
+The bundled CUDA package also enables its OpenMP host backend, so an
+`Kokkos::OpenMP::initialize` affinity warning may still appear during a CUDA
+run; the default-execution-space line is the authoritative backend check.
+
 ## Running the prompts
 Given a prompt and output data set in `generated-outputs.json` you can run each
 of the generated outputs using the below command.

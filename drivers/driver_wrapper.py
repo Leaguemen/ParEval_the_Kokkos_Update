@@ -219,11 +219,10 @@ class DriverWrapper(ABC):
         self.validator = VALIDATORS[parallelism_model]
         self.scratch_dir = scratch_dir
         self.kokkos_build = kokkos_build
-        print("//////////////////////")
-        print(launch_configs)
-        print("////////////////////")
         launch_config_temp = parallelism_model
         if parallelism_model == "kokkos":
+            if kokkos_build not in ("openMP", "CUDA"):
+                raise ValueError("kokkos_build must be 'openMP' or 'CUDA'")
             if kokkos_build == "CUDA":
                 launch_config_temp = "kokkos-CUDA"
             else:

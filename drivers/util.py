@@ -1,10 +1,11 @@
 import json
 import logging
+import os
 from os import PathLike
 import shlex
 import subprocess
 from subprocess import CompletedProcess
-from typing import Optional
+from typing import Optional, Sequence, Union
 
 
 def all_equal(iterable) -> bool:
@@ -29,11 +30,14 @@ def mean(iterable) -> float:
         iterable = list(iterable)
     return sum(iterable) / len(iterable) if len(iterable) > 0 else 0
 
-def run_command(cmd: str, timeout: Optional[int] = None, dry: bool = False) -> CompletedProcess:
+Command = Union[str, Sequence[Union[str, PathLike]]]
+
+
+def run_command(cmd: Command, timeout: Optional[int] = None, dry: bool = False) -> CompletedProcess:
     """ Run the given command on the system and return the result """
     logging.debug(f"Running command: {cmd}")
     if dry:
         return CompletedProcess(args=cmd, returncode=0, stdout="", stderr="")
-    else:
-        cmd = shlex.split(cmd)
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+
+    argv = shlex.split(cmd) if isinstance(cmd, str) else [os.fspath(arg) for arg in cmd]
+    return subprocess.run(argv, capture_output=True, text=True, timeout=timeout)

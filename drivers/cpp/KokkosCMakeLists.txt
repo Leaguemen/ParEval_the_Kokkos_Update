@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.17)
 project(KokkosBenchmark)
 
 if (NOT DRIVER_PATH)
@@ -9,16 +9,35 @@ if (NOT DRIVER_SRC_FILE)
     message(FATAL_ERROR "DRIVER_SRC_FILE not set")
 endif()
 
-set(default_build_type "RelWithDebInfo")
-set(Kokkos_DIR ${DRIVER_PATH}/../tpl/kokkos/build)
+if (NOT KOKKOS_MODEL_DRIVER_SRC_FILE)
+    message(FATAL_ERROR "KOKKOS_MODEL_DRIVER_SRC_FILE not set")
+endif()
+
+if (NOT KOKKOS_EXPECTED_BACKEND)
+    message(FATAL_ERROR "KOKKOS_EXPECTED_BACKEND not set")
+endif()
+
+message(STATUS "Requested Kokkos backend: ${KOKKOS_EXPECTED_BACKEND}")
 message(STATUS "Kokkos_DIR: ${Kokkos_DIR}")
 find_package(Kokkos REQUIRED)
+
+if (NOT Kokkos_ENABLE_${KOKKOS_EXPECTED_BACKEND})
+    message(FATAL_ERROR
+        "The selected Kokkos package does not enable ${KOKKOS_EXPECTED_BACKEND}. "
+        "Enabled devices: ${Kokkos_DEVICES}")
+endif()
+
+message(STATUS "Enabled Kokkos devices: ${Kokkos_DEVICES}")
+message(STATUS "Kokkos model driver: ${KOKKOS_MODEL_DRIVER_SRC_FILE}")
+
 add_compile_definitions(USE_KOKKOS)
 add_compile_definitions(DRIVER_PROBLEM_SIZE=${DRIVER_PROBLEM_SIZE})
 
-add_executable(a.out ${DRIVER_PATH}/${DRIVER_SRC_FILE})
+add_executable(a.out
+    ${DRIVER_PATH}/${DRIVER_SRC_FILE}
+    ${DRIVER_PATH}/${KOKKOS_MODEL_DRIVER_SRC_FILE}
+)
 target_link_libraries(a.out Kokkos::kokkos)
-target_link_libraries(a.out ${DRIVER_PATH}/cpp/models/kokkos-driver.o)
 target_include_directories(a.out PRIVATE ${DRIVER_PATH}/cpp)
 target_include_directories(a.out PRIVATE ${DRIVER_PATH}/cpp/models)
 target_include_directories(a.out PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

@@ -15,8 +15,14 @@
 #include <cstdio>
 #include <cfloat>
 #include <string>
+#include <type_traits>
 
 #include <Kokkos_Core.hpp>
+
+static_assert(
+    std::is_same_v<Kokkos::DefaultExecutionSpace, Kokkos::OpenMP>,
+    "The OpenMP Kokkos driver requires OpenMP as the default execution space."
+);
 
 class Context;
 extern "C++" {
@@ -32,6 +38,7 @@ extern "C++" {
 
 int main(int argc, char **argv) {
     Kokkos::initialize(argc, argv);
+    std::printf("KokkosDefaultExecutionSpace: %s\n", Kokkos::DefaultExecutionSpace::name());
 
     /* initialize settings from arguments */
     if (argc > 1) {

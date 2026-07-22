@@ -13,8 +13,14 @@
 #include <cfloat>
 #include <string>
 #include <iostream>
+#include <type_traits>
 
 #include <Kokkos_Core.hpp>
+
+static_assert(
+    std::is_same_v<Kokkos::DefaultExecutionSpace, Kokkos::Cuda>,
+    "The CUDA Kokkos driver requires CUDA as the default execution space."
+);
 
 class Context;
 extern "C++" {
@@ -38,6 +44,7 @@ int main(int argc, char **argv) {
 
         // Optional but useful to confirm CUDA backend + device selection.
         // Comment out if you want cleaner output.
+        std::printf("KokkosDefaultExecutionSpace: %s\n", Kokkos::DefaultExecutionSpace::name());
         Kokkos::print_configuration(std::cout);
 
         const int NITER = 5;

@@ -79,30 +79,36 @@ __device__ double atomicMul(double* address, double val) {
 template <typename DType>
 void copyVectorToView(std::vector<DType> const& vec, Kokkos::View<DType*> view) {
     assert(vec.size() == view.size());
-    for (int i = 0; i < vec.size(); i += 1) {
-        view(i) = vec[i];
+    auto host_view = Kokkos::create_mirror_view(view);
+    for (size_t i = 0; i < vec.size(); i += 1) {
+        // Element-wise assignment also supports std::vector<bool>'s proxy type.
+        host_view(i) = static_cast<DType>(vec[i]);
     }
+    Kokkos::deep_copy(view, host_view);
 }
 
 template <typename DType>
 void copyViewToVector(Kokkos::View<DType*> view, std::vector<DType>& vec) {
     assert(vec.size() == view.size());
-    for (int i = 0; i < vec.size(); i += 1) {
-        vec[i] = view(i);
+    auto host_view = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), view);
+    for (size_t i = 0; i < vec.size(); i += 1) {
+        vec[i] = host_view(i);
     }
 }
 
 template <typename DType>
 void fillRandKokkos(Kokkos::View<DType*> &x, DType min, DType max) {
-    for (int i = 0; i < x.size(); i += 1) {
+    auto host_view = Kokkos::create_mirror_view(x);
+    for (size_t i = 0; i < x.size(); i += 1) {
         DType val;
         if constexpr (std::is_floating_point_v<DType>) {
             val = (rand() / (double) RAND_MAX) * (max - min) + min;
         } else if constexpr (std::is_integral_v<DType>) {
             val = rand() % (max - min) + min;
         }
-        x(i) = val;
+        host_view(i) = val;
     }
+    Kokkos::deep_copy(x, host_view);
 }
 #endif
 

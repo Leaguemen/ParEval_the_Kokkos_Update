@@ -8,9 +8,12 @@ import copy
 import logging
 import os
 from os import PathLike
+from pathlib import Path
+import shutil
 import subprocess
-import sys
 import tempfile
+from subprocess import CompletedProcess
+from typing import Optional
 
 # local imports\
 from util import run_command
@@ -28,111 +31,144 @@ DRIVER_MAP = {
     "hip": "hip-driver.o",
 }
 
+KOKKOS_BUILD_CONFIGS = {
+    "openMP": {
+        "install_path": Path("tpl") / "kokkos" / "build",
+        "install_env": "PAREVAL_KOKKOS_OPENMP_ROOT",
+        "driver": Path("cpp") / "models" / "kokkos-driver.cc",
+        "expected_backend": "OPENMP",
+    },
+    "CUDA": {
+        "install_path": Path("tpl") / "cudaKokkos",
+        "install_env": "PAREVAL_KOKKOS_CUDA_ROOT",
+        "driver": Path("cpp") / "models" / "kokkos-cuda-driver.cc",
+        "expected_backend": "CUDA",
+    },
+}
+
 """ Compiler settings """
 COMPILER_SETTINGS = {
     "serial": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3"},
     "omp": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3 -fopenmp"},
     "mpi": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++20 -O3"},
     "mpi+omp": {"CXX": "mpicxx", "CXXFLAGS": "-std=c++20 -O3 -fopenmp"},
+    "kokkos": {"CXX": "g++", "CXXFLAGS": "-std=c++20 -O3"},
     "cuda": {"CXX": "nvcc", "CXXFLAGS": "-std=c++20 --generate-code arch=compute_80,code=sm_80 -O3 -Xcompiler \"-std=c++17 -O3\""},
     "hip": {"CXX": "hipcc", "CXXFLAGS": "-std=c++20 -O3 -Xcompiler \"-std=c++17\" -Xcompiler \"-O3\" -Wno-unused-result"}
 }
 
 
 
-def build_kokkos(driver_src: PathLike, output_root: PathLike, problem_size: str = "(1<<20)",kokkos_build:str ="openMP"):
-    """ Custom steps for the Kokkos programs, since they require cmake """
-    print("using kokkos build: ",kokkos_build)
-    cwd = os.getcwd()
-    
-    # 1. Define the Installation Root (where include/ and lib/ live)
-    #    This corresponds to: ParEval-uec/tpl/kokkos/build
-    kokkos_install_root = os.path.abspath(os.path.join(cwd, "..", "tpl", "kokkos", "build"))
-    # 2. Define the Config Directory (where KokkosConfig.cmake lives)
-    #    We search for it to be sure.
-    possible_config_dirs = [
-        os.path.join(kokkos_install_root, "lib", "cmake", "Kokkos"),
-        os.path.join(kokkos_install_root, "lib64", "cmake", "Kokkos"),
-        kokkos_install_root 
-    ]
-    kokkos_config_dir = kokkos_install_root # Fallback
-    for p in possible_config_dirs:
-        if os.path.exists(os.path.join(p, "KokkosConfig.cmake")):
-            kokkos_config_dir = p
-            break
-    # 3. Patch the CMakeLists.txt to remove hardcoded paths
-    #    The original file likely has 'set(Kokkos_DIR ...)' which breaks our logic.
-    source_cmake = os.path.join("cpp", "KokkosCMakeLists.txt")
-    dest_cmake = os.path.join(output_root, "CMakeLists.txt")
-    
-    with open(source_cmake, 'r') as f:
-        cmake_lines = f.readlines()
-        
-    with open(dest_cmake, 'w') as f:
-        for line in cmake_lines:
-            # We filter out lines that try to hardcode Kokkos_DIR inside the file
-            if "set(Kokkos_DIR" in line or "set( Kokkos_DIR" in line:
-                f.write(f"# Commented out by Python script: {line}")
-            else:
-                f.write(line)
-    # 4. Construct "Shock and Awe" CMake Flags
-    #    We provide BOTH the prefix path (standard) and the specific config dir.
-    # IMPORTANTE :KokkosCMakeLists.txt : 
-    '''
-    When CMake sees find_package(Kokkos), 
-    it uses the paths provided by Python (-DKokkos_DIR) to read the
-    KokkosConfig.cmake file. That file contains the hardcoded lists 
-    of includes and libraries.
-    '''
-    if kokkos_build == "CUDA":
-        # A. Compiler: Must use nvcc_wrapper from the cudaKokkos/bin folder
-        cxx_compiler = os.path.join(kokkos_install_root, "bin", "nvcc_wrapper")
-        
-        # B. Compiler Flags: Derived from your successful manual command
-        #    -arch=sm_86: Target your RTX A6000
-        #    --expt-*: Enable lambdas and relaxed constexpr for C++20
-        #    -fopenmp: Required because your build is "Hybrid" (CUDA + OpenMP)
-        cxx_flags = "-arch=sm_86 --expt-extended-lambda --expt-relaxed-constexpr -fopenmp"
-        
-        # C. Linker Flags: Explicitly link the CUDA Driver API (-lcuda)
-        #    This fixes the "undefined reference to cuStreamGetCtx" error you faced.
-        linker_flags = "-lcuda"
-        
-    else: 
-        # Default to OpenMP (Preserve original behavior)
-        cxx_compiler = "g++"
-        cxx_flags = ""      
-        linker_flags = ""   
-    # ----------------------------------------------------------------
+def _failed_process(message: str) -> CompletedProcess:
+    return CompletedProcess(args=[], returncode=1, stdout="", stderr=message)
 
-    cmake_flags = (
-        f"-DCMAKE_PREFIX_PATH={kokkos_install_root} "
-        f"-DKokkos_DIR={kokkos_config_dir} "
-        f"-DKokkos_ROOT={kokkos_install_root} "
-        f"-DDRIVER_PATH={cwd} "
-        f"-DDRIVER_SRC_FILE={driver_src} "
-        f"-DDRIVER_PROBLEM_SIZE=\"{problem_size}\" "
-        f"-DCMAKE_CXX_STANDARD=20 "
-        f"-DCMAKE_CXX_COMPILER={cxx_compiler} "      
-        f"-DCMAKE_CXX_FLAGS=\"{cxx_flags}\" "         
-        f"-DCMAKE_EXE_LINKER_FLAGS=\"{linker_flags}\"" 
+
+def _find_kokkos_config(install_root: Path) -> Optional[Path]:
+    candidates = (
+        install_root / "lib" / "cmake" / "Kokkos",
+        install_root / "lib64" / "cmake" / "Kokkos",
+        install_root,
     )
-    # 5. Run CMake
-    cmake_out = run_command(f"cmake -B{output_root} -S{output_root} {cmake_flags}", dry=False)
-    
+    return next((path for path in candidates if (path / "KokkosConfig.cmake").is_file()), None)
+
+
+def resolve_kokkos_build(kokkos_build: str, driver_root: Path) -> dict:
+    """Resolve the package, compiler, and model driver for one Kokkos backend."""
+    if kokkos_build not in KOKKOS_BUILD_CONFIGS:
+        choices = ", ".join(KOKKOS_BUILD_CONFIGS)
+        raise ValueError(f"Unknown Kokkos build '{kokkos_build}'; expected one of: {choices}")
+
+    config = KOKKOS_BUILD_CONFIGS[kokkos_build].copy()
+    repo_root = driver_root.parent
+    configured_root = os.environ.get(config["install_env"])
+    install_root = Path(configured_root).expanduser() if configured_root else repo_root / config["install_path"]
+    install_root = install_root.resolve()
+
+    config["install_root"] = install_root
+    config["model_driver"] = (driver_root / config["driver"]).resolve()
+    config["compiler"] = install_root / "bin" / "nvcc_wrapper" if kokkos_build == "CUDA" else Path(shutil.which("g++") or "g++")
+    return config
+
+
+def build_kokkos(
+    benchmark_src: PathLike,
+    model_driver_src: PathLike,
+    output_root: PathLike,
+    problem_size: str = "(1<<20)",
+    kokkos_build: str = "openMP",
+    timeout: Optional[int] = None,
+    dry: bool = False,
+) -> CompletedProcess:
+    """Configure and build a Kokkos benchmark with the requested backend."""
+    driver_root = Path.cwd().resolve()
+    output_root = Path(output_root).resolve()
+    config = resolve_kokkos_build(kokkos_build, driver_root)
+    install_root = config["install_root"]
+    compiler = config["compiler"]
+    selected_model_driver = (driver_root / model_driver_src).resolve()
+
+    if selected_model_driver != config["model_driver"]:
+        return _failed_process(
+            f"Kokkos {kokkos_build} must use model driver '{config['model_driver']}', "
+            f"not '{selected_model_driver}'."
+        )
+
+    if not dry:
+        if not install_root.is_dir():
+            hint = " Initialize the tpl/kokkos submodule and build it first." if kokkos_build == "openMP" else ""
+            return _failed_process(
+                f"{kokkos_build} Kokkos installation not found at '{install_root}'.{hint} "
+                f"Override it with {config['install_env']}."
+            )
+        kokkos_config_dir = _find_kokkos_config(install_root)
+        if kokkos_config_dir is None:
+            return _failed_process(
+                f"KokkosConfig.cmake not found below '{install_root}'. "
+                f"Provide an installed Kokkos tree through {config['install_env']}."
+            )
+        if not compiler.is_file() or not os.access(compiler, os.X_OK):
+            return _failed_process(f"Kokkos compiler is missing or not executable: '{compiler}'.")
+        if kokkos_build == "CUDA":
+            cuda_root = os.environ.get("CUDA_ROOT")
+            nvcc = Path(cuda_root) / "bin" / "nvcc" if cuda_root else Path(shutil.which("nvcc") or "nvcc")
+            if not nvcc.is_file() or not os.access(nvcc, os.X_OK):
+                return _failed_process(
+                    "nvcc was not found. Add it to PATH or set CUDA_ROOT before using --kokkos-build CUDA."
+                )
+    else:
+        kokkos_config_dir = install_root / "lib" / "cmake" / "Kokkos"
+
+    source_cmake = driver_root / "cpp" / "KokkosCMakeLists.txt"
+    dest_cmake = output_root / "CMakeLists.txt"
+    shutil.copyfile(source_cmake, dest_cmake)
+
+    cmake_command = [
+        "cmake",
+        f"-B{output_root}",
+        f"-S{output_root}",
+        f"-DCMAKE_PREFIX_PATH={install_root}",
+        f"-DKokkos_DIR={kokkos_config_dir}",
+        f"-DDRIVER_PATH={driver_root}",
+        f"-DDRIVER_SRC_FILE={benchmark_src}",
+        f"-DKOKKOS_MODEL_DRIVER_SRC_FILE={model_driver_src}",
+        f"-DKOKKOS_EXPECTED_BACKEND={config['expected_backend']}",
+        f"-DDRIVER_PROBLEM_SIZE={problem_size}",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_STANDARD=20",
+        "-DCMAKE_CXX_EXTENSIONS=OFF",
+        f"-DCMAKE_CXX_COMPILER={compiler}",
+    ]
+    cmake_out = run_command(cmake_command, timeout=timeout, dry=dry)
     if cmake_out.returncode != 0:
-        print("--- CMake Failed ---")
-        print(f"Target Config Dir: {kokkos_config_dir}")
-        print(f"Target Prefix: {kokkos_install_root}")
-        print(f"StdOut:\n{cmake_out.stdout}")
-        print(f"StdErr:\n{cmake_out.stderr}")
-        # Debug: Print the generated CMakeLists to see what went wrong
-        print(f"--- Content of {dest_cmake} ---")
-        with open(dest_cmake, 'r') as f:
-            print(f.read())
         return cmake_out
-        
-    return run_command(f"make -C {output_root}", dry=False)
+
+    build_out = run_command(["cmake", "--build", output_root], timeout=timeout, dry=dry)
+    return CompletedProcess(
+        args=build_out.args,
+        returncode=build_out.returncode,
+        stdout=cmake_out.stdout + build_out.stdout,
+        stderr=cmake_out.stderr + build_out.stderr,
+    )
 
 class CppDriverWrapper(DriverWrapper):
 
@@ -140,10 +176,11 @@ class CppDriverWrapper(DriverWrapper):
         super().__init__(**kwargs)
 
         self.build_configs = self.build_configs or COMPILER_SETTINGS
-        driver_path_object_resolve = DRIVER_MAP[self.parallelism_model]
-        if self.kokkos_build == "CUDA":
-            driver_path_object_resolve = "BREAKER"
-        self.model_driver_file = os.path.join("cpp", "models",driver_path_object_resolve)
+        if self.parallelism_model == "kokkos":
+            driver_path = KOKKOS_BUILD_CONFIGS[self.kokkos_build]["driver"]
+        else:
+            driver_path = Path("cpp") / "models" / DRIVER_MAP[self.parallelism_model]
+        self.model_driver_file = os.fspath(driver_path)
 
     def write_source(self, content: str, fpath: PathLike) -> bool:
         """ Write the given c++ source to the given file. """
@@ -211,12 +248,21 @@ class CppDriverWrapper(DriverWrapper):
     ) -> BuildOutput:
         """ Compile the given binaries into a single executable. """
         if self.parallelism_model == "kokkos":
-            driver_src = [b for b in binaries if b.endswith(".cc")][0]
-            compile_process = build_kokkos(driver_src=driver_src, output_root=os.path.dirname(output_path), problem_size=problem_size,kokkos_build=kokkos_build)
-            if compile_process.returncode == 0:
-                print("Kokkos compilation succeeded")
-            else:
-                print("Kokkos compilation failed")
+            if len(binaries) != 2:
+                return BuildOutput(1, "", f"Expected model driver and benchmark source, got: {binaries}")
+            model_driver_src, benchmark_src = binaries
+            try:
+                compile_process = build_kokkos(
+                    benchmark_src=benchmark_src,
+                    model_driver_src=model_driver_src,
+                    output_root=os.path.dirname(output_path),
+                    problem_size=problem_size,
+                    kokkos_build=kokkos_build,
+                    timeout=self.build_timeout,
+                    dry=self.dry,
+                )
+            except subprocess.TimeoutExpired as e:
+                return BuildOutput(-1, str(e.stdout), f"[Timeout] {str(e.stderr)}")
         else:
             binaries_str = ' '.join(binaries)
             if self.parallelism_model == "mpi+omp":

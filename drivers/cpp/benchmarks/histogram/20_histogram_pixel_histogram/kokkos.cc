@@ -84,9 +84,10 @@ bool validate(Context *ctx) {
 
         // compute test result
         pixelCounts(image, test);
-        
+        auto test_host = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), test);
+
         for (int j = 0; j < 256; j += 1) {
-            if (correct[j] != test(j)) {
+            if (correct[j] != test_host(j)) {
                 return false;
             }
         }

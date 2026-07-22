@@ -4,7 +4,7 @@
     date: October 2023
 """
 # std imports
-from argparse import ArgumentParser
+from argparse import ArgumentParser, ArgumentTypeError
 import contextlib
 import json
 import logging
@@ -24,6 +24,13 @@ from util import await_input, load_json
 LANGUAGE_DRIVERS = {
     "cpp": CppDriverWrapper,
 }
+
+
+def parse_kokkos_build(value: str) -> str:
+    normalized = {"openmp": "openMP", "cuda": "CUDA"}.get(value.lower())
+    if normalized is None:
+        raise ArgumentTypeError("must be 'openMP' or 'CUDA'")
+    return normalized
 
 def get_args():
     parser = ArgumentParser(description="Run all the generated code.")
@@ -57,7 +64,13 @@ def get_args():
         type=str.upper, help="logging level")
     parser.add_argument("--log-build-errors", action="store_true", help="On build error, display the stderr of the build process.")
     parser.add_argument("--log-runs", action="store_true", help="Display the stderr and stdout of runs.")
-    parser.add_argument("--kokkos-build", type=str, default="openMP", help="Kokkos build backend: 'openMP' or 'CUDA'")
+    parser.add_argument(
+        "--kokkos-build",
+        type=parse_kokkos_build,
+        choices=["openMP", "CUDA"],
+        default="openMP",
+        help="Kokkos build backend (default: openMP).",
+    )
     return parser.parse_args()
 
 def get_driver(

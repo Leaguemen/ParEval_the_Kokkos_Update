@@ -31,9 +31,9 @@ struct Context {
 void reset(Context *ctx) {
     for (int i = 0; i < ctx->x_host.size(); i += 1) {
         ctx->x_host[i] = rand() % 2;
-        ctx->xNonConst(i) = ctx->x_host[i];
     }
 
+    copyVectorToView(ctx->x_host, ctx->xNonConst);
     ctx->x = ctx->xNonConst;
 }
 
@@ -72,8 +72,8 @@ bool validate(Context *ctx) {
         // set up input
         for (int i = 0; i < x_host.size(); i += 1) {
             x_host[i] = rand() % 2;
-            xNonConst(i) = x_host[i];
         }
+        copyVectorToView(x_host, xNonConst);
         x = xNonConst;
 
         // compute correct result
