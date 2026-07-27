@@ -1,0 +1,47 @@
+[
+  {
+    "problem_type": "geometry",
+    "language": "cpp",
+    "name": "13_geometry_closest_pair_2d",
+    "parallelism_model": "omp",
+    "prompt": "#include <omp.h>\n\nstruct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the distance between the closest two points in the vector points.\n   Use OpenMP to compute in parallel.\n   Example: \n\n   input: [{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}]\n   output: 1.41421\n*/\ndouble closestPair(std::vector<Point> const& points) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "max_new_tokens": 8192,
+    "outputs": [
+      "const std::size_t n = points.size();\n\tif (n < 2) {\n\t\treturn std::numeric_limits<double>::max();\n\t}\n\n\tdouble minDist = std::numeric_limits<double>::max();\n\n\t#pragma omp parallel for schedule(dynamic) reduction(min:minDist)\n\tfor (std::size_t i = 0; i < n - 1; ++i) {\n\t\tfor (std::size_t j = i + 1; j < n; ++j) {\n\t\t\tdouble d = distance(points[i], points[j]);\n\t\t\tif (d < minDist) {\n\t\t\t\tminDist = d;\n\t\t\t}\n\t\t}\n\t}\n\n\treturn minDist;\n}"
+    ]
+  },
+  {
+    "problem_type": "dense_la",
+    "language": "cpp",
+    "name": "00_dense_la_lu_decomp",
+    "parallelism_model": "omp",
+    "prompt": "#include <omp.h>\n\n/* Factorize the matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   Store the results for L and U into the original matrix A. \n   A is an NxN matrix stored in row-major.\n   Use OpenMP to compute in parallel.\n   Example:\n\n   input: [[4, 3], [6, 3]]\n   output: [[4, 3], [1.5, -1.5]]\n*/\nvoid luFactorize(std::vector<double> &A, size_t N) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "max_new_tokens": 8192,
+    "outputs": [
+      "#include <omp.h>\n#include <vector>\n#include <cstddef>\n\n/* Factorize the matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   Store the results for L and U into the original matrix A.\n   A is an NxN matrix stored in row-major.\n   Use OpenMP to compute in parallel.\n   Example:\n\n   input: [[4, 3], [6, 3]]\n   output: [[4, 3], [1.5, -1.5]]\n*/\nvoid luFactorize(std::vector<double> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        const double pivot = A[k * N + k];\n\n        #pragma omp parallel for schedule(static)\n        for (long long ii = (long long)k + 1; ii < (long long)N; ++ii) {\n            size_t i = (size_t)ii;\n            double factor = A[i * N + k] / pivot;\n            A[i * N + k] = factor;\n            if (factor != 0.0) {\n                for (size_t j = k + 1; j < N; ++j) {\n                    A[i * N + j] -= factor * A[k * N + j];\n                }\n            }\n        }\n    }\n}"
+    ]
+  },
+  {
+    "problem_type": "scan",
+    "language": "cpp",
+    "name": "30_scan_prefix_sum",
+    "parallelism_model": "omp",
+    "prompt": "#include <omp.h>\n\n/* Compute the prefix sum of the vector x into output.\n   Use OpenMP to compute in parallel.\n   Example:\n   \n   input: [1, 7, 4, 6, 6, 2]\n   output: [1, 8, 12, 18, 24, 26]\n*/\nvoid prefixSum(std::vector<double> const& x, std::vector<double> &output) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "max_new_tokens": 8192,
+    "outputs": [
+      "#include <omp.h>\n#include <vector>\n\n/* Compute the prefix sum of the vector x into output.\n   Use OpenMP to compute in parallel.\n   Example:\n   \n   input: [1, 7, 4, 6, 6, 2]\n   output: [1, 8, 12, 18, 24, 26]\n*/\nvoid prefixSum(std::vector<double> const& x, std::vector<double> &output) {\n    const std::size_t n = x.size();\n    output.resize(n);\n    if (n == 0) return;\n\n    std::vector<double> threadSums;\n    int numThreads = 1;\n\n    #pragma omp parallel\n    {\n        const int nt = omp_get_num_threads();\n        const int tid = omp_get_thread_num();\n\n        #pragma omp single\n        {\n            numThreads = nt;\n            threadSums.assign(nt, 0.0);\n        }\n\n        // Determine this thread's contiguous chunk [begin, end)\n        const std::size_t chunk = (n + static_cast<std::size_t>(nt) - 1) / static_cast<std::size_t>(nt);\n        const std::size_t begin = std::min(n, static_cast<std::size_t>(tid) * chunk);\n        const std::size_t end   = std::min(n, begin + chunk);\n\n        // Local (per-chunk) prefix sum\n        double running = 0.0;\n        for (std::size_t i = begin; i < end; ++i) {\n            running += x[i];\n            output[i] = running;\n        }\n        threadSums[tid] = running;\n\n        #pragma omp barrier\n\n        // Offset = sum of all previous chunks' totals\n        double offset = 0.0;\n        for (int t = 0; t < tid; ++t) {\n            offset += threadSums[t];\n        }\n\n        if (offset != 0.0) {\n            for (std::size_t i = begin; i < end; ++i) {\n                output[i] += offset;\n            }\n        }\n    }\n}"
+    ]
+  }
+]
