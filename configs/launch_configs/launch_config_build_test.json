@@ -15,5 +15,17 @@
         "params": [
             {"device_id": 0} 
         ]
+    },
+    "omp": {
+        "format": "srun -N 1 -n 1 -c {num_threads} {exec_path} {args} {num_threads}",
+        "params": [
+            {"num_threads": 1},
+            {"num_threads": 2},
+            {"num_threads": 32}
+        ]
+    },
+    "cuda": {
+        "format": "srun -n 1 {exec_path} {args}",
+        "params": [{}]
     }
 }

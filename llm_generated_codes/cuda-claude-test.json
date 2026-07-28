@@ -1,0 +1,47 @@
+[
+  {
+    "problem_type": "geometry",
+    "language": "cpp",
+    "name": "12_geometry_smallest_triangle",
+    "parallelism_model": "cuda",
+    "prompt": "struct Point {\n\tdouble x, y;\n};\n\n__device__ double triangleArea(Point const& A, Point const& B, Point const& C) {\n  return 0.5 * fabs( A.x*(B.y-C.y) + B.x*(C.y-A.y) + C.x*(A.y-B.y) );\n}\n\n/* Compute the area of the smallest triangle that can be formed by any 3 points.\n   Return the result in area.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n   input: [{0, 10}, {5, 5}, {1,0}, {-1, 1}, {-10, 0}]\n   output: 5.5\n*/\n__global__ void smallestArea(const Point *points, size_t N, double *area) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "max_new_tokens": 8192,
+    "outputs": [
+      "__device__ inline void atomicMinDouble(double *addr, double val) {\n\t// Works for non-negative doubles: their IEEE-754 bit patterns\n\t// compare in the same order as the values themselves.\n\tunsigned long long int *addr_as_ull = (unsigned long long int *)addr;\n\tunsigned long long int old = *addr_as_ull, assumed;\n\tunsigned long long int val_as_ull = __double_as_longlong(val);\n\twhile (val_as_ull < old) {\n\t\tassumed = old;\n\t\told = atomicCAS(addr_as_ull, assumed, val_as_ull);\n\t\tif (old == assumed) break;\n\t}\n}\n\n/* Compute the area of the smallest triangle that can be formed by any 3 points.\n   Return the result in area.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Note: *area must be initialized to a large value (e.g. DBL_MAX) before launch.\n*/\n__global__ void smallestArea(const Point *points, size_t N, double *area) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tsize_t stride = (size_t)gridDim.x * blockDim.x;\n\n\tdouble localMin = DBL_MAX;\n\n\tfor (size_t a = i; a + 2 < N; a += stride) {\n\t\tPoint A = points[a];\n\t\tfor (size_t b = a + 1; b + 1 < N; ++b) {\n\t\t\tPoint B = points[b];\n\t\t\tfor (size_t c = b + 1; c < N; ++c) {\n\t\t\t\tdouble t = triangleArea(A, B, points[c]);\n\t\t\t\tif (t < localMin) localMin = t;\n\t\t\t}\n\t\t}\n\t}\n\n\tif (localMin < DBL_MAX) {\n\t\tatomicMinDouble(area, localMin);\n\t}\n}"
+    ]
+  },
+  {
+    "problem_type": "transform",
+    "language": "cpp",
+    "name": "58_transform_squaring",
+    "parallelism_model": "cuda",
+    "prompt": "/* Replace every element of x with the square of its value.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: [5, 1, 2, -4, 8]\n   output: [25, 1, 4, 16, 64]\n*/\n__global__ void squareEach(int *x, size_t N) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "max_new_tokens": 8192,
+    "outputs": [
+      "size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}"
+    ]
+  },
+  {
+    "problem_type": "fft",
+    "language": "cpp",
+    "name": "09_fft_fft_out_of_place",
+    "parallelism_model": "cuda",
+    "prompt": "/* Compute the fourier transform of x. Store the result in output.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n   input: [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n   output: [{4,0}, {1,-2.42421}, {0,0}, {1,-0.414214}, {0,0}, {1,0.414214}, {0,0}, {1,2.41421}]\n*/\n__global__ void fft(const cuDoubleComplex *x, cuDoubleComplex *output, size_t N) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "max_new_tokens": 8192,
+    "outputs": [
+      "__global__ void fft(const cuDoubleComplex *x, cuDoubleComplex *output, size_t N) {\n    size_t k = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (k >= N) return;\n\n    const double TWO_PI = 6.283185307179586476925286766559;\n\n    double sumRe = 0.0;\n    double sumIm = 0.0;\n\n    for (size_t n = 0; n < N; ++n) {\n        // Use (k*n) % N to keep the angle small and accurate for large N.\n        size_t m = (k % N) * (n % N) % N;\n        double angle = -TWO_PI * (double)m / (double)N;\n\n        double s, c;\n        sincos(angle, &s, &c);\n\n        double xr = cuCreal(x[n]);\n        double xi = cuCimag(x[n]);\n\n        sumRe += xr * c - xi * s;\n        sumIm += xr * s + xi * c;\n    }\n\n    output[k] = make_cuDoubleComplex(sumRe, sumIm);\n}"
+    ]
+  }
+]
