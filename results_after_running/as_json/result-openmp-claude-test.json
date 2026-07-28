@@ -12,19 +12,41 @@
         "max_new_tokens": 8192,
         "outputs": [
             {
-                "generated_output": "const std::size_t n = points.size();\n\tif (n < 2) {\n\t\treturn std::numeric_limits<double>::max();\n\t}\n\n\tdouble minDist = std::numeric_limits<double>::max();\n\n\t#pragma omp parallel for schedule(dynamic) reduction(min:minDist)\n\tfor (std::size_t i = 0; i < n - 1; ++i) {\n\t\tfor (std::size_t j = i + 1; j < n; ++j) {\n\t\t\tdouble d = distance(points[i], points[j]);\n\t\t\tif (d < minDist) {\n\t\t\t\tminDist = d;\n\t\t\t}\n\t\t}\n\t}\n\n\treturn minDist;\n}",
+                "generated_output": "double closestPair(std::vector<Point> const& points) {\n\tconst std::size_t n = points.size();\n\tdouble best = std::numeric_limits<double>::max();\n\n\tif (n < 2) {\n\t\treturn best;\n\t}\n\n\t#pragma omp parallel for schedule(dynamic) reduction(min:best)\n\tfor (std::size_t i = 0; i < n - 1; ++i) {\n\t\tfor (std::size_t j = i + 1; j < n; ++j) {\n\t\t\tdouble d = distance(points[i], points[j]);\n\t\t\tif (d < best) {\n\t\t\t\tbest = d;\n\t\t\t}\n\t\t}\n\t}\n\n\treturn best;\n}",
                 "source_write_success": true,
-                "did_build": false,
+                "did_build": true,
                 "is_source_valid": true,
-                "did_any_run": false,
-                "did_all_run": false,
-                "are_any_valid": false,
-                "are_all_valid": false,
-                "best_sequential_runtime": null,
-                "runs": null,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.06984197593338,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.06928351186652,
+                        "exit_code": 0,
+                        "num_threads": 1
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.03371770696637,
+                        "exit_code": 0,
+                        "num_threads": 2
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00438944830045,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
                 "compile_stdout": "",
-                "compile_stderr": "In file included from cpp/benchmarks/geometry/13_geometry_closest_pair_2d/cpu.cc:25:\n/tmp/tmpu1c4mn4q/generated-code.hpp:19:23: error: \u2018points\u2019 was not declared in this scope; did you mean \u2018Point\u2019?\n   19 | const std::size_t n = points.size();\n      |                       ^~~~~~\n      |                       Point\n/tmp/tmpu1c4mn4q/generated-code.hpp:20:9: error: expected unqualified-id before \u2018if\u2019\n   20 |         if (n < 2) {\n      |         ^~\n/tmp/tmpu1c4mn4q/generated-code.hpp:26:30: error: expected declaration specifiers before \u2018for\u2019\n   26 |         #pragma omp parallel for schedule(dynamic) reduction(min:minDist)\n      |                              ^~~\n/tmp/tmpu1c4mn4q/generated-code.hpp:27:9: error: expected unqualified-id before \u2018for\u2019\n   27 |         for (std::size_t i = 0; i < n - 1; ++i) {\n      |         ^~~\n/tmp/tmpu1c4mn4q/generated-code.hpp:27:33: error: \u2018i\u2019 does not name a type\n   27 |         for (std::size_t i = 0; i < n - 1; ++i) {\n      |                                 ^\n/tmp/tmpu1c4mn4q/generated-code.hpp:27:44: error: expected unqualified-id before \u2018++\u2019 token\n   27 |         for (std::size_t i = 0; i < n - 1; ++i) {\n      |                                            ^~\n/tmp/tmpu1c4mn4q/generated-code.hpp:36:9: error: expected unqualified-id before \u2018return\u2019\n   36 |         return minDist;\n      |         ^~~~~~\n/tmp/tmpu1c4mn4q/generated-code.hpp:37:1: error: expected declaration before \u2018}\u2019 token\n   37 | }\n      | ^\ncpp/benchmarks/geometry/13_geometry_closest_pair_2d/cpu.cc: In function \u2018void compute(Context*)\u2019:\ncpp/benchmarks/geometry/13_geometry_closest_pair_2d/cpu.cc:57:23: error: \u2018closestPair\u2019 was not declared in this scope\n   57 |     double distance = closestPair(ctx->points);\n      |                       ^~~~~~~~~~~\ncpp/benchmarks/geometry/13_geometry_closest_pair_2d/cpu.cc: In function \u2018bool validate(Context*)\u2019:\ncpp/benchmarks/geometry/13_geometry_closest_pair_2d/cpu.cc:95:16: error: \u2018closestPair\u2019 was not declared in this scope\n   95 |         test = closestPair(points);\n      |                ^~~~~~~~~~~\n",
-                "run_stdout": "",
+                "compile_stderr": "",
+                "run_stdout": "Validation: PASS\nTime: 0.06928351186652\nBestSequential: 0.07010665226626\nValidation: PASS\nTime: 0.03371770696637\nBestSequential: 0.06984197593338\nValidation: PASS\nTime: 0.00438944830045\nBestSequential: 0.06993931906666\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -42,7 +64,45 @@
         "do_sample": false,
         "max_new_tokens": 8192,
         "outputs": [
-            "#include <omp.h>\n#include <vector>\n#include <cstddef>\n\n/* Factorize the matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   Store the results for L and U into the original matrix A.\n   A is an NxN matrix stored in row-major.\n   Use OpenMP to compute in parallel.\n   Example:\n\n   input: [[4, 3], [6, 3]]\n   output: [[4, 3], [1.5, -1.5]]\n*/\nvoid luFactorize(std::vector<double> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        const double pivot = A[k * N + k];\n\n        #pragma omp parallel for schedule(static)\n        for (long long ii = (long long)k + 1; ii < (long long)N; ++ii) {\n            size_t i = (size_t)ii;\n            double factor = A[i * N + k] / pivot;\n            A[i * N + k] = factor;\n            if (factor != 0.0) {\n                for (size_t j = k + 1; j < N; ++j) {\n                    A[i * N + j] -= factor * A[k * N + j];\n                }\n            }\n        }\n    }\n}"
+            {
+                "generated_output": "void luFactorize(std::vector<double> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        double pivot = A[k * N + k];\n\n        #pragma omp parallel for schedule(static)\n        for (size_t i = k + 1; i < N; ++i) {\n            A[i * N + k] /= pivot;\n            double factor = A[i * N + k];\n            for (size_t j = k + 1; j < N; ++j) {\n                A[i * N + j] -= factor * A[k * N + j];\n            }\n        }\n    }\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.09680080829979,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.10029058130021,
+                        "exit_code": 0,
+                        "num_threads": 1
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.05196065856702,
+                        "exit_code": 0,
+                        "num_threads": 2
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.01430774720017,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "",
+                "compile_stderr": "",
+                "run_stdout": "Validation: PASS\nTime: 0.10029058130021\nBestSequential: 0.09964917513328\nValidation: PASS\nTime: 0.05196065856702\nBestSequential: 0.09921663783292\nValidation: PASS\nTime: 0.01430774720017\nBestSequential: 0.09680080829979\n",
+                "run_stderr": "",
+                "tle": false
+            }
         ]
     },
     {
@@ -57,7 +117,45 @@
         "do_sample": false,
         "max_new_tokens": 8192,
         "outputs": [
-            "#include <omp.h>\n#include <vector>\n\n/* Compute the prefix sum of the vector x into output.\n   Use OpenMP to compute in parallel.\n   Example:\n   \n   input: [1, 7, 4, 6, 6, 2]\n   output: [1, 8, 12, 18, 24, 26]\n*/\nvoid prefixSum(std::vector<double> const& x, std::vector<double> &output) {\n    const std::size_t n = x.size();\n    output.resize(n);\n    if (n == 0) return;\n\n    std::vector<double> threadSums;\n    int numThreads = 1;\n\n    #pragma omp parallel\n    {\n        const int nt = omp_get_num_threads();\n        const int tid = omp_get_thread_num();\n\n        #pragma omp single\n        {\n            numThreads = nt;\n            threadSums.assign(nt, 0.0);\n        }\n\n        // Determine this thread's contiguous chunk [begin, end)\n        const std::size_t chunk = (n + static_cast<std::size_t>(nt) - 1) / static_cast<std::size_t>(nt);\n        const std::size_t begin = std::min(n, static_cast<std::size_t>(tid) * chunk);\n        const std::size_t end   = std::min(n, begin + chunk);\n\n        // Local (per-chunk) prefix sum\n        double running = 0.0;\n        for (std::size_t i = begin; i < end; ++i) {\n            running += x[i];\n            output[i] = running;\n        }\n        threadSums[tid] = running;\n\n        #pragma omp barrier\n\n        // Offset = sum of all previous chunks' totals\n        double offset = 0.0;\n        for (int t = 0; t < tid; ++t) {\n            offset += threadSums[t];\n        }\n\n        if (offset != 0.0) {\n            for (std::size_t i = begin; i < end; ++i) {\n                output[i] += offset;\n            }\n        }\n    }\n}"
+            {
+                "generated_output": "void prefixSum(std::vector<double> const& x, std::vector<double> &output) {\n    const size_t n = x.size();\n    output.resize(n);\n    if (n == 0) return;\n\n    int nthreads = 1;\n    std::vector<double> threadSums;\n\n    #pragma omp parallel\n    {\n        const int nt = omp_get_num_threads();\n        const int tid = omp_get_thread_num();\n\n        #pragma omp single\n        {\n            nthreads = nt;\n            threadSums.assign(nt, 0.0);\n        }\n\n        // Determine this thread's contiguous chunk\n        const size_t chunk = (n + nt - 1) / nt;\n        const size_t begin = std::min(static_cast<size_t>(tid) * chunk, n);\n        const size_t end = std::min(begin + chunk, n);\n\n        // Local (exclusive-to-inclusive) scan within the chunk\n        double running = 0.0;\n        for (size_t i = begin; i < end; ++i) {\n            running += x[i];\n            output[i] = running;\n        }\n        threadSums[tid] = running;\n\n        #pragma omp barrier\n\n        // Offset from all preceding chunks\n        double offset = 0.0;\n        for (int t = 0; t < tid; ++t) {\n            offset += threadSums[t];\n        }\n\n        if (offset != 0.0) {\n            for (size_t i = begin; i < end; ++i) {\n                output[i] += offset;\n            }\n        }\n    }\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.00714250199987,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00734742119918,
+                        "exit_code": 0,
+                        "num_threads": 1
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00670304989956,
+                        "exit_code": 0,
+                        "num_threads": 2
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00560858246705,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "",
+                "compile_stderr": "",
+                "run_stdout": "Validation: PASS\nTime: 0.00734742119918\nBestSequential: 0.00720665233336\nValidation: PASS\nTime: 0.00670304989956\nBestSequential: 0.00714250199987\nValidation: PASS\nTime: 0.00560858246705\nBestSequential: 0.00725980323235\n",
+                "run_stderr": "",
+                "tle": false
+            }
         ]
     }
 ]

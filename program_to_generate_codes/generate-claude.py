@@ -27,11 +27,15 @@ SUPPORTED_MODELS = (
 )
 
 SYSTEM_TEMPLATE = """You are a helpful coding assistant.
-You are helping a programmer write a C++ function. Write the function and put it in a markdown code block.
-Do not write any other code or explanations.
+You are helping a programmer write a C++ function. Return the complete function,
+including its declaration and opening and closing braces, in a markdown code block.
+Never return only the function body. Do not repeat includes, comments, or any other
+code, and do not write explanations.
 """
 
-PROMPT_TEMPLATE = """Complete the C++ function {function_name}.
+PROMPT_TEMPLATE = """Complete the C++ function {function_name}. Return the complete
+function, starting with its declaration exactly as shown below. Do not return only
+the function body or repeat the preceding includes and comments.
 
 
 ```cpp
@@ -107,13 +111,37 @@ def get_api_key(explicit_key: Optional[str]) -> str:
 
 
 def postprocess(prompt: str, output: str) -> str:
-    """Remove a surrounding Markdown code fence and any repeated prompt."""
+    """Strip response formatting and always return a complete function."""
     output = output.strip()
     output = re.sub(r"^```(?:cpp|c\+\+)?\s*", "", output, count=1)
     output = re.sub(r"\s*```$", "", output, count=1)
     if output.startswith(prompt):
         output = output[len(prompt):]
-    return output.strip()
+
+    output = output.strip()
+    signature = prompt.rstrip().splitlines()[-1].strip()
+    function_match = re.search(r"([A-Za-z_][A-Za-z0-9_]*)\s*\([^;{}]*\)\s*\{$", signature)
+    if function_match is None:
+        raise ValueError(f"Could not extract function declaration from prompt: {prompt}")
+
+    function_name = re.escape(function_match.group(1))
+    complete_function = re.search(
+        rf"^(?P<definition>[^\n;{{}}]*\b{function_name}\s*\([^;{{}}]*\)\s*\{{)",
+        output,
+        flags=re.MULTILINE,
+    )
+    if complete_function is None:
+        # Some models treat the opening brace at the end of a ParEval prompt as
+        # a request to continue the function. Restore that declaration so the
+        # driver always receives the full-function format it expects.
+        output = f"{signature}\n{output}"
+    else:
+        # Claude sometimes repeats the prompt's includes and comments before
+        # the implementation. They are already supplied by ParEval, so retain
+        # only the complete function definition.
+        output = output[complete_function.start("definition"):]
+
+    return output
 
 
 def response_text(message) -> str:

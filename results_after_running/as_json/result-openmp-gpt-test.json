@@ -1,0 +1,158 @@
+[
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "13_geometry_closest_pair_2d",
+        "parallelism_model": "omp",
+        "prompt": "#include <omp.h>\n\nstruct Point {\n\tdouble x, y;\n};\n\ndouble distance(Point const& p1, Point const& p2) {\n\treturn std::sqrt(std::pow(p2.x-p1.x, 2) + std::pow(p2.y-p1.y, 2));\n}\n\n/* Return the distance between the closest two points in the vector points.\n   Use OpenMP to compute in parallel.\n   Example: \n\n   input: [{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}]\n   output: 1.41421\n*/\ndouble closestPair(std::vector<Point> const& points) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 128000,
+        "outputs": [
+            {
+                "generated_output": "\ndouble closestPair(std::vector<Point> const& points) {\n    std::size_t n = points.size();\n    if (n < 2) return 0.0;\n\n    double minDist = std::numeric_limits<double>::infinity();\n\n    #pragma omp parallel for schedule(static) reduction(min:minDist)\n    for (int i = 0; i < static_cast<int>(n); ++i) {\n        for (std::size_t j = i + 1; j < n; ++j) {\n            double d = distance(points[i], points[j]);\n            if (d < minDist) {\n                minDist = d;\n            }\n        }\n    }\n\n    return minDist;\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.06859401323357,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.06951130983313,
+                        "exit_code": 0,
+                        "num_threads": 1
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.05190231469945,
+                        "exit_code": 0,
+                        "num_threads": 2
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00637827633279,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "",
+                "compile_stderr": "",
+                "run_stdout": "Validation: PASS\nTime: 0.06951130983313\nBestSequential: 0.06859401323357\nValidation: PASS\nTime: 0.05190231469945\nBestSequential: 0.06979147993310\nValidation: PASS\nTime: 0.00637827633279\nBestSequential: 0.06996807413379\n",
+                "run_stderr": "",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "dense_la",
+        "language": "cpp",
+        "name": "00_dense_la_lu_decomp",
+        "parallelism_model": "omp",
+        "prompt": "#include <omp.h>\n\n/* Factorize the matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   Store the results for L and U into the original matrix A. \n   A is an NxN matrix stored in row-major.\n   Use OpenMP to compute in parallel.\n   Example:\n\n   input: [[4, 3], [6, 3]]\n   output: [[4, 3], [1.5, -1.5]]\n*/\nvoid luFactorize(std::vector<double> &A, size_t N) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 128000,
+        "outputs": [
+            {
+                "generated_output": "\nvoid luFactorize(std::vector<double> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        // Compute U(k, j) for j = k..N-1\n        #pragma omp parallel for\n        for (size_t j = k; j < N; ++j) {\n            double sum = 0.0;\n            for (size_t p = 0; p < k; ++p) {\n                sum += A[k * N + p] * A[p * N + j];\n            }\n            A[k * N + j] = A[k * N + j] - sum;\n        }\n\n        // Compute L(i, k) for i = k+1..N-1\n        #pragma omp parallel for\n        for (size_t i = k + 1; i < N; ++i) {\n            double sum = 0.0;\n            for (size_t p = 0; p < k; ++p) {\n                sum += A[i * N + p] * A[p * N + k];\n            }\n            A[i * N + k] = (A[i * N + k] - sum) / A[k * N + k];\n        }\n    }\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": false,
+                        "runtime": null,
+                        "exit_code": 0,
+                        "num_threads": 1
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": false,
+                        "runtime": null,
+                        "exit_code": 0,
+                        "num_threads": 2
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": false,
+                        "runtime": null,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "",
+                "compile_stderr": "",
+                "run_stdout": "Validation: FAIL\nValidation: FAIL\nValidation: FAIL\n",
+                "run_stderr": "",
+                "tle": false
+            }
+        ]
+    },
+    {
+        "problem_type": "scan",
+        "language": "cpp",
+        "name": "30_scan_prefix_sum",
+        "parallelism_model": "omp",
+        "prompt": "#include <omp.h>\n\n/* Compute the prefix sum of the vector x into output.\n   Use OpenMP to compute in parallel.\n   Example:\n   \n   input: [1, 7, 4, 6, 6, 2]\n   output: [1, 8, 12, 18, 24, 26]\n*/\nvoid prefixSum(std::vector<double> const& x, std::vector<double> &output) {",
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "do_sample": true,
+        "max_new_tokens": 128000,
+        "outputs": [
+            {
+                "generated_output": "\nvoid prefixSum(std::vector<double> const& x, std::vector<double> &output) {\n    std::size_t n = x.size();\n    output.resize(n);\n    if (n == 0) return;\n\n    int nthreads = 1;\n    std::vector<double> partial;\n\n    #pragma omp parallel\n    {\n        int tid = omp_get_thread_num();\n\n        #pragma omp single\n        {\n            nthreads = omp_get_num_threads();\n            partial.assign(nthreads + 1, 0.0);\n        }\n\n        std::size_t chunk = (n + nthreads - 1) / nthreads;\n        std::size_t start = static_cast<std::size_t>(tid) * chunk;\n        std::size_t end = start + chunk;\n        if (end > n) end = n;\n\n        double sum = 0.0;\n        for (std::size_t i = start; i < end; ++i) {\n            sum += x[i];\n            output[i] = sum;\n        }\n\n        partial[tid + 1] = sum;\n\n        #pragma omp barrier\n\n        double offset = 0.0;\n        for (int i = 0; i < tid + 1; ++i) {\n            offset += partial[i];\n        }\n\n        for (std::size_t i = start; i < end; ++i) {\n            output[i] += offset;\n        }\n    }\n}\n",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.00713434533342,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.01138853406568,
+                        "exit_code": 0,
+                        "num_threads": 1
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00814789720001,
+                        "exit_code": 0,
+                        "num_threads": 2
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00596133930012,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "",
+                "compile_stderr": "",
+                "run_stdout": "Validation: PASS\nTime: 0.01138853406568\nBestSequential: 0.00713434533342\nValidation: PASS\nTime: 0.00814789720001\nBestSequential: 0.00735063696654\nValidation: PASS\nTime: 0.00596133930012\nBestSequential: 0.00723514053364\n",
+                "run_stderr": "",
+                "tle": false
+            }
+        ]
+    }
+]
