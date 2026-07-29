@@ -11,7 +11,7 @@
     "do_sample": false,
     "max_new_tokens": 8192,
     "outputs": [
-      "__device__ inline void atomicMinDouble(double *addr, double val) {\n\t// Works for non-negative doubles: their IEEE-754 bit patterns\n\t// compare in the same order as the values themselves.\n\tunsigned long long int *addr_as_ull = (unsigned long long int *)addr;\n\tunsigned long long int old = *addr_as_ull, assumed;\n\tunsigned long long int val_as_ull = __double_as_longlong(val);\n\twhile (val_as_ull < old) {\n\t\tassumed = old;\n\t\told = atomicCAS(addr_as_ull, assumed, val_as_ull);\n\t\tif (old == assumed) break;\n\t}\n}\n\n/* Compute the area of the smallest triangle that can be formed by any 3 points.\n   Return the result in area.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Note: *area must be initialized to a large value (e.g. DBL_MAX) before launch.\n*/\n__global__ void smallestArea(const Point *points, size_t N, double *area) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tsize_t stride = (size_t)gridDim.x * blockDim.x;\n\n\tdouble localMin = DBL_MAX;\n\n\tfor (size_t a = i; a + 2 < N; a += stride) {\n\t\tPoint A = points[a];\n\t\tfor (size_t b = a + 1; b + 1 < N; ++b) {\n\t\t\tPoint B = points[b];\n\t\t\tfor (size_t c = b + 1; c < N; ++c) {\n\t\t\t\tdouble t = triangleArea(A, B, points[c]);\n\t\t\t\tif (t < localMin) localMin = t;\n\t\t\t}\n\t\t}\n\t}\n\n\tif (localMin < DBL_MAX) {\n\t\tatomicMinDouble(area, localMin);\n\t}\n}"
+      "__global__ void smallestArea(const Point *points, size_t N, double *area) {\n    const double BIG = 1.7976931348623157e308;\n\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    double localMin = BIG;\n    if (i < N) {\n        for (size_t j = i + 1; j < N; ++j) {\n            for (size_t k = j + 1; k < N; ++k) {\n                double a = triangleArea(points[i], points[j], points[k]);\n                if (a < localMin) localMin = a;\n            }\n        }\n    }\n\n    __shared__ double sdata[1024];\n    unsigned tid = threadIdx.x;\n    sdata[tid] = localMin;\n    __syncthreads();\n\n    for (unsigned stride = 1; stride < blockDim.x; stride *= 2) {\n        if ((tid % (2 * stride)) == 0 && (tid + stride) < blockDim.x) {\n            if (sdata[tid + stride] < sdata[tid]) sdata[tid] = sdata[tid + stride];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0] < BIG) {\n        double val = sdata[0];\n        unsigned long long *addr = reinterpret_cast<unsigned long long *>(area);\n        unsigned long long oldBits = *addr;\n        unsigned long long assumed;\n        do {\n            assumed = oldBits;\n            double cur = __longlong_as_double((long long)assumed);\n            if (cur <= val) break;\n            oldBits = atomicCAS(addr, assumed,\n                                (unsigned long long)__double_as_longlong(val));\n        } while (assumed != oldBits);\n    }\n}"
     ]
   },
   {
@@ -26,7 +26,7 @@
     "do_sample": false,
     "max_new_tokens": 8192,
     "outputs": [
-      "size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}"
+      "__global__ void squareEach(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}"
     ]
   },
   {
@@ -41,7 +41,7 @@
     "do_sample": false,
     "max_new_tokens": 8192,
     "outputs": [
-      "__global__ void fft(const cuDoubleComplex *x, cuDoubleComplex *output, size_t N) {\n    size_t k = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (k >= N) return;\n\n    const double TWO_PI = 6.283185307179586476925286766559;\n\n    double sumRe = 0.0;\n    double sumIm = 0.0;\n\n    for (size_t n = 0; n < N; ++n) {\n        // Use (k*n) % N to keep the angle small and accurate for large N.\n        size_t m = (k % N) * (n % N) % N;\n        double angle = -TWO_PI * (double)m / (double)N;\n\n        double s, c;\n        sincos(angle, &s, &c);\n\n        double xr = cuCreal(x[n]);\n        double xi = cuCimag(x[n]);\n\n        sumRe += xr * c - xi * s;\n        sumIm += xr * s + xi * c;\n    }\n\n    output[k] = make_cuDoubleComplex(sumRe, sumIm);\n}"
+      "__global__ void fft(const cuDoubleComplex *x, cuDoubleComplex *output, size_t N) {\n    size_t k = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (k >= N) return;\n\n    double sumRe = 0.0;\n    double sumIm = 0.0;\n    const double factor = -2.0 * 3.14159265358979323846 / (double)N;\n\n    for (size_t n = 0; n < N; ++n) {\n        double angle = factor * (double)((k * n) % N);\n        double s, c;\n        sincos(angle, &s, &c);\n        double xr = cuCreal(x[n]);\n        double xi = cuCimag(x[n]);\n        sumRe += xr * c - xi * s;\n        sumIm += xr * s + xi * c;\n    }\n\n    output[k] = make_cuDoubleComplex(sumRe, sumIm);\n}"
     ]
   }
 ]

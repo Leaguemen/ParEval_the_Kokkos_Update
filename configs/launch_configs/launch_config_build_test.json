@@ -25,7 +25,7 @@
         ]
     },
     "cuda": {
-        "format": "srun -n 1 {exec_path} {args}",
+        "format": "env CUDA_VISIBLE_DEVICES=0 {exec_path} {args}",
         "params": [{}]
     }
 }
