@@ -221,12 +221,9 @@ class DriverWrapper(ABC):
         self.kokkos_build = kokkos_build
         launch_config_temp = parallelism_model
         if parallelism_model == "kokkos":
-            if kokkos_build not in ("openMP", "CUDA"):
-                raise ValueError("kokkos_build must be 'openMP' or 'CUDA'")
-            if kokkos_build == "CUDA":
-                launch_config_temp = "kokkos-CUDA"
-            else:
-                launch_config_temp = "kokkos-openMP"
+            if kokkos_build not in ("Serial", "openMP", "CUDA"):
+                raise ValueError("kokkos_build must be 'Serial', 'openMP', or 'CUDA'")
+            launch_config_temp = f"kokkos-{kokkos_build}"
         self.launch_configs = launch_configs[launch_config_temp]
         self.build_configs = build_configs
         self.problem_sizes = problem_sizes

@@ -44,6 +44,12 @@ KOKKOS_BUILD_CONFIGS = {
         "driver": Path("cpp") / "models" / "kokkos-cuda-driver.cc",
         "expected_backend": "CUDA",
     },
+    "Serial": {
+        "install_path": Path("tpl") / "kokkos" / "build-serial",
+        "install_env": "PAREVAL_KOKKOS_SERIAL_ROOT",
+        "driver": Path("cpp") / "models" / "kokkos-serial-driver.cc",
+        "expected_backend": "SERIAL",
+    },
 }
 
 """ Compiler settings """

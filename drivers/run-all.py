@@ -27,9 +27,9 @@ LANGUAGE_DRIVERS = {
 
 
 def parse_kokkos_build(value: str) -> str:
-    normalized = {"openmp": "openMP", "cuda": "CUDA"}.get(value.lower())
+    normalized = {"serial": "Serial", "openmp": "openMP", "cuda": "CUDA"}.get(value.lower())
     if normalized is None:
-        raise ArgumentTypeError("must be 'openMP' or 'CUDA'")
+        raise ArgumentTypeError("must be 'Serial', 'openMP', or 'CUDA'")
     return normalized
 
 def get_args():
@@ -67,7 +67,7 @@ def get_args():
     parser.add_argument(
         "--kokkos-build",
         type=parse_kokkos_build,
-        choices=["openMP", "CUDA"],
+        choices=["Serial", "openMP", "CUDA"],
         default="openMP",
         help="Kokkos build backend (default: openMP).",
     )
