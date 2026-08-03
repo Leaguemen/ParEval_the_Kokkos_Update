@@ -157,19 +157,41 @@ def _supports_sampling_for_gpt5(reasoning_effort: str) -> bool:
     # GPT-5.1/5.2: temperature/top_p only supported when reasoning effort is "none"
     return reasoning_effort == "none"
 
-def _get_usage_total_tokens(obj) -> int:
-    # Best-effort across endpoints/SDK versions
+def _value(obj, name, default=0):
+    """Read one SDK field from either an object or a dictionary."""
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        return obj.get(name, default)
+    return getattr(obj, name, default)
+
+
+def _get_token_usage(obj) -> dict:
+    """Return mutually exclusive input, visible-output, and reasoning counts."""
     usage = getattr(obj, "usage", None)
     if usage is None:
-        return 0
-    # ChatCompletions: usage.total_tokens
-    if hasattr(usage, "total_tokens") and usage.total_tokens is not None:
-        return usage.total_tokens
-    # Responses: sometimes usage has input_tokens/output_tokens
-    it = getattr(usage, "input_tokens", 0) or 0
-    ot = getattr(usage, "output_tokens", 0) or 0
-    rt = getattr(usage, "reasoning_tokens", 0) or 0
-    return it + ot + rt
+        return {"input_tokens": 0, "output_tokens": 0, "inference_tokens": 0}
+
+    # Responses uses input/output_tokens; Chat Completions uses
+    # prompt/completion_tokens. In both APIs reasoning is included in the
+    # provider's output count, so subtract it to obtain visible output tokens.
+    input_tokens = (_value(usage, "input_tokens", None)
+                    or _value(usage, "prompt_tokens", 0) or 0)
+    billed_output_tokens = (_value(usage, "output_tokens", None)
+                            or _value(usage, "completion_tokens", 0) or 0)
+    details = (_value(usage, "output_tokens_details", None)
+               or _value(usage, "completion_tokens_details", None))
+    inference_tokens = _value(details, "reasoning_tokens", 0) or 0
+    return {
+        "input_tokens": input_tokens,
+        "output_tokens": max(billed_output_tokens - inference_tokens, 0),
+        "inference_tokens": inference_tokens,
+    }
+
+
+def _add_token_usage(total: dict, usage: dict) -> None:
+    for category in total:
+        total[category] += usage[category]
 
 def main():
     args = get_args()
@@ -191,10 +213,11 @@ def main():
                    o["name"] == prompt["name"] and \
                    o["parallelism_model"] == prompt["parallelism_model"] and \
                    "outputs" in o and \
+                   "token_usage" in o and \
                    len(o["outputs"]) == args.num_samples_per_prompt and \
                    o["temperature"] == args.temperature and \
                    o["top_p"] == args.top_p:
-                    for col in ["temperature", "top_p", "do_sample", "max_new_tokens", "outputs"]:
+                    for col in ["temperature", "top_p", "do_sample", "max_new_tokens", "token_usage", "outputs"]:
                         prompt[col] = o[col]
                     copy_count += 1
                     break
@@ -240,6 +263,11 @@ def main():
         prompt["top_p"] = args.top_p
         prompt["do_sample"] = True
         prompt["max_new_tokens"] = args.max_new_tokens
+        prompt_token_usage = {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "inference_tokens": 0,
+        }
 
         # generate the outputs
         if args.model.startswith("gpt-5"):
@@ -271,11 +299,15 @@ def main():
                 outputs.append(out_text)
 
                 # token accounting
-                token_counter += _get_usage_total_tokens(resp)
-                token_rate_counter += _get_usage_total_tokens(resp)
+                usage = _get_token_usage(resp)
+                _add_token_usage(prompt_token_usage, usage)
+                used_tokens = sum(usage.values())
+                token_counter += used_tokens
+                token_rate_counter += used_tokens
 
             outputs = [postprocess(original_prompt, o) for o in outputs]
             prompt["outputs"] = outputs
+            prompt["token_usage"] = prompt_token_usage
 
         else:
             # Your existing chat.completions path for older models
@@ -295,8 +327,12 @@ def main():
             outputs = [postprocess(original_prompt, o) for o in outputs]
             prompt["outputs"] = outputs
 
-            token_counter += completion.usage.total_tokens
-            token_rate_counter += completion.usage.total_tokens
+            usage = _get_token_usage(completion)
+            _add_token_usage(prompt_token_usage, usage)
+            prompt["token_usage"] = prompt_token_usage
+            used_tokens = sum(usage.values())
+            token_counter += used_tokens
+            token_rate_counter += used_tokens
         # check if we should stop
         if MAX_REQUESTS is not None and request_counter >= MAX_REQUESTS:
             print(f"Stopping after {request_counter} requests.")

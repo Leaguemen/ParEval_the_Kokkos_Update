@@ -77,6 +77,13 @@ def get_args():
         action="store_true",
         help="Overwrite complete outputs already present in the output file.",
     )
+    parser.add_argument(
+        "--reasoning-effort",
+        type=str,
+        default="medium",
+        choices=["low", "medium", "high", "xhigh", "max"],
+        help="Claude effort level used with adaptive thinking (default: medium).",
+    )
     parser.add_argument("--max-new-tokens", type=int, default=8192)
     parser.add_argument("--num-samples-per-prompt", type=int, default=20)
     return parser.parse_args()
@@ -151,13 +158,35 @@ def response_text(message) -> str:
     )
 
 
-def response_tokens(message) -> int:
+def _value(obj, name, default=0):
+    """Read one SDK field from either an object or a dictionary."""
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        return obj.get(name, default)
+    return getattr(obj, name, default)
+
+
+def response_token_usage(message) -> dict:
+    """Return mutually exclusive input, visible-output, and thinking counts."""
     usage = getattr(message, "usage", None)
     if usage is None:
-        return 0
-    return (getattr(usage, "input_tokens", 0) or 0) + (
-        getattr(usage, "output_tokens", 0) or 0
-    )
+        return {"input_tokens": 0, "output_tokens": 0, "inference_tokens": 0}
+
+    input_tokens = _value(usage, "input_tokens") or 0
+    billed_output_tokens = _value(usage, "output_tokens") or 0
+    output_details = _value(usage, "output_tokens_details", None)
+    inference_tokens = _value(output_details, "thinking_tokens") or 0
+    return {
+        "input_tokens": input_tokens,
+        "output_tokens": max(billed_output_tokens - inference_tokens, 0),
+        "inference_tokens": inference_tokens,
+    }
+
+
+def add_token_usage(total: dict, usage: dict) -> None:
+    for category in total:
+        total[category] += usage[category]
 
 
 def restore_outputs(prompts, args):
@@ -175,6 +204,8 @@ def restore_outputs(prompts, args):
                 and old.get("name") == prompt["name"]
                 and old.get("parallelism_model") == prompt["parallelism_model"]
                 and old.get("model") == args.model
+                and old.get("reasoning_effort") == args.reasoning_effort
+                and "token_usage" in old
                 and len(old.get("outputs", [])) == args.num_samples_per_prompt
             ):
                 for column in [
@@ -182,7 +213,9 @@ def restore_outputs(prompts, args):
                     "temperature",
                     "top_p",
                     "do_sample",
+                    "reasoning_effort",
                     "max_new_tokens",
+                    "token_usage",
                     "outputs",
                 ]:
                     prompt[column] = old[column]
@@ -239,7 +272,13 @@ def main():
         prompt["temperature"] = None
         prompt["top_p"] = None
         prompt["do_sample"] = False
+        prompt["reasoning_effort"] = args.reasoning_effort
         prompt["max_new_tokens"] = args.max_new_tokens
+        prompt_token_usage = {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "inference_tokens": 0,
+        }
         generated = []
 
         for _ in range(args.num_samples_per_prompt):
@@ -252,10 +291,14 @@ def main():
                 system=SYSTEM_TEMPLATE,
                 messages=[{"role": "user", "content": prompt_text}],
                 max_tokens=args.max_new_tokens,
+                thinking={"type": "adaptive"},
+                output_config={"effort": args.reasoning_effort},
             )
             generated.append(postprocess(original_prompt, response_text(message)))
 
-            used_tokens = response_tokens(message)
+            usage = response_token_usage(message)
+            add_token_usage(prompt_token_usage, usage)
+            used_tokens = sum(usage.values())
             request_counter += 1
             rate_request_counter += 1
             token_counter += used_tokens
@@ -283,6 +326,7 @@ def main():
 
         if generated:
             prompt["outputs"] = generated
+            prompt["token_usage"] = prompt_token_usage
             write_outputs(args.output, prompts)
 
         if stopped_early:
