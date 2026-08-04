@@ -1,5 +1,49 @@
-/* forward declare fft. computes fourier transform in-place */
-void fft(Kokkos::View<Kokkos::complex<double>*> &x);
+/* Compute the forward Fourier transform of x in-place. */
+void fft(Kokkos::View<Kokkos::complex<double>*> &x) {
+    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;
+
+    const size_type n = x.extent(0);
+    if (n < 2) {
+        return;
+    }
+
+    unsigned int levels = 0;
+    for (size_type value = n; value > 1; value >>= 1) {
+        ++levels;
+    }
+
+    Kokkos::View<Kokkos::complex<double>*> reordered("fft_reordered", n);
+    Kokkos::parallel_for(
+        "fft_bit_reverse", n, KOKKOS_LAMBDA(const size_type i) {
+            size_type value = i;
+            size_type reversed = 0;
+            for (unsigned int bit = 0; bit < levels; ++bit) {
+                reversed = (reversed << 1) | (value & 1);
+                value >>= 1;
+            }
+            reordered(reversed) = x(i);
+        });
+    Kokkos::deep_copy(x, reordered);
+
+    constexpr double pi = 3.141592653589793238462643383279502884;
+    for (size_type length = 2; length <= n; length <<= 1) {
+        const size_type half = length / 2;
+        const double angle = -2.0 * pi / static_cast<double>(length);
+        Kokkos::parallel_for(
+            "fft_butterfly", n / 2, KOKKOS_LAMBDA(const size_type k) {
+                const size_type group = k / half;
+                const size_type offset = k % half;
+                const size_type first = group * length + offset;
+                const double phase = angle * static_cast<double>(offset);
+                const Kokkos::complex<double> twiddle(Kokkos::cos(phase), Kokkos::sin(phase));
+                const Kokkos::complex<double> even = x(first);
+                const Kokkos::complex<double> odd = x(first + half) * twiddle;
+                x(first) = even + odd;
+                x(first + half) = even - odd;
+            });
+        Kokkos::fence();
+    }
+}
 
 /* Compute the inverse fourier transform of x in-place.
    Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.

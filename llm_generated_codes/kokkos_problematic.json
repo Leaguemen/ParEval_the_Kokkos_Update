@@ -1,0 +1,102 @@
+[
+  {
+    "problem_type": "fft",
+    "language": "cpp",
+    "name": "05_fft_inverse_fft",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Compute the forward Fourier transform of x in-place. */\nvoid fft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 2) {\n        return;\n    }\n\n    unsigned int levels = 0;\n    for (size_type value = n; value > 1; value >>= 1) {\n        ++levels;\n    }\n\n    Kokkos::View<Kokkos::complex<double>*> reordered(\"fft_reordered\", n);\n    Kokkos::parallel_for(\n        \"fft_bit_reverse\", n, KOKKOS_LAMBDA(const size_type i) {\n            size_type value = i;\n            size_type reversed = 0;\n            for (unsigned int bit = 0; bit < levels; ++bit) {\n                reversed = (reversed << 1) | (value & 1);\n                value >>= 1;\n            }\n            reordered(reversed) = x(i);\n        });\n    Kokkos::deep_copy(x, reordered);\n\n    constexpr double pi = 3.141592653589793238462643383279502884;\n    for (size_type length = 2; length <= n; length <<= 1) {\n        const size_type half = length / 2;\n        const double angle = -2.0 * pi / static_cast<double>(length);\n        Kokkos::parallel_for(\n            \"fft_butterfly\", n / 2, KOKKOS_LAMBDA(const size_type k) {\n                const size_type group = k / half;\n                const size_type offset = k % half;\n                const size_type first = group * length + offset;\n                const double phase = angle * static_cast<double>(offset);\n                const Kokkos::complex<double> twiddle(Kokkos::cos(phase), Kokkos::sin(phase));\n                const Kokkos::complex<double> even = x(first);\n                const Kokkos::complex<double> odd = x(first + half) * twiddle;\n                x(first) = even + odd;\n                x(first + half) = even - odd;\n            });\n        Kokkos::fence();\n    }\n}\n\n/* Compute the inverse fourier transform of x in-place.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n   \n   input: [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n   output: [{0.5,0}, {0.125,0.301777}, {0,-0}, {0.125,0.0517767}, {0,-0}, {0.125,-0.0517767}, {0,-0}, {0.125,-0.301777}]\n*/\nvoid ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 8192,
+    "outputs": [
+      "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 1) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+      "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n == 0) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+      "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 1) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+      "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 1) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+      "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n == 0) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double inv_n = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * inv_n, -x(i).imag() * inv_n);\n        });\n    Kokkos::fence();\n}"
+    ],
+    "token_usage": {
+      "input_tokens": 5550,
+      "output_tokens": 1696,
+      "inference_tokens": 744
+    }
+  },
+  {
+    "problem_type": "histogram",
+    "language": "cpp",
+    "name": "24_histogram_count_quartile",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Count the number of doubles in the vector x that have a fractional part \n   in [0, 0.25), [0.25, 0.5), [0.5, 0.75), and [0.75, 1). Store the counts in `bins`.\n   Use Kokkos to compute in parallel. Assume that Kokkos has already been initialized.\n   Increment shared bins atomically with Kokkos::atomic_inc(&bins(index)); do not use\n   the deprecated Kokkos::atomic_increment function.\n   Examples:\n\n   input: [7.8, 4.2, 9.1, 7.6, 0.27, 1.5, 3.8]\n   output: [2, 1, 2, 2]\n\n   input: [1.9, 0.2, 0.6, 10.1, 7.4]\n   output: [2, 1, 1, 1]\n*/\nvoid countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 8192,
+    "outputs": [
+      "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::deep_copy(bins, 0);\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    const double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index < 0) index = 0;\n    if (index > 3) index = 3;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+      "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index < 0) index = 0;\n    if (index > 3) index = 3;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+      "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::parallel_for(\"zero_bins\", 4, KOKKOS_LAMBDA(const int i) {\n    bins(i) = 0;\n  });\n  Kokkos::fence();\n\n  Kokkos::parallel_for(\"count_quartiles\", x.extent(0), KOKKOS_LAMBDA(const int i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index > 3) index = 3;\n    if (index < 0) index = 0;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+      "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::parallel_for(\"zeroBins\", 4, KOKKOS_LAMBDA(const int i) {\n    bins(i) = 0;\n  });\n  Kokkos::fence();\n\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index > 3) index = 3;\n    if (index < 0) index = 0;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+      "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::deep_copy(bins, 0);\n\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index < 0) index = 0;\n    if (index > 3) index = 3;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}"
+    ],
+    "token_usage": {
+      "input_tokens": 2520,
+      "output_tokens": 1233,
+      "inference_tokens": 809
+    }
+  },
+  {
+    "problem_type": "sparse_la",
+    "language": "cpp",
+    "name": "48_sparse_la_sparse_axpy",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Element {\n\tsize_t index;\n  double value;\n};\n\n/* Compute z = alpha*x+y where x and y are sparse vectors. Store the result in the dense vector z.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Kokkos Views are lightweight handles and must be passed by value. Use atomic additions when\n   updating z because multiple sparse elements may have the same index.\n   Example:\n   \n   input: x=[{5, 12}, {8, 3}, {12, -1}], y=[{3, 1}, {5, -2}, {7, 1}, {8, -3}], alpha=1\n   output: z=[0, 0, 0, 1, 0, 10, 0, 1, 0, 0, 0, 0, -1]\n*/\nvoid sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 8192,
+    "outputs": [
+      "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+      "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+      "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+      "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+      "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}"
+    ],
+    "token_usage": {
+      "input_tokens": 2535,
+      "output_tokens": 1585,
+      "inference_tokens": 39
+    }
+  },
+  {
+    "problem_type": "search",
+    "language": "cpp",
+    "name": "39_search_xor_contains",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Return true if `val` is only in one of vectors x or y.\n   Return false if it is in both or neither.\n   Use Kokkos to search in parallel. Assume Kokkos has already been initialized.\n   Examples:\n\n   input: x=[1,8,4,3,2], y=[3,4,4,1,1,7], val=7\n   output: true\n\n   input: x=[1,8,4,3,2], y=[3,4,4,1,1,7], val=1\n   output: false\n*/\nbool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 8192,
+    "outputs": [
+      "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(inX));\n\n  int inY = 0;\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(inY));\n\n  return (inX != 0) != (inY != 0);\n}",
+      "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  int inY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(inX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(inY));\n\n  Kokkos::fence();\n\n  return (inX != 0) != (inY != 0);\n}",
+      "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  int inY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::LOr<int>(inX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::LOr<int>(inY));\n\n  Kokkos::fence();\n\n  return (inX != 0) != (inY != 0);\n}",
+      "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int foundInX = 0;\n  int foundInY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(foundInX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(foundInY));\n\n  Kokkos::fence();\n\n  return (foundInX != 0) != (foundInY != 0);\n}",
+      "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  int inY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(inX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(inY));\n\n  Kokkos::fence();\n\n  return (inX != 0) != (inY != 0);\n}"
+    ],
+    "token_usage": {
+      "input_tokens": 1915,
+      "output_tokens": 1408,
+      "inference_tokens": 102
+    }
+  }
+]

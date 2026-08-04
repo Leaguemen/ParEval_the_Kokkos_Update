@@ -1,0 +1,722 @@
+[
+    {
+        "problem_type": "fft",
+        "language": "cpp",
+        "name": "05_fft_inverse_fft",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\n/* Compute the forward Fourier transform of x in-place. */\nvoid fft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 2) {\n        return;\n    }\n\n    unsigned int levels = 0;\n    for (size_type value = n; value > 1; value >>= 1) {\n        ++levels;\n    }\n\n    Kokkos::View<Kokkos::complex<double>*> reordered(\"fft_reordered\", n);\n    Kokkos::parallel_for(\n        \"fft_bit_reverse\", n, KOKKOS_LAMBDA(const size_type i) {\n            size_type value = i;\n            size_type reversed = 0;\n            for (unsigned int bit = 0; bit < levels; ++bit) {\n                reversed = (reversed << 1) | (value & 1);\n                value >>= 1;\n            }\n            reordered(reversed) = x(i);\n        });\n    Kokkos::deep_copy(x, reordered);\n\n    constexpr double pi = 3.141592653589793238462643383279502884;\n    for (size_type length = 2; length <= n; length <<= 1) {\n        const size_type half = length / 2;\n        const double angle = -2.0 * pi / static_cast<double>(length);\n        Kokkos::parallel_for(\n            \"fft_butterfly\", n / 2, KOKKOS_LAMBDA(const size_type k) {\n                const size_type group = k / half;\n                const size_type offset = k % half;\n                const size_type first = group * length + offset;\n                const double phase = angle * static_cast<double>(offset);\n                const Kokkos::complex<double> twiddle(Kokkos::cos(phase), Kokkos::sin(phase));\n                const Kokkos::complex<double> even = x(first);\n                const Kokkos::complex<double> odd = x(first + half) * twiddle;\n                x(first) = even + odd;\n                x(first + half) = even - odd;\n            });\n        Kokkos::fence();\n    }\n}\n\n/* Compute the inverse fourier transform of x in-place.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n   \n   input: [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n   output: [{0.5,0}, {0.125,0.301777}, {0,-0}, {0.125,0.0517767}, {0,-0}, {0.125,-0.0517767}, {0,-0}, {0.125,-0.301777}]\n*/\nvoid ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 8192,
+        "outputs": [
+            {
+                "generated_output": "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 1) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0071328136,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0027389982,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0014417648,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmph4ge582w\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/05_fft_inverse_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00273899820000\nBestSequential: 0.00713281360000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00144176480000\nBestSequential: 0.00728338020000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n == 0) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0072885064,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0027170142,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.001378549,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpthoulg6i\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/05_fft_inverse_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00271701420000\nBestSequential: 0.00737998760000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00137854900000\nBestSequential: 0.00728850640000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 1) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0072009156,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.002846862,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0013983308,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmph5valeb4\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/05_fft_inverse_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00284686200000\nBestSequential: 0.00720091560000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00139833080000\nBestSequential: 0.00729038340000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n < 1) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double scale = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * scale, -x(i).imag() * scale);\n        });\n    Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0071881374,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0027687622,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.001394863,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpm3jwi455\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/05_fft_inverse_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00276876220000\nBestSequential: 0.00718813740000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00139486300000\nBestSequential: 0.00733157400000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void ifft(Kokkos::View<Kokkos::complex<double>*> &x) {\n    using size_type = Kokkos::View<Kokkos::complex<double>*>::size_type;\n\n    const size_type n = x.extent(0);\n    if (n == 0) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"ifft_conj_pre\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real(), -x(i).imag());\n        });\n    Kokkos::fence();\n\n    fft(x);\n\n    const double inv_n = 1.0 / static_cast<double>(n);\n    Kokkos::parallel_for(\n        \"ifft_conj_post\", n, KOKKOS_LAMBDA(const size_type i) {\n            x(i) = Kokkos::complex<double>(x(i).real() * inv_n, -x(i).imag() * inv_n);\n        });\n    Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.007209812,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.00273008,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0014273528,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpptccv2w7\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/05_fft_inverse_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00273008000000\nBestSequential: 0.00720981200000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00142735280000\nBestSequential: 0.00734013200000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ],
+        "token_usage": {
+            "input_tokens": 5550,
+            "output_tokens": 1696,
+            "inference_tokens": 744
+        }
+    },
+    {
+        "problem_type": "histogram",
+        "language": "cpp",
+        "name": "24_histogram_count_quartile",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\n/* Count the number of doubles in the vector x that have a fractional part \n   in [0, 0.25), [0.25, 0.5), [0.5, 0.75), and [0.75, 1). Store the counts in `bins`.\n   Use Kokkos to compute in parallel. Assume that Kokkos has already been initialized.\n   Increment shared bins atomically with Kokkos::atomic_inc(&bins(index)); do not use\n   the deprecated Kokkos::atomic_increment function.\n   Examples:\n\n   input: [7.8, 4.2, 9.1, 7.6, 0.27, 1.5, 3.8]\n   output: [2, 1, 2, 2]\n\n   input: [1.9, 0.2, 0.6, 10.1, 7.4]\n   output: [2, 1, 1, 1]\n*/\nvoid countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 8192,
+        "outputs": [
+            {
+                "generated_output": "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::deep_copy(bins, 0);\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    const double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index < 0) index = 0;\n    if (index > 3) index = 3;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0396678514,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0378122558,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0350920478,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpqe2cl317\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/24_histogram_count_quartile/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03781225580000\nBestSequential: 0.03966785140000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03509204780000\nBestSequential: 0.04058130060000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index < 0) index = 0;\n    if (index > 3) index = 3;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0427386262,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.037243478,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0350563136,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpar5_tw94\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/24_histogram_count_quartile/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03724347800000\nBestSequential: 0.04307366520000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03505631360000\nBestSequential: 0.04273862620000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::parallel_for(\"zero_bins\", 4, KOKKOS_LAMBDA(const int i) {\n    bins(i) = 0;\n  });\n  Kokkos::fence();\n\n  Kokkos::parallel_for(\"count_quartiles\", x.extent(0), KOKKOS_LAMBDA(const int i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index > 3) index = 3;\n    if (index < 0) index = 0;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0415239228,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0468124462,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.03499977,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpsm025j5p\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/24_histogram_count_quartile/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.04681244620000\nBestSequential: 0.04248612320000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03499977000000\nBestSequential: 0.04152392280000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::parallel_for(\"zeroBins\", 4, KOKKOS_LAMBDA(const int i) {\n    bins(i) = 0;\n  });\n  Kokkos::fence();\n\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index > 3) index = 3;\n    if (index < 0) index = 0;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0425181058,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0441038152,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.035045758,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpojfxk46j\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/24_histogram_count_quartile/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.04410381520000\nBestSequential: 0.04316479360000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03504575800000\nBestSequential: 0.04251810580000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void countQuartiles(Kokkos::View<const double*> const& x, Kokkos::View<size_t[4]> &bins) {\n  Kokkos::deep_copy(bins, 0);\n\n  Kokkos::parallel_for(\"countQuartiles\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n    double frac = x(i) - Kokkos::floor(x(i));\n    int index = static_cast<int>(frac * 4.0);\n    if (index < 0) index = 0;\n    if (index > 3) index = 3;\n    Kokkos::atomic_inc(&bins(index));\n  });\n  Kokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0402030136,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0370230708,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0350352992,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp1s5kfqgf\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/24_histogram_count_quartile/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03702307080000\nBestSequential: 0.04020301360000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.03503529920000\nBestSequential: 0.04082069540000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ],
+        "token_usage": {
+            "input_tokens": 2520,
+            "output_tokens": 1233,
+            "inference_tokens": 809
+        }
+    },
+    {
+        "problem_type": "sparse_la",
+        "language": "cpp",
+        "name": "48_sparse_la_sparse_axpy",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Element {\n\tsize_t index;\n  double value;\n};\n\n/* Compute z = alpha*x+y where x and y are sparse vectors. Store the result in the dense vector z.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Kokkos Views are lightweight handles and must be passed by value. Use atomic additions when\n   updating z because multiple sparse elements may have the same index.\n   Example:\n   \n   input: x=[{5, 12}, {8, 3}, {12, -1}], y=[{3, 1}, {5, -2}, {7, 1}, {8, -3}], alpha=1\n   output: z=[0, 0, 0, 1, 0, 10, 0, 1, 0, 0, 0, 0, -1]\n*/\nvoid sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 8192,
+        "outputs": [
+            {
+                "generated_output": "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0004313024,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0001936136,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.000227931,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp_xoybaro\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/48_sparse_la_sparse_axpy/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00019361360000\nBestSequential: 0.00043130240000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00022793100000\nBestSequential: 0.00043425860000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0004301964,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0002512372,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0002323212,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp9t9gakc9\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/48_sparse_la_sparse_axpy/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00025123720000\nBestSequential: 0.00043019640000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00023232120000\nBestSequential: 0.00043364040000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0004329906,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0002207132,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0002255812,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpzx6cntbs\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/48_sparse_la_sparse_axpy/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00022071320000\nBestSequential: 0.00043550660000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00022558120000\nBestSequential: 0.00043299060000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0004294362,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0002150672,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0002344076,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmppptef642\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/48_sparse_la_sparse_axpy/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00021506720000\nBestSequential: 0.00042943620000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00023440760000\nBestSequential: 0.00043264040000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {\n\tKokkos::parallel_for(\"zero_z\", z.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tz(i) = 0.0;\n\t});\n\tKokkos::fence();\n\n\tKokkos::parallel_for(\"axpy_x\", x.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(x(i).index), alpha * x(i).value);\n\t});\n\n\tKokkos::parallel_for(\"axpy_y\", y.extent(0), KOKKOS_LAMBDA(const size_t i) {\n\t\tKokkos::atomic_add(&z(y(i).index), y(i).value);\n\t});\n\tKokkos::fence();\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0004324802,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.000193855,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0004779864,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpqax4qg_s\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/48_sparse_la_sparse_axpy/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00019385500000\nBestSequential: 0.00043248020000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00047798640000\nBestSequential: 0.00043401060000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ],
+        "token_usage": {
+            "input_tokens": 2535,
+            "output_tokens": 1585,
+            "inference_tokens": 39
+        }
+    },
+    {
+        "problem_type": "search",
+        "language": "cpp",
+        "name": "39_search_xor_contains",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\n/* Return true if `val` is only in one of vectors x or y.\n   Return false if it is in both or neither.\n   Use Kokkos to search in parallel. Assume Kokkos has already been initialized.\n   Examples:\n\n   input: x=[1,8,4,3,2], y=[3,4,4,1,1,7], val=7\n   output: true\n\n   input: x=[1,8,4,3,2], y=[3,4,4,1,1,7], val=1\n   output: false\n*/\nbool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 8192,
+        "outputs": [
+            {
+                "generated_output": "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(inX));\n\n  int inY = 0;\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(inY));\n\n  return (inX != 0) != (inY != 0);\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 6.22e-07,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0005957776,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0006702518,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpozbnbq_6\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/39_search_xor_contains/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00059577760000\nBestSequential: 0.00000062200000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00067025180000\nBestSequential: 0.00000064800000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  int inY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(inX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(inY));\n\n  Kokkos::fence();\n\n  return (inX != 0) != (inY != 0);\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 4.66e-07,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0005096462,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.000574136,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpas_rti_g\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/39_search_xor_contains/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00050964620000\nBestSequential: 0.00000046600000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00057413600000\nBestSequential: 0.00000049400000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  int inY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::LOr<int>(inX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::LOr<int>(inY));\n\n  Kokkos::fence();\n\n  return (inX != 0) != (inY != 0);\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 5.38e-07,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0005260504,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.000598606,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmplsb77l6b\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/39_search_xor_contains/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00052605040000\nBestSequential: 0.00000053800000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00059860600000\nBestSequential: 0.00000057200000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int foundInX = 0;\n  int foundInY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(foundInX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(foundInY));\n\n  Kokkos::fence();\n\n  return (foundInX != 0) != (foundInY != 0);\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 4.98e-07,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0006400058,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0005648118,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpq9o2iqyn\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/39_search_xor_contains/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00064000580000\nBestSequential: 0.00000066600000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00056481180000\nBestSequential: 0.00000049800000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            },
+            {
+                "generated_output": "bool xorContains(Kokkos::View<const int*> const& x, Kokkos::View<const int*> const& y, int val) {\n  int inX = 0;\n  int inY = 0;\n\n  Kokkos::parallel_reduce(\"xorContains_x\", x.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (x(i) == val) found = 1;\n    }, Kokkos::Max<int>(inX));\n\n  Kokkos::parallel_reduce(\"xorContains_y\", y.extent(0),\n    KOKKOS_LAMBDA(const int i, int& found) {\n      if (y(i) == val) found = 1;\n    }, Kokkos::Max<int>(inY));\n\n  Kokkos::fence();\n\n  return (inX != 0) != (inY != 0);\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 5.56e-07,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0005035302,
+                        "exit_code": 0,
+                        "num_threads": 8
+                    },
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0006524336,
+                        "exit_code": 0,
+                        "num_threads": 32
+                    }
+                ],
+                "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpp4lofpji\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/39_search_xor_contains/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00050353020000\nBestSequential: 0.00000055600000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 0.00065243360000\nBestSequential: 0.00000061400000\n",
+                "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+                "tle": false
+            }
+        ],
+        "token_usage": {
+            "input_tokens": 1915,
+            "output_tokens": 1408,
+            "inference_tokens": 102
+        }
+    }
+]

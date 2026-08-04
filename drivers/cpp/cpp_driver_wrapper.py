@@ -202,6 +202,9 @@ class CppDriverWrapper(DriverWrapper):
         #assert len(parts) > 1, f"Could not parse return type from {parts}"
         #parts.insert(1, "NO_INLINE")
         #return "\n".join(content.split("\n")[:-1] + [" ".join(parts)])
+        # Prompt files normally end at the opening function declaration, but a
+        # trailing newline must not turn the declaration into an empty line.
+        content = content.rstrip()
         last_line = content.split( "\n" )[-1]
         last_line = "// " + last_line
         new_line = "\n".join( content.split( "\n" )[:-1]) + "\n" + last_line
@@ -210,6 +213,7 @@ class CppDriverWrapper(DriverWrapper):
     def patch_output( self, content: str, output: str ) -> str:
         try:
             # 関数名と中括弧{ が同じ行にあることを期待
+            content = content.rstrip()
             last_line = content.split( "\n" )[-1]
             last_line_removed_space = last_line.replace( " ", "" )
             last_line_removed_space = last_line_removed_space.replace( "\t", "" )

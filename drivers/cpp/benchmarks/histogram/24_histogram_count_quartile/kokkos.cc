@@ -4,6 +4,8 @@
 // /* Count the number of doubles in the vector x that have a fractional part 
 //    in [0, 0.25), [0.25, 0.5), [0.5, 0.75), and [0.75, 1). Store the counts in `bins`.
 //    Use Kokkos to compute in parallel. Assume that Kokkos has already been initialized.
+//    Increment shared bins atomically with Kokkos::atomic_inc(&bins(index)); do not use
+//    the deprecated Kokkos::atomic_increment function.
 //    Examples:
 // 
 //    input: [7.8, 4.2, 9.1, 7.6, 0.27, 1.5, 3.8]
@@ -89,9 +91,12 @@ bool validate(Context *ctx) {
 
         // compute test result
         countQuartiles(x, test);
-        
-        for (int j = 0; j < 10; j += 1) {
-            if (correct[j] != test[j]) {
+
+        // The default View memory space may be device-only. Copy the four bins
+        // to host memory before validating them.
+        auto test_host = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), test);
+        for (size_t j = 0; j < correct.size(); j += 1) {
+            if (correct[j] != test_host(j)) {
                 return false;
             }
         }

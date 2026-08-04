@@ -6,14 +6,16 @@
 //   double value;
 // };
 // 
-// /* Compute z = alpha*x+y where x and y are sparse vectors. Store the result in z.
+// /* Compute z = alpha*x+y where x and y are sparse vectors. Store the result in the dense vector z.
 //    Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.
+//    Kokkos Views are lightweight handles and must be passed by value. Use atomic additions when
+//    updating z because multiple sparse elements may have the same index.
 //    Example:
 //    
 //    input: x=[{5, 12}, {8, 3}, {12, -1}], y=[{3, 1}, {5, -2}, {7, 1}, {8, -3}], alpha=1
-//    output: z=[{3, 1}, {5, 10}, {7, 1}, {12, -1}]
+//    output: z=[0, 0, 0, 1, 0, 10, 0, 1, 0, 0, 0, 0, -1]
 // */
-// void sparseAxpy(double alpha, Kokkos::View<const Element*> &x, Kokkos::View<const Element*> &y, Kokkos::View<double*> &z) {
+// void sparseAxpy(double alpha, Kokkos::View<const Element*> x, Kokkos::View<const Element*> y, Kokkos::View<double*> z) {
 
 #include <algorithm>
 #include <numeric>
@@ -31,12 +33,13 @@ struct Context {
     Kokkos::View<Element*> x, y;
     Kokkos::View<double*> z;
     Kokkos::View<const Element*> x_const, y_const;
-    std::vector<Element> xHost, yHost, zHost;
+    std::vector<Element> xHost, yHost;
+    std::vector<double> zHost;
     size_t N;
 };
 
 void reset(Context *ctx) {
-    for (size_t i = 0; i < x.size(); i++) {
+    for (size_t i = 0; i < ctx->xHost.size(); i++) {
         ctx->xHost[i] = {rand() % ctx->N, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
         ctx->yHost[i] = {rand() % ctx->N, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
     }
@@ -48,10 +51,8 @@ void reset(Context *ctx) {
         return a.index < b.index;
     });
 
-    for (size_t i = 0; i < ctx->xHost.size(); i++) {
-        ctx->x(i) = ctx->xHost[i];
-        ctx->y(i) = ctx->yHost[i];
-    }
+    copyVectorToView(ctx->xHost, ctx->x);
+    copyVectorToView(ctx->yHost, ctx->y);
     ctx->x_const = ctx->x;
     ctx->y_const = ctx->y;
 
@@ -95,32 +96,28 @@ bool validate(Context *ctx) {
 
     std::vector<Element> xHost(nVals);
     std::vector<Element> yHost(nVals);
-    std::vector<Element> correct(TEST_SIZE), test(TEST_SIZE);
+    std::vector<double> correct(TEST_SIZE), test(TEST_SIZE);
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
         // set up input
         double alpha = (rand() / (double) RAND_MAX) * 2.0 - 1.0;
         for (size_t i = 0; i < x.size(); i++) {
-            xHost[i] = {rand() % ctx->N, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
+            xHost[i] = {rand() % TEST_SIZE, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
         }
         std::sort(xHost.begin(), xHost.end(), [](Element const& a, Element const& b) {
             return a.index < b.index;
         });
-        for (size_t i = 0; i < x.size(); i++) {
-            x(i) = xHost[i];
-        }
+        copyVectorToView(xHost, x);
         Kokkos::View<const Element*> x_const = x;
 
         for (size_t i = 0; i < y.size(); i++) {
-            yHost[i] = {rand() % ctx->N, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
+            yHost[i] = {rand() % TEST_SIZE, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
         }
         std::sort(yHost.begin(), yHost.end(), [](Element const& a, Element const& b) {
             return a.index < b.index;
         });
-        for (size_t i = 0; i < y.size(); i++) {
-            y(i) = yHost[i];
-        }
+        copyVectorToView(yHost, y);
         Kokkos::View<const Element*> y_const = y;
 
         std::fill(correct.begin(), correct.end(), 0.0);
@@ -130,7 +127,7 @@ bool validate(Context *ctx) {
         correctSparseAxpy(alpha, xHost, yHost, correct);
 
         // compute test result
-        sparseAxpy(alpha, x, y, z);
+        sparseAxpy(alpha, x_const, y_const, z);
 
         copyViewToVector(z, test);
         
