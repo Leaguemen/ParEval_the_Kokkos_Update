@@ -38,6 +38,38 @@ void sortCOO(std::vector<COOElement> &A) {
     });
 }
 
+void buildValidLUMatrix(
+    std::vector<COOElement> &A,
+    std::vector<size_t> const& rows,
+    std::vector<size_t> const& columns,
+    std::vector<double> const& values,
+    size_t N) {
+    // Canonicalize duplicate COO coordinates so both overwrite- and
+    // accumulation-based readers see the same matrix.
+    std::map<std::pair<size_t, size_t>, double> entries;
+    for (size_t i = 0; i < rows.size(); ++i) {
+        entries[{rows[i], columns[i]}] += values[i];
+    }
+
+    // Strict row diagonal dominance guarantees nonsingularity and avoids the
+    // zero pivots that make unpivoted Doolittle LU undefined.
+    std::vector<double> offDiagonalSum(N, 0.0);
+    for (auto const& [coordinate, value] : entries) {
+        if (coordinate.first != coordinate.second) {
+            offDiagonalSum[coordinate.first] += std::abs(value);
+        }
+    }
+    for (size_t i = 0; i < N; ++i) {
+        entries[{i, i}] = offDiagonalSum[i] + 1.0;
+    }
+
+    A.clear();
+    A.reserve(entries.size());
+    for (auto const& [coordinate, value] : entries) {
+        A.push_back({coordinate.first, coordinate.second, value});
+    }
+}
+
 bool isCOOEqual(std::vector<COOElement> &a, std::vector<COOElement> &b, double epsilon = 1e-6) {
     if (a.size() != b.size()) {
         return false;
@@ -60,12 +92,7 @@ void reset(Context *ctx) {
     BCAST(ctx->columns, UNSIGNED_LONG);
     BCAST(ctx->values, DOUBLE);
 
-    ctx->A.reserve(ctx->rows.size());
-    ctx->A.clear();
-    for (int i = 0; i < ctx->rows.size(); i += 1) {
-        ctx->A.push_back({ctx->rows[i], ctx->columns[i], ctx->values[i]});
-    }
-    sortCOO(ctx->A);
+    buildValidLUMatrix(ctx->A, ctx->rows, ctx->columns, ctx->values, ctx->N);
     
     std::fill(ctx->L.begin(), ctx->L.end(), 0.0);
     std::fill(ctx->U.begin(), ctx->U.end(), 0.0);
@@ -111,19 +138,14 @@ bool validate(Context *ctx) {
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
         // set up input
-        fillRand(rows, 0UL, TEST_SIZE-1);
-        fillRand(columns, 0UL, TEST_SIZE-1);
+        fillRand(rows, 0UL, TEST_SIZE);
+        fillRand(columns, 0UL, TEST_SIZE);
         fillRand(values, -10.0, 10.0);
         BCAST(rows, UNSIGNED_LONG);
         BCAST(columns, UNSIGNED_LONG);
         BCAST(values, DOUBLE);
 
-        A.reserve(rows.size());
-        A.clear();
-        for (int i = 0; i < rows.size(); i += 1) {
-            A.push_back({rows[i], columns[i], values[i]});
-        }
-        sortCOO(A);
+        buildValidLUMatrix(A, rows, columns, values, TEST_SIZE);
 
         // compute correct result
         std::fill(L_correct.begin(), L_correct.end(), 0.0);

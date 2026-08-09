@@ -13,7 +13,7 @@ void NO_INLINE correctFft(std::vector<std::complex<double>> &x) {
 	// DFT
 	unsigned int N = x.size(), k = N, n;
 	double thetaT = 3.14159265358979323846264338328L / N;
-	std::complex<double> phiT = std::complex<double>(std::cos(thetaT), -std::sin(thetaT)), T;
+	std::complex<double> phiT = std::complex<double>(std::cos(thetaT), std::sin(thetaT)), T;
 	while (k > 1) {
 		n = k;
 		k >>= 1;
@@ -48,10 +48,12 @@ void NO_INLINE correctFft(std::vector<std::complex<double>> &x) {
 		}
 	}
 
-	// conjugate
+	// Conjugate the positive-exponent transform. This produces the signs shown
+	// in the prompt for real input while also honoring complex input values.
 	for (size_t i = 0; i < x.size(); i += 1) {
 		x[i] = std::conj(x[i]);
 	}
+
 }
 
 void fftCooleyTookey(std::vector<std::complex<double>>& x) {

@@ -17,7 +17,8 @@
 void NO_INLINE correctLuFactorize(std::vector<COOElement> const& A, std::vector<double> &L, std::vector<double> &U, size_t N) {
    std::vector<std::vector<double>> fullA(N, std::vector<double>(N, 0));
    for (const auto& element : A) {
-      fullA[element.row][element.column] = element.value;
+      // COO entries with the same coordinate contribute to the same matrix entry.
+      fullA[element.row][element.column] += element.value; // was fullA[element.row][element.column] = element.value;
    }
    
    // LU factorization algorithm

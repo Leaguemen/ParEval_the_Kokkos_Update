@@ -19,10 +19,17 @@ void NO_INLINE correctCellsXOR(std::vector<int> const& input, std::vector<int> &
     for (size_t i = 0; i < N; ++i) {
         for (size_t j = 0; j < N; ++j) {
             int count = 0;
-            if (i > 0 && input[(i-1)*N + j] == 1) ++count;
-            if (i < N-1 && input[(i+1)*N + j] == 1) ++count;
-            if (j > 0 && input[i*N + j-1] == 1) ++count;
-            if (j < N-1 && input[i*N + j+1] == 1) ++count;
+            for (int di = -1; di <= 1; ++di) {
+                for (int dj = -1; dj <= 1; ++dj) {
+                    if (di == 0 && dj == 0) continue;
+                    const long ni = static_cast<long>(i) + di;
+                    const long nj = static_cast<long>(j) + dj;
+                    if (ni >= 0 && nj >= 0 && ni < static_cast<long>(N) &&
+                        nj < static_cast<long>(N) && input[ni * N + nj] == 1) {
+                        ++count;
+                    }
+                }
+            }
             output[i*N + j] = (count == 1) ? 1 : 0;
         }
     }

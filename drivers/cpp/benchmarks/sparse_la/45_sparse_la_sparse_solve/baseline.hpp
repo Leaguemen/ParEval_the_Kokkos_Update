@@ -19,7 +19,8 @@ void NO_INLINE correctSolveLinearSystem(std::vector<COOElement> const& A, std::v
 
    // Fill the matrix with the values from A
    for (const auto& element : A) {
-      matrix[element.row][element.column] = element.value;
+      // COO entries with the same coordinate contribute to the same matrix entry.
+      matrix[element.row][element.column] += element.value; // changed from matrix[element.row][element.column] = element.value;
    }
 
    // Initialize x with the size N
