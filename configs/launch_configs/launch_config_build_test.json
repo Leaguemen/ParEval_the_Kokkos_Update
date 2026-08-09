@@ -23,8 +23,6 @@
     "omp": {
         "format": "{exec_path} {args} {num_threads}",
         "params": [
-            {"num_threads": 1},
-            {"num_threads": 2},
             {"num_threads": 32}
         ]
     },

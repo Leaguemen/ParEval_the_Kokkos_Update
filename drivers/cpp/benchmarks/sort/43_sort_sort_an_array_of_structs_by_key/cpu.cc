@@ -104,12 +104,30 @@ bool validate(Context *ctx) {
         
         bool isCorrect = true;
         if (IS_ROOT(rank)) {
-            for (int i = 0; i < correct.size(); i += 1) {
+            // The prompt only orders by startTime, so records with equal keys
+            // may appear in any order. Check the requested ordering first.
+            if (!std::is_sorted(test.begin(), test.end(), [](Result const& a, Result const& b) {
+                    return a.startTime < b.startTime;
+                })) {
+                isCorrect = false;
+            }
+
+            // Then verify that sorting did not lose, duplicate, or alter any
+            // records. Canonicalizing by all fields makes tied startTime order
+            // irrelevant to this comparison.
+            auto totalOrder = [](Result const& a, Result const& b) {
+                if (a.startTime != b.startTime) return a.startTime < b.startTime;
+                if (a.duration != b.duration) return a.duration < b.duration;
+                return a.value < b.value;
+            };
+            std::sort(correct.begin(), correct.end(), totalOrder);
+            std::sort(test.begin(), test.end(), totalOrder);
+
+            for (size_t i = 0; isCorrect && i < correct.size(); ++i) {
                 if (correct[i].startTime != test[i].startTime ||
                     correct[i].duration != test[i].duration ||
                     correct[i].value != test[i].value) {
                     isCorrect = false;
-                    break;
                 }
             }
         }
