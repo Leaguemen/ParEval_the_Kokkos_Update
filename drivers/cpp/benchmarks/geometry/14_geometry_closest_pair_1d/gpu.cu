@@ -5,6 +5,7 @@
 //
 // /* Compute the distance between the closest two elements in the vector x.
 //    Store the result in distance.
+//    The caller initializes *distance to positive infinity before launching the kernel.
 //    Use CUDA to compute in parallel. The kernel is launched with at least N threads.
 //    Example:
 //
@@ -14,6 +15,7 @@
 // __global__ void closestPair(const double *x, size_t N, double *distance) {
 
 #include <algorithm>
+#include <limits>
 #include <numeric>
 #include <random>
 #include <vector>
@@ -38,6 +40,9 @@ void reset(Context *ctx) {
     COPY_H2D(ctx->d_x, ctx->h_x.data(), ctx->N * sizeof(double));
     FREE(ctx->d_distance);
     ALLOC(ctx->d_distance, sizeof(double));
+
+    const double initialDistance = std::numeric_limits<double>::infinity();
+    COPY_H2D(ctx->d_distance, &initialDistance, sizeof(double));
 }
 
 Context *init() {
@@ -80,11 +85,11 @@ bool validate(Context *ctx) {
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
         // set up input
         fillRand(h_x, -1000.0, 1000.0);
-        test = 0.0;
         correct = 0.0;
 
         COPY_H2D(d_x, h_x.data(), TEST_SIZE * sizeof(double));
-        COPY_H2D(d_distance, &test, sizeof(double));
+        const double initialDistance = std::numeric_limits<double>::infinity();
+        COPY_H2D(d_distance, &initialDistance, sizeof(double));
 
         // compute correct result
         correct = correctClosestPair(h_x);

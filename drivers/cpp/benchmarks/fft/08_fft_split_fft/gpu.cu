@@ -110,7 +110,7 @@ bool validate(Context *ctx) {
         COPY_D2H(test_r.data(), d_r, TEST_SIZE * sizeof(double));
         COPY_D2H(test_i.data(), d_i, TEST_SIZE * sizeof(double));
         
-        if (!fequal(h_r, test_r) || !fequal(h_i, test_i)) {
+        if (!fequal(h_r, test_r,1e-6) || !fequal(h_i, test_i,1e-6)) {
             FREE(d_x);
             FREE(d_r);
             FREE(d_i);

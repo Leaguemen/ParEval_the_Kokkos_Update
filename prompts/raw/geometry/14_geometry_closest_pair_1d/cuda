@@ -4,6 +4,7 @@ __device__ double distanceBetweenPoints(double x1, double x2) {
 
 /* Compute the distance between the closest two elements in the vector x.
    Store the result in distance.
+   The caller initializes *distance to positive infinity before launching the kernel.
    Use CUDA to compute in parallel. The kernel is launched with at least N threads.
    Example:
 

@@ -1,5 +1,6 @@
 /* Find the index of the value in the vector x that is closest to the math constant PI. Store the index in closestToPiIndex.
    Use M_PI for the value of PI.
+   The caller initializes *closestToPiIndex to N before launching the kernel.
    Use AMD HIP to search in parallel. The kernel is launched with at least N threads.
    Example:
 

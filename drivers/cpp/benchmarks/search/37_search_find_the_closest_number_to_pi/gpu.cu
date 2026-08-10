@@ -1,6 +1,7 @@
 // Driver for 37_search_find_the_closest_number_to_pi for CUDA and HIP
 // /* Find the index of the value in the vector x that is closest to the math constant PI. Store the index in closestToPiIndex.
 //    Use M_PI for the value of PI.
+//    The caller initializes *closestToPiIndex to N before launching the kernel.
 //    Use CUDA to search in parallel. The kernel is launched with at least N threads.
 //    Example:
 // 
@@ -38,6 +39,9 @@ struct Context {
 void reset(Context *ctx) {
     fillRand(ctx->h_x, -100.0, 100.0);
     COPY_H2D(ctx->d_x, ctx->h_x.data(), ctx->N * sizeof(double));
+
+    const size_t noCandidate = ctx->N;
+    COPY_H2D(ctx->closestToPiIndex, &noCandidate, sizeof(size_t));
 }
 
 Context *init() {
@@ -82,14 +86,14 @@ bool validate(Context *ctx) {
         fillRand(h_x, -100.0, 100.0);
         COPY_H2D(d_x, h_x.data(), TEST_SIZE * sizeof(double));
 
-        size_t tmpClosestToPiIndex = 0;
-        COPY_H2D(d_closestToPiIndex, &tmpClosestToPiIndex, 1 * sizeof(size_t));
+        const size_t noCandidate = TEST_SIZE;
+        COPY_H2D(d_closestToPiIndex, &noCandidate, sizeof(size_t));
 
         // compute correct result
         size_t correctIdx = correctFindClosestToPi(h_x);
 
         // compute test result
-        findClosestToPi<<<gridSize, blockSize>>>(d_x, TEST_SIZE, ctx->closestToPiIndex);
+        findClosestToPi<<<gridSize, blockSize>>>(d_x, TEST_SIZE, d_closestToPiIndex);
         SYNC();
 
         // copy result back

@@ -3,14 +3,17 @@
 //     double x, y;
 // };
 //
-// /* Find the set of points that defined the smallest convex polygon that contains all the points in the vector points. Store the result in `hull`.
+// /* Find the set of points that define the smallest convex polygon that contains all the points in the vector points.
+//    Store the vertices densely in hull[0..*actualHullSize), without exceeding hullCapacity.
+//    The caller initializes *actualHullSize to 0 before launching the kernel.
 //    Use CUDA to compute in parallel. The kernel is launched with at least as many threads as points.
 //    Example:
 //
 //    input: [{0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}]
 //    output: [{0, 3}, {4, 4}, {3, 1}, {0, 0}]
 // */
-// __global__ void convexHull(const Point *points, size_t numPoints, Point *hull, size_t hullSize) {
+// __global__ void convexHull(const Point *points, size_t numPoints, Point *hull,
+//                            size_t hullCapacity, size_t *actualHullSize) {
 
 #include <algorithm>
 #include <numeric>
@@ -26,6 +29,7 @@ struct Context {
     std::vector<Point> h_points, h_hull;
     std::vector<double> h_x, h_y;
     Point *d_points, *d_hull;
+    size_t *d_actual_hull_size;
 
     size_t N;
     dim3 blockSize, gridSize;
@@ -43,6 +47,9 @@ void reset(Context *ctx) {
     COPY_H2D(ctx->d_points, ctx->h_points.data(), ctx->N * sizeof(Point));
     FREE(ctx->d_hull);
     ALLOC(ctx->d_hull, ctx->N * sizeof(Point));
+
+    const size_t emptyHullSize = 0;
+    COPY_H2D(ctx->d_actual_hull_size, &emptyHullSize, sizeof(size_t));
 }
 
 Context *init() {
@@ -58,13 +65,19 @@ Context *init() {
     ctx->h_hull.resize(0);
     ALLOC(ctx->d_points, ctx->N * sizeof(Point));
     ALLOC(ctx->d_hull, ctx->N * sizeof(Point));
+    ALLOC(ctx->d_actual_hull_size, sizeof(size_t));
 
     reset(ctx);
     return ctx;
 }
 
 void NO_OPTIMIZE compute(Context *ctx) {
-    convexHull<<<ctx->gridSize, ctx->blockSize>>>(ctx->d_points, ctx->N, ctx->d_hull, ctx->N);
+    convexHull<<<ctx->gridSize, ctx->blockSize>>>(
+        ctx->d_points,
+        ctx->N,
+        ctx->d_hull,
+        ctx->N,
+        ctx->d_actual_hull_size);
 }
 
 void NO_OPTIMIZE best(Context *ctx) {
@@ -76,12 +89,14 @@ bool validate(Context *ctx) {
     dim3 blockSize = dim3(1024);
     dim3 gridSize = dim3((TEST_SIZE + blockSize.x - 1) / blockSize.x); // at least enough threads
 
-    std::vector<Point> points(TEST_SIZE), correct(0), test(TEST_SIZE);
+    std::vector<Point> points(TEST_SIZE), correct, test;
     std::vector<double> x(TEST_SIZE), y(TEST_SIZE);
 
     Point *d_points, *d_hull;
+    size_t *d_actual_hull_size;
     ALLOC(d_points, TEST_SIZE * sizeof(Point));
     ALLOC(d_hull, TEST_SIZE * sizeof(Point));
+    ALLOC(d_actual_hull_size, sizeof(size_t));
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
@@ -89,7 +104,7 @@ bool validate(Context *ctx) {
         fillRand(x, -1000.0, 1000.0);
         fillRand(y, -1000.0, 1000.0);
         correct.resize(0);
-        std::fill(test.begin(), test.end(), Point());
+        test.clear();
 
         for (size_t i = 0; i < points.size(); i++) {
             points[i].x = x[i];
@@ -97,17 +112,36 @@ bool validate(Context *ctx) {
         }
 
         COPY_H2D(d_points, points.data(), TEST_SIZE * sizeof(Point));
-        COPY_H2D(d_hull, test.data(), TEST_SIZE * sizeof(Point));
+        const size_t emptyHullSize = 0;
+        COPY_H2D(d_actual_hull_size, &emptyHullSize, sizeof(size_t));
 
         // compute correct result
         correctConvexHull(points, correct);
 
         // compute test result
-        convexHull<<<gridSize, blockSize>>>(d_points, TEST_SIZE, d_hull, TEST_SIZE);
+        convexHull<<<gridSize, blockSize>>>(
+            d_points,
+            TEST_SIZE,
+            d_hull,
+            TEST_SIZE,
+            d_actual_hull_size);
         SYNC();
 
-        // copy back
-        COPY_D2H(test.data(), d_hull, TEST_SIZE * sizeof(Point));
+        // Copy back only the portion of the output buffer reported as valid.
+        size_t actualHullSize = 0;
+        COPY_D2H(&actualHullSize, d_actual_hull_size, sizeof(size_t));
+
+        if (actualHullSize > TEST_SIZE || actualHullSize != correct.size()) {
+            FREE(d_points);
+            FREE(d_hull);
+            FREE(d_actual_hull_size);
+            return false;
+        }
+
+        test.resize(actualHullSize);
+        if (actualHullSize > 0) {
+            COPY_D2H(test.data(), d_hull, actualHullSize * sizeof(Point));
+        }
 
         std::sort(correct.begin(), correct.end(), [](Point const& a, Point const& b) {
             return a.x < b.x || (a.x == b.x && a.y < b.y);
@@ -119,6 +153,7 @@ bool validate(Context *ctx) {
             if (std::abs(correct[i].x - test[i].x) > 1e-6 || std::abs(correct[i].y - test[i].y) > 1e-6) {
                 FREE(d_points);
                 FREE(d_hull);
+                FREE(d_actual_hull_size);
                 return false;
             }
         }
@@ -126,11 +161,13 @@ bool validate(Context *ctx) {
 
     FREE(d_points);
     FREE(d_hull);
+    FREE(d_actual_hull_size);
     return true;
 }
 
 void destroy(Context *ctx) {
     FREE(ctx->d_points);
     FREE(ctx->d_hull);
+    FREE(ctx->d_actual_hull_size);
     delete ctx;
 }

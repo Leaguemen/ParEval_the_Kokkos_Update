@@ -8,6 +8,7 @@ __device__ double triangleArea(Point const& A, Point const& B, Point const& C) {
 
 /* Compute the area of the smallest triangle that can be formed by any 3 points.
    Return the result in area.
+   The caller initializes *area to positive infinity before launching the kernel.
    Use AMD HIP to compute in parallel. The kernel is launched with at least N threads.
    Example:
 
