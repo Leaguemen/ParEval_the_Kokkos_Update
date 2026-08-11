@@ -66,7 +66,7 @@ bool validate(Context *ctx) {
     dim3 blockSize = dim3(1024);
     dim3 gridSize = dim3((TEST_SIZE + blockSize.x - 1) / blockSize.x); // at least enough threads
 
-    std::vector<Result> h_results(TEST_SIZE), test(TEST_SIZE);
+    std::vector<Result> correct(TEST_SIZE), test(TEST_SIZE);
     Result *d_results;
     ALLOC(d_results, TEST_SIZE * sizeof(Result));
 
@@ -74,15 +74,15 @@ bool validate(Context *ctx) {
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
         // set up input
         for (int i = 0; i < TEST_SIZE; i += 1) {
-            h_results[i].startTime = rand() % 100;
-            h_results[i].duration = rand() % 10 + 1;
-            h_results[i].value = (rand() / (double)RAND_MAX) * 2.0 - 1.0;
+            correct[i].startTime = rand() % 100;
+            correct[i].duration = rand() % 10 + 1;
+            correct[i].value = (rand() / (double)RAND_MAX) * 2.0 - 1.0;
         }
 
-        COPY_H2D(d_results, h_results.data(), TEST_SIZE * sizeof(Result));
+        COPY_H2D(d_results, correct.data(), TEST_SIZE * sizeof(Result));
 
         // compute correct result
-        correctSortByStartTime(h_results);
+        correctSortByStartTime(correct);
 
         // compute test result
         sortByStartTime<<<gridSize, blockSize>>>(d_results, TEST_SIZE);
@@ -90,11 +90,26 @@ bool validate(Context *ctx) {
 
         // copy back
         COPY_D2H(test.data(), d_results, TEST_SIZE * sizeof(Result));
-        
-        for (int i = 0; i < TEST_SIZE; i += 1) {
-            if ((test[i].startTime != h_results[i].startTime) ||
-                (test[i].duration != h_results[i].duration) ||
-                (test[i].value != h_results[i].value)) {
+
+        if (!std::is_sorted(test.begin(), test.end(), [](Result const& a, Result const& b) {
+                return a.startTime < b.startTime;
+            })) {
+            FREE(d_results);
+            return false;
+        }
+
+        auto totalOrder = [](Result const& a, Result const& b) {
+            if (a.startTime != b.startTime) return a.startTime < b.startTime;
+            if (a.duration != b.duration) return a.duration < b.duration;
+            return a.value < b.value;
+        };
+        std::sort(correct.begin(), correct.end(), totalOrder);
+        std::sort(test.begin(), test.end(), totalOrder);
+
+        for (size_t i = 0; i < TEST_SIZE; i += 1) {
+            if ((test[i].startTime != correct[i].startTime) ||
+                (test[i].duration != correct[i].duration) ||
+                (test[i].value != correct[i].value)) {
                 FREE(d_results);
                 return false;
             }
