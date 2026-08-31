@@ -1,0 +1,2328 @@
+=== 2026-08-31 17:41:57.360712672 === Waiting for drivers/run-all.py to start...
+=== 2026-08-31 17:42:07.578253246 === Detected drivers/run-all.py, starting logging.
+=== 2026-08-31 17:42:07.579446901 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      2.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2784464 2783802 sean      1.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2784011 2783802 sean      0.1  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 17:43:07.627026833 ===
+    PID    PPID USER     %CPU %MEM CMD
+2787096 2787095 sean     63.0  0.2 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmpodaukk_3 -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<7) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/ -dumpbase kokkos-serial-driver.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccJkWsZW.s
+2783802 2747774 sean      2.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2784464 2783802 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2784011 2783802 sean      0.1  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+=== 2026-08-31 17:44:07.676657883 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      2.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2784464 2783802 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2784011 2783802 sean      0.1  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-08-31 17:45:07.724908081 ===
+    PID    PPID USER     %CPU %MEM CMD
+2789808 2789807 sean     47.0  0.1 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmpbdieskie -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/transform/55_transform_relu/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/transform/55_transform_relu/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/transform/55_transform_relu/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<21) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/transform/55_transform_relu/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/transform/55_transform_relu/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccTHV3gw.s
+2783802 2747774 sean      2.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2784464 2783802 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2784011 2783802 sean      0.1  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+=== 2026-08-31 17:46:07.773356782 ===
+    PID    PPID USER     %CPU %MEM CMD
+2791254 2785938 sean     96.0  0.2 /tmp/tmpxse_4efw/a.out
+2783802 2747774 sean      2.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2784464 2783802 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2784011 2783802 sean      0.1  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+=== 2026-08-31 17:47:07.822086875 ===
+    PID    PPID USER     %CPU %MEM CMD
+2792626 2792625 sean      141  0.4 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmpd4dy64fs -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/reduce/25_reduce_xor/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/reduce/25_reduce_xor/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/reduce/25_reduce_xor/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<23) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/reduce/25_reduce_xor/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/reduce/25_reduce_xor/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccn82qwH.s
+2783802 2747774 sean      2.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2784464 2783802 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-08-31 17:48:07.870854892 ===
+    PID    PPID USER     %CPU %MEM CMD
+2793786 2785938 sean     86.3  0.8 /tmp/tmpqk_53dt2/a.out
+2783802 2747774 sean      1.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-08-31 17:49:07.919134751 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      1.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 17:50:07.968062182 ===
+    PID    PPID USER     %CPU %MEM CMD
+2795371 2795370 sean      134  0.4 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmperozyvo1 -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/03_dense_la_axpy/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/03_dense_la_axpy/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/03_dense_la_axpy/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<21) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/03_dense_la_axpy/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/03_dense_la_axpy/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccUEEBAy.s
+2783802 2747774 sean      1.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-08-31 17:51:08.017512595 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      1.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+2783749 2783731 sean      0.2  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 17:52:08.066654726 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797215 2785938 sean      100  0.0 /tmp/tmpn7fq_au8/a.out
+2783802 2747774 sean      1.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+2785938 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/kokkos-gpt-real.json --output results_after_running/as_json/kokkos-serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-08-31 17:53:08.114369528 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797215 2785938 sean      100  0.0 /tmp/tmpn7fq_au8/a.out
+2783802 2747774 sean      1.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 17:54:08.163456445 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797215 2785938 sean      100  0.0 /tmp/tmpn7fq_au8/a.out
+2783802 2747774 sean      1.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 17:55:08.211748792 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797648 2785938 sean      100  0.0 /tmp/tmpjqal1re_/a.out
+2783802 2747774 sean      1.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.5  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783713 2783652 sean      0.1  0.0 sshd: sean@notty
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 17:56:08.260263931 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797648 2785938 sean      100  0.0 /tmp/tmpjqal1re_/a.out
+2783802 2747774 sean      1.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 17:57:08.308927841 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797648 2785938 sean     99.3  0.0 /tmp/tmpjqal1re_/a.out
+2783802 2747774 sean      1.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 17:58:08.356936799 ===
+    PID    PPID USER     %CPU %MEM CMD
+2797648 2785938 sean     99.5  0.0 /tmp/tmpjqal1re_/a.out
+2783802 2747774 sean      1.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 17:59:08.405240061 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798176 2785938 sean     98.4  0.0 /tmp/tmp8b7vmqs_/a.out
+2783802 2747774 sean      1.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:00:08.453688185 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798176 2785938 sean     99.5  0.0 /tmp/tmp8b7vmqs_/a.out
+2783802 2747774 sean      1.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:01:08.503019512 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798176 2785938 sean     99.7  0.0 /tmp/tmp8b7vmqs_/a.out
+2783802 2747774 sean      1.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:02:08.551766058 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798176 2785938 sean     99.8  0.0 /tmp/tmp8b7vmqs_/a.out
+2783802 2747774 sean      1.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:03:08.601011713 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798660 2785938 sean     99.2  0.0 /tmp/tmpqrgmv2w4/a.out
+2783802 2747774 sean      1.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:04:08.649439440 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798660 2785938 sean     99.7  0.0 /tmp/tmpqrgmv2w4/a.out
+2783802 2747774 sean      1.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:05:08.697607533 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798950 2785938 sean     98.7  0.0 /tmp/tmpmp0vxiwf/a.out
+2783802 2747774 sean      1.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:06:08.745998881 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798950 2785938 sean     99.5  0.0 /tmp/tmpmp0vxiwf/a.out
+2783802 2747774 sean      1.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:07:08.794369916 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798950 2785938 sean     99.7  0.0 /tmp/tmpmp0vxiwf/a.out
+2783802 2747774 sean      1.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:08:08.842761199 ===
+    PID    PPID USER     %CPU %MEM CMD
+2798950 2785938 sean     99.8  0.0 /tmp/tmpmp0vxiwf/a.out
+2783802 2747774 sean      1.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:09:08.890936486 ===
+    PID    PPID USER     %CPU %MEM CMD
+2800761 2800760 sean      121  0.5 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmpmgi5ziah -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<9) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cca5Tu6f.s
+2783802 2747774 sean      1.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:10:08.940686742 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      1.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:11:08.990001660 ===
+    PID    PPID USER     %CPU %MEM CMD
+2802911 2802910 sean      153  0.0 [cc1plus]
+2783802 2747774 sean      1.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:12:09.037944002 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      1.0  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:13:09.086407070 ===
+    PID    PPID USER     %CPU %MEM CMD
+2805298 2785938 sean     84.0  0.2 /tmp/tmpt9yowkze/a.out
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.3  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:14:09.134668265 ===
+    PID    PPID USER     %CPU %MEM CMD
+2806179 2806178 sean      157  0.4 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmp8ufbp0d5 -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/21_histogram_bin_0-100/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/21_histogram_bin_0-100/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/21_histogram_bin_0-100/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<22) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/21_histogram_bin_0-100/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/histogram/21_histogram_bin_0-100/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccJGkK59.s
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:15:09.183998790 ===
+    PID    PPID USER     %CPU %MEM CMD
+2807751 2807750 sean      129  0.4 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmpkj_3tdjm -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/38_search_find_the_first_even_number/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/38_search_find_the_first_even_number/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/38_search_find_the_first_even_number/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<21) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/38_search_find_the_first_even_number/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/38_search_find_the_first_even_number/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccGETtxf.s
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:16:09.232613781 ===
+    PID    PPID USER     %CPU %MEM CMD
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:17:09.281662911 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809311 2785938 sean      100  0.0 /tmp/tmprxkbveg1/a.out
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:18:09.330351111 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809311 2785938 sean     99.4  0.0 /tmp/tmprxkbveg1/a.out
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:19:09.379893315 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809311 2785938 sean     99.6  0.0 /tmp/tmprxkbveg1/a.out
+2783802 2747774 sean      0.9  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:20:09.429005078 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809311 2785938 sean     99.7  0.0 /tmp/tmprxkbveg1/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:21:09.478522433 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809311 2785938 sean     99.8  0.0 /tmp/tmprxkbveg1/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:22:09.527165165 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809923 2785938 sean      100  0.0 /tmp/tmposmmxpzs/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:23:09.576024629 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809923 2785938 sean      100  0.0 /tmp/tmposmmxpzs/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:24:09.624683032 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809923 2785938 sean      100  0.0 /tmp/tmposmmxpzs/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:25:09.673239985 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809923 2785938 sean      100  0.0 /tmp/tmposmmxpzs/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2783749 2783731 sean      0.1  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2783731 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-08-31 18:26:09.722286523 ===
+    PID    PPID USER     %CPU %MEM CMD
+2809923 2785938 sean      100  0.0 /tmp/tmposmmxpzs/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:27:09.771342017 ===
+    PID    PPID USER     %CPU %MEM CMD
+2810509 2785938 sean      100  0.0 /tmp/tmpiwqa9z8d/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:28:09.820051867 ===
+    PID    PPID USER     %CPU %MEM CMD
+2810509 2785938 sean      100  0.0 /tmp/tmpiwqa9z8d/a.out
+2783802 2747774 sean      0.8  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:29:09.869261826 ===
+    PID    PPID USER     %CPU %MEM CMD
+2810509 2785938 sean      100  0.0 /tmp/tmpiwqa9z8d/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:30:09.918288141 ===
+    PID    PPID USER     %CPU %MEM CMD
+2810509 2785938 sean      100  0.0 /tmp/tmpiwqa9z8d/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:31:09.966004898 ===
+    PID    PPID USER     %CPU %MEM CMD
+2810509 2785938 sean      100  0.0 /tmp/tmpiwqa9z8d/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:32:10.014997753 ===
+    PID    PPID USER     %CPU %MEM CMD
+2811703 2785938 sean     99.2  0.0 /tmp/tmpydxx5cm_/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:33:10.064258412 ===
+    PID    PPID USER     %CPU %MEM CMD
+2811703 2785938 sean     99.8  0.0 /tmp/tmpydxx5cm_/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:34:10.113048099 ===
+    PID    PPID USER     %CPU %MEM CMD
+2811703 2785938 sean     99.9  0.0 /tmp/tmpydxx5cm_/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:35:10.161579533 ===
+    PID    PPID USER     %CPU %MEM CMD
+2811703 2785938 sean     99.9  0.0 /tmp/tmpydxx5cm_/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2784464 2783802 sean      0.2  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:36:10.210348101 ===
+    PID    PPID USER     %CPU %MEM CMD
+2811703 2785938 sean      100  0.0 /tmp/tmpydxx5cm_/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:37:10.259612507 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812288 2785938 sean      100  0.0 /tmp/tmpjx3u5npm/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:38:10.307886911 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812288 2785938 sean     98.9  0.0 /tmp/tmpjx3u5npm/a.out
+2783802 2747774 sean      0.7  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:39:10.356915752 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812288 2785938 sean     99.4  0.0 /tmp/tmpjx3u5npm/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:40:10.406605568 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812288 2785938 sean     99.6  0.0 /tmp/tmpjx3u5npm/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:41:10.454014703 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812288 2785938 sean     99.7  0.0 /tmp/tmpjx3u5npm/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:42:10.502243423 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812962 2785938 sean     99.6  0.0 /tmp/tmpu24615dq/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:43:10.550887955 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812962 2785938 sean     99.9  0.0 /tmp/tmpu24615dq/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:44:10.599891165 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812962 2785938 sean      100  0.0 /tmp/tmpu24615dq/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:45:10.649252309 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812962 2785938 sean      100  0.0 /tmp/tmpu24615dq/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:46:10.698841128 ===
+    PID    PPID USER     %CPU %MEM CMD
+2812962 2785938 sean      100  0.0 /tmp/tmpu24615dq/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:47:10.747388465 ===
+    PID    PPID USER     %CPU %MEM CMD
+2813546 2785938 sean      101  0.0 /tmp/tmpvsnkua2t/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:48:10.795545149 ===
+    PID    PPID USER     %CPU %MEM CMD
+2813546 2785938 sean      100  0.0 /tmp/tmpvsnkua2t/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:49:10.844781543 ===
+    PID    PPID USER     %CPU %MEM CMD
+2813546 2785938 sean      100  0.0 /tmp/tmpvsnkua2t/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:50:10.893661642 ===
+    PID    PPID USER     %CPU %MEM CMD
+2813546 2785938 sean      100  0.0 /tmp/tmpvsnkua2t/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:51:10.943161582 ===
+    PID    PPID USER     %CPU %MEM CMD
+2813546 2785938 sean      100  0.0 /tmp/tmpvsnkua2t/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:52:10.992389055 ===
+    PID    PPID USER     %CPU %MEM CMD
+2814346 2814345 sean      116  0.4 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmphwueqmzg -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/06_fft_dft/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/06_fft_dft/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/06_fft_dft/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<11) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/06_fft_dft/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/06_fft_dft/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccaiFEfy.s
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.6  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:53:11.041217702 ===
+    PID    PPID USER     %CPU %MEM CMD
+2815729 2815728 sean      157  0.4 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp -I /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models -I /tmp/tmp57egd34g -imultiarch x86_64-linux-gnu -MD CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/scan/34_scan_largest_contiguous_subarray_sum/kokkos.cc.d -MF CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/scan/34_scan_largest_contiguous_subarray_sum/kokkos.cc.o.d -MT CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/scan/34_scan_largest_contiguous_subarray_sum/kokkos.cc.o -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<15) -D KOKKOS_DEPENDENCE -D USE_KOKKOS -D NDEBUG -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/core/src/../../tpls/desul/include -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/containers/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/algorithms/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial/simd/src -isystem /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/simd/src /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/scan/34_scan_largest_contiguous_subarray_sum/kokkos.cc -quiet -dumpdir CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/scan/34_scan_largest_contiguous_subarray_sum/ -dumpbase kokkos.cc.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccXXCW0C.s
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.5  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:54:11.089879275 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.5  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+=== 2026-08-31 18:55:11.138212280 ===
+    PID    PPID USER     %CPU %MEM CMD
+2818367 2818366 sean     94.0  0.0 [cc1plus]
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.5  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-08-31 18:56:11.188297697 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2783802 2747774 sean      0.5  1.0 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2784464 2783802 sean      0.1  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:616a5da009e04f8bff52abb0c3f6b902ab6cdda948 --node-ipc --clientProcessId=2783802
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+=== 2026-08-31 18:56:11.234644642 === drivers/run-all.py finished, exiting.
