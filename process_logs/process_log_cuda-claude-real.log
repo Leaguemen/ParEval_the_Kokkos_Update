@@ -1,0 +1,2235 @@
+=== 2026-08-31 22:21:01.917154270 === Waiting for drivers/run-all.py to start...
+=== 2026-08-31 22:21:17.231662728 === Detected drivers/run-all.py, starting logging.
+=== 2026-08-31 22:21:17.232901432 ===
+    PID    PPID USER     %CPU %MEM CMD
+2835380 2835338 sean      3.4  0.9 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+2836253 2835380 sean      1.1  1.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:d703bab45877bed344b585eaddebc47e423fcc7c76 --node-ipc --clientProcessId=2835380
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2835338 2835334 sean      0.5  0.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=33385 --agent-host-bridge-host=127.0.0.1 --agent-host-bridge-connection-token=c902c5cc-c617-4418-a774-70b1a6a09868 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ddf0d831-8ba4-4629-b16e-b680bdfb2056
+2835275 2835257 sean      0.3  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2835257 --on-host=127.0.0.1 --on-port
+2835521 2835338 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221037
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2835246 2835185 sean      0.1  0.0 sshd: sean@notty
+2835451 2835397 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221039 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+2835463 2835451 sean      0.1  0.4 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node_modules/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+2835724 2835380 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=2835380
+2835815 2835380 sean      0.1  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+=== 2026-08-31 22:22:17.279886668 ===
+    PID    PPID USER     %CPU %MEM CMD
+2838721 2837992 sean      140  0.1 /tmp/tmpse7iwkko/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2835338 2835334 sean      0.4  0.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=33385 --agent-host-bridge-host=127.0.0.1 --agent-host-bridge-connection-token=c902c5cc-c617-4418-a774-70b1a6a09868 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ddf0d831-8ba4-4629-b16e-b680bdfb2056
+2835275 2835257 sean      0.3  0.0 /home/sean/.vscode-server/code-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5 command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 2835257 --on-host=127.0.0.1 --on-port
+2835521 2835338 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221037
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2835451 2835397 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221039 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+2835463 2835451 sean      0.1  0.4 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node_modules/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+2837992 2351258 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/cuda-claude-real.json --output results_after_running/as_json/cuda-claude-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models cuda --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build Serial
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+=== 2026-08-31 22:23:17.328069263 ===
+    PID    PPID USER     %CPU %MEM CMD
+2839447 2839446 sean     17.0  0.0 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -E -quiet -I /tmp/tmplkeyrjjy -I cpp -I cpp/models -I /usr/local/cuda-13.0/bin/../targets/x86_64-linux/include -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D __CUDA_ARCH_LIST__=800 -D __CUDACC__ -D __NVCC__ -D DRIVER_PROBLEM_SIZE=(1<<21) -D USE_CUDA -D __CUDACC_VER_MAJOR__=13 -D __CUDACC_VER_MINOR__=0 -D __CUDACC_VER_BUILD__=88 -D __CUDA_API_VER_MAJOR__=13 -D __CUDA_API_VER_MINOR__=0 -D __NVCC_DIAG_PRAGMA_SUPPORT__=1 -D __CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -isystem /usr/local/cuda-13.0/bin/../targets/x86_64-linux/include/cccl -include cuda_runtime.h cpp/benchmarks/transform/57_transform_inverse_offset/gpu.cu -o /tmp/tmpxft_002b5392_00000000-5_gpu.cpp4.ii -m64 -mtune=generic -march=x86-64 -std=c++20 -std=c++17 -O3 -O3 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -dumpdir /tmp/ -dumpbase tmpxft_002b5392_00000000-5_gpu.cpp4.cu -dumpbase-ext .cu
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2835338 2835334 sean      0.4  0.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=33385 --agent-host-bridge-host=127.0.0.1 --agent-host-bridge-connection-token=c902c5cc-c617-4418-a774-70b1a6a09868 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ddf0d831-8ba4-4629-b16e-b680bdfb2056
+2835521 2835338 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221037
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2835451 2835397 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221039 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+2835463 2835451 sean      0.1  0.4 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node_modules/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 22:24:17.375481897 ===
+    PID    PPID USER     %CPU %MEM CMD
+2839929 2839928 sean     21.0  0.1 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /tmp/tmp0ykk92t5 -I cpp -I cpp/models -I /usr/local/cuda-13.0/bin/../targets/x86_64-linux/include -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D __CUDA_ARCH__=800 -D __CUDA_ARCH_LIST__=800 -D CUDA_DOUBLE_MATH_FUNCTIONS -isystem /usr/local/cuda-13.0/bin/../targets/x86_64-linux/include/cccl /tmp/tmpxft_002b554e_00000000-6_gpu.cudafe1.cpp -quiet -dumpdir /tmp/ -dumpbase tmpxft_002b554e_00000000-11_gpu.cpp -dumpbase-ext .cpp -m64 -mtune=generic -march=x86-64 -O3 -O3 -Wno-psabi -std=c++20 -std=c++17 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccsm9LZY.s
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2835338 2835334 sean      0.4  0.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=33385 --agent-host-bridge-host=127.0.0.1 --agent-host-bridge-connection-token=c902c5cc-c617-4418-a774-70b1a6a09868 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ddf0d831-8ba4-4629-b16e-b680bdfb2056
+2835521 2835338 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221037
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2835451 2835397 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221039 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+2835463 2835451 sean      0.1  0.4 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node_modules/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 22:25:17.423152213 ===
+    PID    PPID USER     %CPU %MEM CMD
+2840280 2837992 sean     60.0  0.1 /tmp/tmpezx59cak/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2835338 2835334 sean      0.3  0.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=33385 --agent-host-bridge-host=127.0.0.1 --agent-host-bridge-connection-token=c902c5cc-c617-4418-a774-70b1a6a09868 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ddf0d831-8ba4-4629-b16e-b680bdfb2056
+2835521 2835338 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221037
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2835451 2835397 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221039 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+2835463 2835451 sean      0.1  0.4 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node_modules/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 22:26:17.471218632 ===
+    PID    PPID USER     %CPU %MEM CMD
+2840365 2837992 sean     99.2  0.2 /tmp/tmp3miy6dnr/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+2835338 2835334 sean      0.3  0.2 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=33385 --agent-host-bridge-host=127.0.0.1 --agent-host-bridge-connection-token=c902c5cc-c617-4418-a774-70b1a6a09868 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ddf0d831-8ba4-4629-b16e-b680bdfb2056
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+2835451 2835397 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221039 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+2835463 2835451 sean      0.1  0.4 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node_modules/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+2835521 2835338 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/node /home/sean/.vscode-server/cli/servers/Stable-08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260831T221037
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-08-31 22:27:17.518950991 ===
+    PID    PPID USER     %CPU %MEM CMD
+2840463 2837992 sean     99.6  0.2 /tmp/tmpx6cbaraj/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:28:17.566647024 ===
+    PID    PPID USER     %CPU %MEM CMD
+2840583 2837992 sean     99.1  0.2 /tmp/tmps9fe6lww/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:29:17.613515327 ===
+    PID    PPID USER     %CPU %MEM CMD
+2840681 2837992 sean      100  0.2 /tmp/tmpoknjzyq7/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:30:17.660904623 ===
+    PID    PPID USER     %CPU %MEM CMD
+2840809 2837992 sean     97.6  0.2 /tmp/tmp2spm2zms/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:31:17.707454321 ===
+    PID    PPID USER     %CPU %MEM CMD
+2841086 2837992 sean     43.0  0.3 /tmp/tmpo05cotw8/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:32:17.754226404 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 22:33:17.800586001 ===
+    PID    PPID USER     %CPU %MEM CMD
+2842029 2837992 sean      103  0.9 /tmp/tmp0qtpa0g8/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:34:17.847441192 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 22:35:17.894023554 ===
+    PID    PPID USER     %CPU %MEM CMD
+2843256 2843255 sean      111  0.6 /usr/local/cuda-13.0/bin/../nvvm/bin/cicc --c++20 --static-host-stub --device-hidden-visibility --gnu_version=110400 --display_error_number --orig_src_file_name cpp/benchmarks/sort/42_sort_sorted_ranks/gpu.cu --orig_src_path_name /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/sort/42_sort_sorted_ranks/gpu.cu --allow_managed -arch compute_80 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name tmpxft_002b625b_00000000-3_gpu.fatbin.c -tused --module_id_file_name /tmp/tmpxft_002b625b_00000000-4_gpu.module_id --gen_c_file_name /tmp/tmpxft_002b625b_00000000-6_gpu.cudafe1.c --stub_file_name /tmp/tmpxft_002b625b_00000000-6_gpu.cudafe1.stub.c --gen_device_file_name /tmp/tmpxft_002b625b_00000000-6_gpu.cudafe1.gpu /tmp/tmpxft_002b625b_00000000-9_gpu.cpp1.ii -o /tmp/tmpxft_002b625b_00000000-6_gpu.ptx
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:36:17.940027230 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 22:37:17.987559253 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 22:38:18.033742021 ===
+    PID    PPID USER     %CPU %MEM CMD
+2845256 2837992 sean      125  0.3 /tmp/tmpse_srxuu/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:39:18.080775169 ===
+    PID    PPID USER     %CPU %MEM CMD
+2846042 2837992 sean      129  0.3 /tmp/tmpt1_g6abv/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:40:18.127743306 ===
+    PID    PPID USER     %CPU %MEM CMD
+2846216 2837992 sean      103  0.3 /tmp/tmpa9gufz0l/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:41:18.175005594 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 22:42:18.220782602 ===
+    PID    PPID USER     %CPU %MEM CMD
+2847110 2847109 sean      152  0.8 cudafe++ --c++20 --static-host-stub --device-hidden-visibility --gnu_version=110400 --display_error_number --orig_src_file_name cpp/benchmarks/search/38_search_find_the_first_even_number/gpu.cu --orig_src_path_name /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/search/38_search_find_the_first_even_number/gpu.cu --allow_managed --m64 --parse_templates --gen_c_file_name /tmp/tmpxft_002b717f_00000000-6_gpu.cudafe1.cpp --stub_file_name tmpxft_002b717f_00000000-6_gpu.cudafe1.stub.c --gen_module_id_file --module_id_file_name /tmp/tmpxft_002b717f_00000000-4_gpu.module_id /tmp/tmpxft_002b717f_00000000-5_gpu.cpp4.ii
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:43:18.267543502 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 22:44:18.315037919 ===
+    PID    PPID USER     %CPU %MEM CMD
+2847801 2837992 sean     74.3  0.1 /tmp/tmpzmr_tu8u/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:45:18.362439511 ===
+    PID    PPID USER     %CPU %MEM CMD
+2847947 2837992 sean     97.0  0.1 /tmp/tmptdc0yjro/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:46:18.408921654 ===
+    PID    PPID USER     %CPU %MEM CMD
+2848125 2837992 sean     82.3  0.1 /tmp/tmp1ssrtpz2/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:47:18.455844167 ===
+    PID    PPID USER     %CPU %MEM CMD
+2848268 2837992 sean     99.8  0.1 /tmp/tmp9qj7stdw/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:48:18.502582734 ===
+    PID    PPID USER     %CPU %MEM CMD
+2848337 2837992 sean      100  0.1 /tmp/tmpezx_44t7/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:49:18.547789707 ===
+    PID    PPID USER     %CPU %MEM CMD
+2848495 2837992 sean     99.1  0.1 /tmp/tmplkji61f9/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:50:18.595075041 ===
+    PID    PPID USER     %CPU %MEM CMD
+2848612 2837992 sean      101  0.1 /tmp/tmp_5p62xsm/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:51:18.642035244 ===
+    PID    PPID USER     %CPU %MEM CMD
+2848802 2848801 sean     47.0  0.3 /usr/local/cuda-13.0/bin/../nvvm/bin/cicc --c++20 --static-host-stub --device-hidden-visibility --gnu_version=110400 --display_error_number --orig_src_file_name cpp/benchmarks/fft/09_fft_fft_out_of_place/gpu.cu --orig_src_path_name /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/gpu.cu --allow_managed -arch compute_80 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name tmpxft_002b77ff_00000000-3_gpu.fatbin.c -tused --module_id_file_name /tmp/tmpxft_002b77ff_00000000-4_gpu.module_id --gen_c_file_name /tmp/tmpxft_002b77ff_00000000-6_gpu.cudafe1.c --stub_file_name /tmp/tmpxft_002b77ff_00000000-6_gpu.cudafe1.stub.c --gen_device_file_name /tmp/tmpxft_002b77ff_00000000-6_gpu.cudafe1.gpu /tmp/tmpxft_002b77ff_00000000-9_gpu.cpp1.ii -o /tmp/tmpxft_002b77ff_00000000-6_gpu.ptx
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:52:18.688742278 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849138 2849137 sean     44.0  0.2 /usr/local/cuda-13.0/bin/../nvvm/bin/cicc --c++20 --static-host-stub --device-hidden-visibility --gnu_version=110400 --display_error_number --orig_src_file_name cpp/benchmarks/scan/33_scan_reverse_prefix_sum/gpu.cu --orig_src_path_name /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/scan/33_scan_reverse_prefix_sum/gpu.cu --allow_managed -arch compute_80 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name tmpxft_002b794e_00000000-3_gpu.fatbin.c -tused --module_id_file_name /tmp/tmpxft_002b794e_00000000-4_gpu.module_id --gen_c_file_name /tmp/tmpxft_002b794e_00000000-6_gpu.cudafe1.c --stub_file_name /tmp/tmpxft_002b794e_00000000-6_gpu.cudafe1.stub.c --gen_device_file_name /tmp/tmpxft_002b794e_00000000-6_gpu.cudafe1.gpu /tmp/tmpxft_002b794e_00000000-9_gpu.cpp1.ii -o /tmp/tmpxft_002b794e_00000000-6_gpu.ptx
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:53:18.735089309 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849275 2837992 sean     99.5  0.1 /tmp/tmp9p4cjz9h/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:54:18.782303985 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849460 2837992 sean      119  0.3 /tmp/tmpkjka1iqc/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:55:18.828240372 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849460 2837992 sean      100  0.3 /tmp/tmpkjka1iqc/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:56:18.873515307 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849460 2837992 sean      100  0.3 /tmp/tmpkjka1iqc/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:57:18.919817344 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849460 2837992 sean      100  0.3 /tmp/tmpkjka1iqc/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:58:18.964868450 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849460 2837992 sean      100  0.3 /tmp/tmpkjka1iqc/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 22:59:19.010087730 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 23:00:19.056582558 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849812 2837992 sean      100  0.3 /tmp/tmp1z7alnvf/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:01:19.103307881 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849812 2837992 sean      100  0.3 /tmp/tmp1z7alnvf/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:02:19.149794536 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849812 2837992 sean      100  0.3 /tmp/tmp1z7alnvf/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:03:19.196344293 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849812 2837992 sean      100  0.3 /tmp/tmp1z7alnvf/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:04:19.242988861 ===
+    PID    PPID USER     %CPU %MEM CMD
+2849812 2837992 sean      100  0.3 /tmp/tmp1z7alnvf/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:05:19.289516882 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850156 2837992 sean      101  0.3 /tmp/tmpvyv9kkca/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:06:19.336866362 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850156 2837992 sean     99.7  0.3 /tmp/tmpvyv9kkca/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:07:19.383272443 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850156 2837992 sean     99.8  0.3 /tmp/tmpvyv9kkca/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:08:19.429689712 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850156 2837992 sean     99.9  0.3 /tmp/tmpvyv9kkca/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:09:19.476240019 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850156 2837992 sean     99.9  0.3 /tmp/tmpvyv9kkca/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:10:19.523487740 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850487 2837992 sean     99.6  0.3 /tmp/tmp6hg7ckhz/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:11:19.570461714 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850487 2837992 sean     99.9  0.3 /tmp/tmp6hg7ckhz/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:12:19.618928852 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850487 2837992 sean     99.9  0.3 /tmp/tmp6hg7ckhz/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:13:19.666765977 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850487 2837992 sean     99.9  0.3 /tmp/tmp6hg7ckhz/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:14:19.713380890 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850487 2837992 sean      100  0.3 /tmp/tmp6hg7ckhz/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:15:19.760387417 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850811 2837992 sean     99.9  0.3 /tmp/tmpyunsu5z3/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:16:19.807195922 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850811 2837992 sean      100  0.3 /tmp/tmpyunsu5z3/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:17:19.853337358 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850811 2837992 sean      100  0.3 /tmp/tmpyunsu5z3/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:18:19.899534803 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850811 2837992 sean      100  0.3 /tmp/tmpyunsu5z3/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:19:19.945222600 ===
+    PID    PPID USER     %CPU %MEM CMD
+2850811 2837992 sean      100  0.3 /tmp/tmpyunsu5z3/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:20:19.991754737 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851346 2837992 sean      100  0.1 /tmp/tmp2gldhtcr/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:21:20.038351148 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851346 2837992 sean      100  0.1 /tmp/tmp2gldhtcr/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:22:20.085416842 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851346 2837992 sean      100  0.1 /tmp/tmp2gldhtcr/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:23:20.131962472 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851559 2837992 sean      100  0.1 /tmp/tmp4g6uoy90/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:24:20.179440017 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851559 2837992 sean      100  0.1 /tmp/tmp4g6uoy90/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:25:20.226083615 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851559 2837992 sean      100  0.1 /tmp/tmp4g6uoy90/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:26:20.273049770 ===
+    PID    PPID USER     %CPU %MEM CMD
+2851917 2837992 sean      101  0.1 /tmp/tmpvie13745/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:27:20.320102406 ===
+    PID    PPID USER     %CPU %MEM CMD
+2852058 2837992 sean     98.7  0.1 /tmp/tmp4i20t1pa/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:28:20.367129033 ===
+    PID    PPID USER     %CPU %MEM CMD
+2852196 2837992 sean     96.0  0.1 /tmp/tmpkyt1bic5/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:29:20.414463945 ===
+    PID    PPID USER     %CPU %MEM CMD
+2852531 2837992 sean     99.6  0.2 /tmp/tmpinv8jijk/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:30:20.462927104 ===
+    PID    PPID USER     %CPU %MEM CMD
+2852773 2852772 sean     58.0  0.4 cudafe++ --c++20 --static-host-stub --device-hidden-visibility --gnu_version=110400 --display_error_number --orig_src_file_name cpp/benchmarks/graph/19_graph_shortest_path/gpu.cu --orig_src_path_name /home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/graph/19_graph_shortest_path/gpu.cu --allow_managed --m64 --parse_templates --gen_c_file_name /tmp/tmpxft_002b879e_00000000-6_gpu.cudafe1.cpp --stub_file_name tmpxft_002b879e_00000000-6_gpu.cudafe1.stub.c --gen_module_id_file --module_id_file_name /tmp/tmpxft_002b879e_00000000-4_gpu.module_id /tmp/tmpxft_002b879e_00000000-5_gpu.cpp4.ii
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:31:20.508168181 ===
+    PID    PPID USER     %CPU %MEM CMD
+2853274 2837992 sean     99.5  0.2 /tmp/tmpb8rxicf2/a.out
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-08-31 23:32:20.555532112 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1972       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1850       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2659       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-08-31 23:32:20.599372860 === drivers/run-all.py finished, exiting.
