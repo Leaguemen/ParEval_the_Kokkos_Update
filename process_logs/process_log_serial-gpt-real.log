@@ -1,0 +1,344 @@
+=== 2026-09-23 23:57:45.615786890 === Waiting for drivers/run-all.py to start...
+=== 2026-09-23 23:57:56.866654299 === Detected drivers/run-all.py, starting logging.
+=== 2026-09-23 23:57:56.868078343 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 239278  239277 sean     70.0  0.2 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /tmp/tmp65rv7nxi -I cpp -I cpp/models -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<14) -D USE_SERIAL cpp/benchmarks/geometry/13_geometry_closest_pair_2d/cpu.cc -quiet -dumpdir /tmp/tmp65rv7nxi/a- -dumpbase cpu.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccOZPKC9.s
+ 236790  236786 sean      4.8  0.3 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-f247432a-bfa2-4bfb-8e80-3b166be4b586
+ 237218  236790 sean      4.8  1.0 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 239275  288212 sean      4.0  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+ 238056  237218 sean      2.0  1.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/extensions/ms-python.vscode-pylance-2026.3.1/dist/server.bundle.js --cancellationReceive=file:8860988c5bdfe4ac3f700413343a6d9e4114a97cb1 --node-ipc --clientProcessId=237218
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+ 236721  236703 sean      0.5  0.0 /home/sean/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 236703 --on-host=127.0.0.1 --on-port
+ 237405  237218 sean      0.4  0.0 /home/sean/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-x64/python-env-tools/bin/pet server
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 236692  236634 sean      0.2  0.0 sshd: sean@notty
+ 236902  236849 sean      0.2  0.2 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235124 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+ 236976  236790 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235123
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 236832       2 root      0.1  0.0 [kworker/u256:3-events_unbound]
+ 236849  236845 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/server-main.js --socket-path /tmp/code-232f5655-7eea-45fe-b95c-26e2775ce2fd --agent-host-path /tmp/code-acd8299b-df69-4bad-8e07-dfe8e4894dd2 --start-server --accept-server-license-terms --enable-remote-auto-shutdown --without-connection-token
+ 236914  236902 sean      0.1  0.0 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node_modules/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+ 237230  236790 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=fileWatcher
+ 237778  237218 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=237218
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+=== 2026-09-23 23:58:56.916547855 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 240007  239275 sean     76.0  0.1 /tmp/tmpga8msl2c/a.out
+ 236790  236786 sean      4.2  0.3 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-f247432a-bfa2-4bfb-8e80-3b166be4b586
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+ 236721  236703 sean      0.4  0.0 /home/sean/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 236703 --on-host=127.0.0.1 --on-port
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 236902  236849 sean      0.2  0.2 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235124 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+ 236976  236790 sean      0.2  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235123
+ 239275  288212 sean      0.2  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 236832       2 root      0.1  0.0 [kworker/u256:3-events_unbound]
+ 236849  236845 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/server-main.js --socket-path /tmp/code-232f5655-7eea-45fe-b95c-26e2775ce2fd --agent-host-path /tmp/code-acd8299b-df69-4bad-8e07-dfe8e4894dd2 --start-server --accept-server-license-terms --enable-remote-auto-shutdown --without-connection-token
+ 236914  236902 sean      0.1  0.0 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node_modules/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+=== 2026-09-23 23:59:56.963962135 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 240327  239275 sean      111  0.3 /tmp/tmpyjvxq2a4/a.out
+ 236790  236786 sean      3.7  0.3 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-f247432a-bfa2-4bfb-8e80-3b166be4b586
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+ 236721  236703 sean      0.4  0.0 /home/sean/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/sean/.vscode-server/cli --parent-process-id 236703 --on-host=127.0.0.1 --on-port
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 236902  236849 sean      0.2  0.2 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235124 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 236832       2 root      0.1  0.0 [kworker/u256:3-events_unbound]
+ 236849  236845 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/server-main.js --socket-path /tmp/code-232f5655-7eea-45fe-b95c-26e2775ce2fd --agent-host-path /tmp/code-acd8299b-df69-4bad-8e07-dfe8e4894dd2 --start-server --accept-server-license-terms --enable-remote-auto-shutdown --without-connection-token
+ 236914  236902 sean      0.1  0.0 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node_modules/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+ 236976  236790 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235123
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+=== 2026-09-24 00:00:57.011757603 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 240547  239275 sean     83.0  0.0 /tmp/tmpk3ximqe4/a.out
+ 236790  236786 sean      3.3  0.3 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-f247432a-bfa2-4bfb-8e80-3b166be4b586
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 236832       2 root      0.1  0.0 [kworker/u256:3-events_unbound]
+ 236849  236845 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/server-main.js --socket-path /tmp/code-232f5655-7eea-45fe-b95c-26e2775ce2fd --agent-host-path /tmp/code-acd8299b-df69-4bad-8e07-dfe8e4894dd2 --start-server --accept-server-license-terms --enable-remote-auto-shutdown --without-connection-token
+ 236902  236849 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235124 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+ 236914  236902 sean      0.1  0.0 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node_modules/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+ 236976  236790 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235123
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+=== 2026-09-24 00:01:57.060285398 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 240851  240850 sean     75.0  0.2 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus -quiet -I /tmp/tmpb6q9v5qr -I cpp -I cpp/models -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D DRIVER_PROBLEM_SIZE=(1<<21) -D USE_SERIAL cpp/benchmarks/sparse_la/48_sparse_la_sparse_axpy/cpu.cc -quiet -dumpdir /tmp/tmpb6q9v5qr/a- -dumpbase cpu.cc -dumpbase-ext .cc -mtune=generic -march=x86-64 -O3 -std=c++20 -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cc7b2YQ7.s
+ 236790  236786 sean      3.0  0.3 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-f247432a-bfa2-4bfb-8e80-3b166be4b586
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 236849  236845 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/server-main.js --socket-path /tmp/code-232f5655-7eea-45fe-b95c-26e2775ce2fd --agent-host-path /tmp/code-acd8299b-df69-4bad-8e07-dfe8e4894dd2 --start-server --accept-server-license-terms --enable-remote-auto-shutdown --without-connection-token
+ 236902  236849 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235124 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+ 236914  236902 sean      0.1  0.0 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node_modules/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+ 236976  236790 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235123
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+=== 2026-09-24 00:02:57.108065703 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 241030  239275 sean      130  0.2 /tmp/tmpxg94052e/a.out
+ 236790  236786 sean      2.7  0.3 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-f247432a-bfa2-4bfb-8e80-3b166be4b586
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 236902  236849 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/out/bootstrap-fork --type=agentHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235124 --user-data-dir /home/sean/.vscode-server/data --telemetry-level all
+ 236914  236902 sean      0.1  0.0 /home/sean/.vscode-server/cli/servers/Stable-2242ebbb54efeeb0129e08e919e7e8d43033cd83/server/node_modules/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+ 236976  236790 sean      0.1  0.1 /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/sean/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=ptyHost --logsPath /home/sean/.vscode-server/data/logs/20260923T235123
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+=== 2026-09-24 00:03:57.155832439 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 241213  239275 sean      132  0.2 /tmp/tmp2ds7uwp_/a.out
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-09-24 00:04:57.202372491 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-09-24 00:05:57.248467026 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-09-24 00:06:57.295292811 ===
+    PID    PPID USER     %CPU %MEM CMD
+ 242060  239275 sean     98.5  0.1 /tmp/tmpjrjb7kzf/a.out
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 239275  288212 sean      0.1  0.0 python3 drivers/run-all.py --input_json llm_generated_codes/serial-gpt-real.json --output results_after_running/as_json/serial-gpt-real.json --driver-root drivers --launch-configs configs/launch_configs/launch_config_build_test.json --problem-sizes configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log INFO --log-build-errors --yes-to-all --kokkos-build CUDA
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+=== 2026-09-24 00:07:57.341017495 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.5  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+4105127 4104494 yoshiha+  0.4  0.9 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node --dns-result-order=ipv4first /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+   2682       1 root      0.1  0.1 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+3757208       1 root      0.1  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 3a8f892fa57d332e6edfc3d449a7f9e12117850388eb34007da0aa6f748bb6a0 -address /run/containerd/containerd.sock
+4104494 4104490 yoshiha+  0.1  0.2 /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/node /home/yoshihara/.vscode-server/cli/servers/Stable-7debcd0e2acdea1c52de81bf9ee1620444407dda/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=39219 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-82b5b632-ee35-4dc4-b5f1-c381d7750147
+4105074 4105056 yoshiha+  0.1  0.0 /home/yoshihara/.vscode-server/code-7debcd0e2acdea1c52de81bf9ee1620444407dda command-shell --cli-data-dir /home/yoshihara/.vscode-server/cli --parent-process-id 4105056 --on-host=127.0.0.1 --on-port
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+=== 2026-09-24 00:07:57.386072623 === drivers/run-all.py finished, exiting.
