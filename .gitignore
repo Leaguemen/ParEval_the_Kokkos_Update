@@ -38,3 +38,4 @@ generate/codex/
 workspace/
 
 env.py
+./analysis/summary.md
