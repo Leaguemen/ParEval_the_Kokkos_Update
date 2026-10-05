@@ -31,29 +31,29 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_A = Kokkos::create_mirror_view(ctx->A);
+    auto host_B = Kokkos::create_mirror_view(ctx->B);
     fillRand(ctx->A_host, -1.0, 1.0);
     fillRand(ctx->B_host, -1.0, 1.0);
     std::fill(ctx->C_host.begin(), ctx->C_host.end(), 0.0);
 
     for (size_t i = 0; i < ctx->M; i += 1) {
         for (size_t j = 0; j < ctx->K; j += 1) {
-            ctx->A(i, j) = ctx->A_host[i * ctx->K + j];
+            host_A(i, j) = ctx->A_host[i * ctx->K + j];
         }
     }
     ctx->A_const = ctx->A;
 
     for (size_t i = 0; i < ctx->K; i += 1) {
         for (size_t j = 0; j < ctx->N; j += 1) {
-            ctx->B(i, j) = ctx->B_host[i * ctx->N + j];
+            host_B(i, j) = ctx->B_host[i * ctx->N + j];
         }
     }
     ctx->B_const = ctx->B;
 
-    for (size_t i = 0; i < ctx->M; i += 1) {
-        for (size_t j = 0; j < ctx->N; j += 1) {
-            ctx->C(i, j) = ctx->C_host[i * ctx->N + j];
-        }
-    }
+    Kokkos::deep_copy(ctx->A, host_A);
+    Kokkos::deep_copy(ctx->B, host_B);
+    Kokkos::deep_copy(ctx->C, 0);
 }
 
 Context *init() {
@@ -93,6 +93,8 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_A = Kokkos::create_mirror_view(A);
+        auto host_B = Kokkos::create_mirror_view(B);
         // set up input
         fillRand(A_host, -1.0, 1.0);
         fillRand(B_host, -1.0, 1.0);
@@ -100,13 +102,15 @@ bool validate(Context *ctx) {
 
         for (size_t i = 0; i < TEST_SIZE; i += 1) {
             for (size_t j = 0; j < TEST_SIZE; j += 1) {
-                A(i, j) = A_host[i * TEST_SIZE + j];
-                B(i, j) = B_host[i * TEST_SIZE + j];
-                C(i, j) = 0.0;
+                host_A(i, j) = A_host[i * TEST_SIZE + j];
+                host_B(i, j) = B_host[i * TEST_SIZE + j];
             }
         }
         Kokkos::View<const double**> A_const = A;
         Kokkos::View<const double**> B_const = B;
+        Kokkos::deep_copy(A, host_A);
+        Kokkos::deep_copy(B, host_B);
+        Kokkos::deep_copy(C, 0);
 
         // compute correct result
         correctGemm(A_host, B_host, correct, TEST_SIZE, TEST_SIZE, TEST_SIZE);
@@ -115,9 +119,11 @@ bool validate(Context *ctx) {
         gemm(A_const, B_const, C, TEST_SIZE, TEST_SIZE, TEST_SIZE);
 
         // copy test result back to host
+        auto result_C = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, C);
+
         for (size_t i = 0; i < TEST_SIZE; i += 1) {
             for (size_t j = 0; j < TEST_SIZE; j += 1) {
-                test[i * TEST_SIZE + j] = C(i, j);
+                test[i * TEST_SIZE + j] = result_C(i, j);
             }
         }
         

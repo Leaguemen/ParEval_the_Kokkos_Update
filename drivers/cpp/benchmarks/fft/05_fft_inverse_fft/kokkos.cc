@@ -31,13 +31,15 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_x = Kokkos::create_mirror_view(ctx->x);
     fillRand(ctx->real, -1.0, 1.0);
     fillRand(ctx->imag, -1.0, 1.0);
 
     for (int i = 0; i < ctx->x.size(); i += 1) {
         ctx->x_host[i] = std::complex<double>(ctx->real[i], ctx->imag[i]);
-        ctx->x(i) = Kokkos::complex<double>(ctx->real[i], ctx->imag[i]);
+        host_x(i) = Kokkos::complex<double>(ctx->real[i], ctx->imag[i]);
     }
+    Kokkos::deep_copy(ctx->x, host_x);
 }
 
 Context *init() {
@@ -69,14 +71,16 @@ bool validate(Context *ctx) {
         std::vector<double> real(TEST_SIZE), imag(TEST_SIZE);
         std::vector<std::complex<double>> x_host(TEST_SIZE);
         Kokkos::View<Kokkos::complex<double>*> x("x", TEST_SIZE);
+        auto host_x = Kokkos::create_mirror_view(x);
 
         fillRand(real, -1.0, 1.0);
         fillRand(imag, -1.0, 1.0);
 
         for (int j = 0; j < x.size(); j += 1) {
             x_host[j] = std::complex<double>(real[j], imag[j]);
-            x(j) = Kokkos::complex<double>(real[j], imag[j]);
+            host_x(j) = Kokkos::complex<double>(real[j], imag[j]);
         }
+        Kokkos::deep_copy(x, host_x);
 
         // compute correct result
         std::vector<std::complex<double>> correct = x_host;
@@ -85,10 +89,11 @@ bool validate(Context *ctx) {
         // compute test result
         Kokkos::View<Kokkos::complex<double>*> test = x;
         ifft(test);
-        
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
+
         for (int j = 0; j < test.size(); j += 1) {
             auto const& correctVal = correct[j];
-            auto const& testVal = test(j);
+            auto const& testVal = result_test(j);
             if (std::abs(correctVal.real() - testVal.real()) > 1e-4 || std::abs(correctVal.imag() - testVal.imag()) > 1e-4) {
                 return false;
             }

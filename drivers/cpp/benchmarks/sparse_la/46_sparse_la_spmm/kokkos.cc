@@ -44,12 +44,15 @@ void sortCOOElements(std::vector<COOElement> &vec) {
 }
 
 void reset(Context *ctx) {
+    auto host_X = Kokkos::create_mirror_view(ctx->X);
+    auto host_A = Kokkos::create_mirror_view(ctx->A);
+
     for (int i = 0; i < ctx->X_host.size(); i += 1) {
         ctx->X_host[i] = {rand() % ctx->K, rand() % ctx->N, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
     }
     sortCOOElements(ctx->X_host);
     for (int i = 0; i < ctx->X_host.size(); i += 1) {
-        ctx->X(i) = ctx->X_host[i];
+        host_X(i) = ctx->X_host[i];
     }
     ctx->X_const = ctx->X;
 
@@ -58,16 +61,14 @@ void reset(Context *ctx) {
     }
     sortCOOElements(ctx->A_host);
     for (int i = 0; i < ctx->A_host.size(); i += 1) {
-        ctx->A(i) = ctx->A_host[i];
+        host_A(i) = ctx->A_host[i];
     }
     ctx->A_const = ctx->A;
 
     std::fill(ctx->Y_host.begin(), ctx->Y_host.end(), 0.0);
-    for (int i = 0; i < ctx->M; i += 1) {
-        for (int j = 0; j < ctx->N; j += 1) {
-            ctx->Y(i, j) = 0.0;
-        }
-    }
+    Kokkos::deep_copy(ctx->X, host_X);
+    Kokkos::deep_copy(ctx->A, host_A);
+    Kokkos::deep_copy(ctx->Y, 0);
 }
 
 Context *init() {
@@ -112,13 +113,15 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_X = Kokkos::create_mirror_view(X);
+        auto host_A = Kokkos::create_mirror_view(A);
         // set up input
         for (int i = 0; i < X_host.size(); i += 1) {
             X_host[i] = {rand() % TEST_SIZE, rand() % TEST_SIZE, (rand() / (double) RAND_MAX) * 2.0 - 1.0};
         }
         sortCOOElements(X_host);
         for (int i = 0; i < X_host.size(); i += 1) {
-            X(i) = X_host[i];
+            host_X(i) = X_host[i];
         }
         Kokkos::View<const COOElement*> X_const = X;
 
@@ -127,16 +130,14 @@ bool validate(Context *ctx) {
         }
         sortCOOElements(A_host);
         for (int i = 0; i < A_host.size(); i += 1) {
-            A(i) = A_host[i];
+            host_A(i) = A_host[i];
         }
         Kokkos::View<const COOElement*> A_const = A;
 
         std::fill(Y_correct.begin(), Y_correct.end(), 0.0);
-        for (int i = 0; i < TEST_SIZE; i += 1) {
-            for (int j = 0; j < TEST_SIZE; j += 1) {
-                Y(i, j) = 0.0;
-            }
-        }
+        Kokkos::deep_copy(X, host_X);
+        Kokkos::deep_copy(A, host_A);
+        Kokkos::deep_copy(Y, 0);
 
         // compute correct result
         correctSpmm(A_host, X_host, Y_correct, TEST_SIZE, TEST_SIZE, TEST_SIZE);
@@ -145,9 +146,11 @@ bool validate(Context *ctx) {
         spmm(A_const, X_const, Y, TEST_SIZE, TEST_SIZE, TEST_SIZE);
 
         // copy out of view
+        auto result_Y = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, Y);
+
         for (int i = 0; i < TEST_SIZE; i += 1) {
             for (int j = 0; j < TEST_SIZE; j += 1) {
-                Y_test[i * TEST_SIZE + j] = Y(i, j);
+                Y_test[i * TEST_SIZE + j] = result_Y(i, j);
             }
         }
         

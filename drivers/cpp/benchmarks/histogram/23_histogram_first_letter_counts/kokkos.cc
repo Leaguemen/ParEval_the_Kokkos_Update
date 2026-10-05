@@ -33,16 +33,18 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_sNonConst = Kokkos::create_mirror_view(ctx->sNonConst);
     fillRandString(ctx->s_host, 10, 11);
     ctx->bins_host.fill(0);
 
     for (int i = 0; i < ctx->s_host.size(); i += 1) {
         for (int j = 0; j < ctx->s_host[i].size(); j += 1) {
-            ctx->sNonConst(i, j) = ctx->s_host[i][j];
+            host_sNonConst(i, j) = ctx->s_host[i][j];
         }
     }
     ctx->s = ctx->sNonConst;
     Kokkos::Experimental::fill(Kokkos::DefaultExecutionSpace(), ctx->bins, 0);
+    Kokkos::deep_copy(ctx->sNonConst, host_sNonConst);
 }
 
 Context *init() {
@@ -77,26 +79,29 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int i = 0; i < numTries; i += 1) {
+        auto host_sNonConst = Kokkos::create_mirror_view(sNonConst);
         // set up input
         fillRandString(s_host, 10, 11);
         correct.fill(0);
 
         for (int j = 0; j < s_host.size(); j += 1) {
             for (int k = 0; k < s_host[j].size(); k += 1) {
-                sNonConst(j, k) = s_host[j][k];
+                host_sNonConst(j, k) = s_host[j][k];
             }
         }
         s = sNonConst;
         Kokkos::Experimental::fill(Kokkos::DefaultExecutionSpace(), test, 0);
+        Kokkos::deep_copy(sNonConst, host_sNonConst);
 
         // compute correct result
         correctFirstLetterCounts(s_host, correct);
 
         // compute test result
         firstLetterCounts(s, test);
-        
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
+
         for (int j = 0; j < 26; j += 1) {
-            if (test(j) != correct[j]) {
+            if (result_test(j) != correct[j]) {
                 return false;
             }
         }

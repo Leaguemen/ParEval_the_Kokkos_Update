@@ -29,14 +29,16 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_xNonConst = Kokkos::create_mirror_view(ctx->xNonConst);
     fillRand(ctx->real, -1.0, 1.0);
     fillRand(ctx->imag, -1.0, 1.0);
 
     for (size_t i = 0; i < ctx->x_host.size(); i += 1) {
         ctx->x_host[i] = std::complex<double>(ctx->real[i], ctx->imag[i]);
-        ctx->xNonConst(i) = Kokkos::complex<double>(ctx->real[i], ctx->imag[i]);
+        host_xNonConst(i) = Kokkos::complex<double>(ctx->real[i], ctx->imag[i]);
     }
     ctx->x = ctx->xNonConst;
+    Kokkos::deep_copy(ctx->xNonConst, host_xNonConst);
 }
 
 Context *init() {
@@ -71,24 +73,27 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int i = 0; i < numTries; i += 1) {
+        auto host_xNonConst = Kokkos::create_mirror_view(xNonConst);
         // set up input
         fillRand(real, -1.0, 1.0);
         fillRand(imag, -1.0, 1.0);
 
         for (size_t j = 0; j < x_host.size(); j += 1) {
             x_host[j] = std::complex<double>(real[j], imag[j]);
-            xNonConst(j) = Kokkos::complex<double>(real[j], imag[j]);
+            host_xNonConst(j) = Kokkos::complex<double>(real[j], imag[j]);
         }
         Kokkos::View<const Kokkos::complex<double>*> x = xNonConst;
+        Kokkos::deep_copy(xNonConst, host_xNonConst);
 
         // compute correct result
         correctFft(x_host, correct);
 
         // compute test result
         fft(x, test);
-        
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
+
         for (size_t j = 0; j < correct.size(); j += 1) {
-            if (std::abs(correct[j].real() - test(j).real()) > 1e-4 || std::abs(correct[j].imag() - test(j).imag()) > 1e-4) {
+            if (std::abs(correct[j].real() - result_test(j).real()) > 1e-4 || std::abs(correct[j].imag() - result_test(j).imag()) > 1e-4) {
                 return false;
             }
         }

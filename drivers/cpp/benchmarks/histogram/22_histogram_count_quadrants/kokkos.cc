@@ -36,6 +36,7 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_pointsNonConst = Kokkos::create_mirror_view(ctx->pointsNonConst);
     for (int i = 0; i < ctx->points_host.size(); i += 1) {
         const double x = (rand() / (double) RAND_MAX) * 2.0 + 1.0;
         const double y = (rand() / (double) RAND_MAX) * 2.0 + 1.0;
@@ -43,13 +44,14 @@ void reset(Context *ctx) {
         ctx->points_host[i].x = x;
         ctx->points_host[i].y = y;
 
-        ctx->pointsNonConst(i).x = x;
-        ctx->pointsNonConst(i).y = y;
+        host_pointsNonConst(i).x = x;
+        host_pointsNonConst(i).y = y;
     }
     ctx->points = ctx->pointsNonConst;
 
     ctx->bins_host.fill(0);
     Kokkos::Experimental::fill(Kokkos::DefaultExecutionSpace(), ctx->bins, 0);
+    Kokkos::deep_copy(ctx->pointsNonConst, host_pointsNonConst);
 }
 
 Context *init() {
@@ -83,6 +85,7 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int i = 0; i < numTries; i += 1) {
+        auto host_pointsNonConst = Kokkos::create_mirror_view(pointsNonConst);
         // set up input
         for (int j = 0; j < points_host.size(); j += 1) {
             const double x = (rand() / (double) RAND_MAX) * 2.0 + 1.0;
@@ -91,22 +94,24 @@ bool validate(Context *ctx) {
             points_host[j].x = x;
             points_host[j].y = y;
 
-            pointsNonConst(j).x = x;
-            pointsNonConst(j).y = y;
+            host_pointsNonConst(j).x = x;
+            host_pointsNonConst(j).y = y;
         }
         Kokkos::View<const Point*> points = pointsNonConst;
 
         correct.fill(0);
         Kokkos::Experimental::fill(Kokkos::DefaultExecutionSpace(), test, 0);
+        Kokkos::deep_copy(pointsNonConst, host_pointsNonConst);
 
         // compute correct result
         correctCountQuadrants(points_host, correct);
 
         // compute test result
         countQuadrants(points, test);
-        
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
+
         for (int j = 0; j < 4; j += 1) {
-            if (correct[j] != test(j)) {
+            if (correct[j] != result_test(j)) {
                 return false;
             }
         }

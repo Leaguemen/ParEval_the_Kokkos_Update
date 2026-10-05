@@ -29,10 +29,39 @@
 
 struct Context {
     Kokkos::View<Book*> books;
+    Kokkos::View<char*> titleStorage;
     std::vector<Book> booksHost;
     std::vector<std::string> titles;
     std::vector<int> pages;
 };
+
+// Copy the pointed-to strings as well as the records. Copying Book alone would
+// leave device records pointing into host std::string allocations.
+void copyBooksToDevice(std::vector<Book> const& booksHost,
+                       Kokkos::View<Book*> books,
+                       Kokkos::View<char*> &titleStorage) {
+    size_t bytes = 0;
+    for (auto const& book : booksHost) {
+        bytes += std::char_traits<char>::length(book.title) + 1;
+    }
+    // Complete any previous use before replacing the storage referenced by books.
+    Kokkos::fence();
+    titleStorage = Kokkos::View<char*>("bookTitles", bytes);
+    auto host_titles = Kokkos::create_mirror_view(titleStorage);
+    auto host_books = Kokkos::create_mirror_view(books);
+    size_t offset = 0;
+    for (size_t i = 0; i < booksHost.size(); ++i) {
+        const size_t length = std::char_traits<char>::length(booksHost[i].title);
+        for (size_t j = 0; j <= length; ++j) {
+            host_titles(offset + j) = booksHost[i].title[j];
+        }
+        host_books(i) = booksHost[i];
+        host_books(i).title = titleStorage.data() + offset;
+        offset += length + 1;
+    }
+    Kokkos::deep_copy(titleStorage, host_titles);
+    Kokkos::deep_copy(books, host_books);
+}
 
 void reset(Context *ctx) {
     fillRand(ctx->pages, 101, 1000);
@@ -42,12 +71,10 @@ void reset(Context *ctx) {
     ctx->pages[rand() % (max - min) + min] = 72;  // make sure there is at least one book with < 100 pages
 
     for (int i = 0; i < ctx->pages.size(); i += 1) {
-        ctx->books(i).title = ctx->titles[i].c_str();
-        ctx->books(i).pages = ctx->pages[i];
-
         ctx->booksHost[i].title = ctx->titles[i].c_str();
         ctx->booksHost[i].pages = ctx->pages[i];
     }
+    copyBooksToDevice(ctx->booksHost, ctx->books, ctx->titleStorage);
 }
 
 Context *init() {
@@ -81,6 +108,7 @@ bool validate(Context *ctx) {
         fillRand(pages, 1, 1000);
         pages[rand() % pages.size()] = 72;  // make sure there is at least one book with < 100 pages
         for (int j = 0; j < pages.size(); j += 1) {
+            input[j].title = "";
             input[j].pages = pages[j];
         }
 
@@ -89,7 +117,8 @@ bool validate(Context *ctx) {
 
         // compute test result
         Kokkos::View<Book*> testView("testResult", input.size());
-        copyVectorToView(input, testView);
+        Kokkos::View<char*> titleStorage;
+        copyBooksToDevice(input, testView, titleStorage);
 
         size_t testIdx = findLastShortBook(testView);
         
@@ -104,5 +133,4 @@ bool validate(Context *ctx) {
 void destroy(Context *ctx) {
     delete ctx;
 }
-
 

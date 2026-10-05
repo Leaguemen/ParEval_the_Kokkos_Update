@@ -28,12 +28,14 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_x = Kokkos::create_mirror_view(ctx->x);
     for (int i = 0; i < ctx->x_host.size(); i += 1) {
         const double real = (rand() / (double) RAND_MAX) * 100.0;
         const double imag = (rand() / (double) RAND_MAX) * 100.0;
         ctx->x_host[i] = std::complex<double>(real, imag);
-        ctx->x(i) = Kokkos::complex<double>(real, imag);
+        host_x(i) = Kokkos::complex<double>(real, imag);
     }
+    Kokkos::deep_copy(ctx->x, host_x);
 }
 
 Context *init() {
@@ -62,22 +64,25 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_test = Kokkos::create_mirror_view(test);
         // set up input
         for (int i = 0; i < correct.size(); i += 1) {
             const double real = (rand() / (double) RAND_MAX) * 100.0;
             const double imag = (rand() / (double) RAND_MAX) * 100.0;
             correct[i] = std::complex<double>(real, imag);
-            test(i) = Kokkos::complex<double>(real, imag);
+            host_test(i) = Kokkos::complex<double>(real, imag);
         }
+        Kokkos::deep_copy(test, host_test);
 
         // compute correct result
         correctSortComplexByMagnitude(correct);
 
         // compute test result
         sortComplexByMagnitude(test);
-        
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
+
         for (int i = 0; i < correct.size(); i += 1) {
-            if (correct[i] != test(i)) {
+            if (correct[i] != result_test(i)) {
                 return false;
             }
         }

@@ -42,6 +42,7 @@ Context *init() {
     ctx->x_host.resize(DRIVER_PROBLEM_SIZE);
     ctx->output_host.resize(DRIVER_PROBLEM_SIZE);
     ctx->x = Kokkos::View<double*>("xNonConst", DRIVER_PROBLEM_SIZE);
+    ctx->output = Kokkos::View<Kokkos::complex<double>*>("output", DRIVER_PROBLEM_SIZE);
 
     reset(ctx);
     return ctx;
@@ -75,9 +76,10 @@ bool validate(Context *ctx) {
         // compute test result
         Kokkos::View<const double*> xConst = x;
         dft(xConst, test);
-        
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
+
         for (int j = 0; j < TEST_SIZE; j += 1) {
-            if (std::abs(correct[j].real() - test(j).real()) > 1e-4 || std::abs(correct[j].imag() - test(j).imag()) > 1e-4) {
+            if (std::abs(correct[j].real() - result_test(j).real()) > 1e-4 || std::abs(correct[j].imag() - result_test(j).imag()) > 1e-4) {
                 return false;
             }
         }

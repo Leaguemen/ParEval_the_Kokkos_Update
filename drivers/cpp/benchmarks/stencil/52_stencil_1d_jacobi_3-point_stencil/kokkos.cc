@@ -83,9 +83,10 @@ bool validate(Context *ctx) {
 
         // compute test result
         jacobi1D(input_const, test);
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
 
         for (size_t i = 1; i < TEST_SIZE-1; i += 1) {
-            if (std::abs(test(i) - correct[i]) > 1e-4) {
+            if (std::abs(result_test(i) - correct[i]) > 1e-4) {
                 return false;
             }
         }

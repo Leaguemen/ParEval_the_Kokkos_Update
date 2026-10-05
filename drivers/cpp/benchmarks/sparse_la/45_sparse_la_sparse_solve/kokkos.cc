@@ -61,10 +61,11 @@ void createRandomLinearSystem(std::vector<COOElement> &A, std::vector<double> &b
 }
 
 void reset(Context *ctx) {
+    auto host_A = Kokkos::create_mirror_view(ctx->A);
     createRandomLinearSystem(ctx->A_host, ctx->b_host, ctx->x_host, ctx->N);
 
     for (int i = 0; i < ctx->A_host.size(); i += 1) {
-        ctx->A(i) = ctx->A_host[i];
+        host_A(i) = ctx->A_host[i];
     }
     ctx->A_const = ctx->A;
 
@@ -72,6 +73,7 @@ void reset(Context *ctx) {
     ctx->b_const = ctx->b;
 
     copyVectorToView(ctx->x_host, ctx->x);
+    Kokkos::deep_copy(ctx->A, host_A);
 }
 
 Context *init() {
@@ -114,11 +116,12 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_A = Kokkos::create_mirror_view(A);
         // set up input
         createRandomLinearSystem(A_host, b_host, x_correct, TEST_SIZE);
 
         for (int i = 0; i < A_host.size(); i += 1) {
-            A(i) = A_host[i];
+            host_A(i) = A_host[i];
         }
         Kokkos::View<const COOElement*> A_const = A;
 
@@ -126,6 +129,7 @@ bool validate(Context *ctx) {
         Kokkos::View<const double*> b_const = b;
 
         copyVectorToView(x_correct, x);
+        Kokkos::deep_copy(A, host_A);
 
         // compute correct result
         correctSolveLinearSystem(A_host, b_host, x_correct, TEST_SIZE);
