@@ -1,0 +1,18 @@
+{
+  "selection": "version == real; real2 excluded, not superseded",
+  "timing_policy": "did_run & is_valid & finite positive runtime",
+  "comparison": "OpenMP, 32 threads, common task intersection",
+  "statistic": "geomean of task median runtime Claude/GPT",
+  "n_tasks": 57,
+  "ratio": 1.2413736782023366,
+  "bootstrap_seed": 42,
+  "bootstrap_resamples": 5000,
+  "percentile_interval": [
+    0.7971487709998532,
+    1.9019939723425752
+  ],
+  "python": "3.12.3",
+  "pandas": "3.0.5",
+  "numpy": "2.5.1",
+  "matplotlib": "3.11.1"
+}
