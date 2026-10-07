@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -96,9 +97,11 @@ class RerunKokkosTests(unittest.TestCase):
             self.assertIn("build/run diagnostic from stderr", log)
             self.assertIn("runner_exit_code=0", log)
             processes = Path(job["process_log"]).read_text()
-            self.assertIn("SNAPSHOT", processes)
-            self.assertIn("RSS_KiB", processes)
-            self.assertIn("STOP runner_pid=", processes)
+            self.assertRegex(processes, r"\A=== \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{9} === "
+                             r"Waiting for drivers/run-all\.py to start\.\.\.\n")
+            self.assertIn("Detected drivers/run-all.py, starting logging.\n", processes)
+            self.assertRegex(processes, r"\n\s*PID\s+PPID\s+USER\s+%CPU\s+%MEM\s+CMD\n")
+            self.assertTrue(processes.endswith("drivers/run-all.py finished, exiting.\n"))
         # A second invocation must create a separate destination.
         first_files = {p: p.read_bytes() for p in self.manifests()[0].parent.iterdir()}
         self.args.backends = ["CUDA"]
@@ -106,6 +109,43 @@ class RerunKokkosTests(unittest.TestCase):
         self.assertEqual(len(self.manifests()), 2)
         for path, content in {**self.original, **first_files}.items():
             self.assertEqual(path.read_bytes(), content)
+
+    def test_process_log_matches_shell_logger_with_the_same_process_snapshot(self):
+        # Execute the original shell logger as the format reference. Supply more
+        # than 30 lines so this also checks row limits and preserved ps spacing.
+        snapshot = "    PID    PPID USER     %CPU %MEM CMD\n" + "".join(
+            f"{10000 + i:7}   10000 testuser {99 - i:4}.0  0.1 /tmp/program --arg {i}\n"
+            for i in range(40)
+        )
+        commands = self.root / "bin"
+        commands.mkdir()
+        ps = commands / "ps"
+        ps.write_text(f"#!{sys.executable}\nimport sys\n"
+                      "assert sys.argv[1:] == ['-eo', 'pid,ppid,user,%cpu,%mem,cmd', '--sort=-%cpu']\n"
+                      f"sys.stdout.write({snapshot!r})\n")
+        ps.chmod(0o755)
+        pgrep = commands / "pgrep"
+        pgrep.write_text(f"#!{sys.executable}\nimport sys\nfrom pathlib import Path\n"
+                         f"state = Path({str(self.root / 'detected')!r})\n"
+                         "if state.exists(): sys.exit(1)\nstate.touch()\n")
+        pgrep.chmod(0o755)
+        environment = dict(os.environ, PATH=str(commands) + os.pathsep + os.environ["PATH"])
+        subprocess.run(["bash", str(ROOT / "scripts/process_logger.sh")],
+                       cwd=self.root, env=environment, check=True, timeout=5,
+                       capture_output=True, text=True)
+        reference = next(self.root.glob("process_log_*.log")).read_text()
+        process_log = self.root / "new.process.log"
+        with mock.patch.dict(os.environ, environment):
+            code = rerun.run_job([sys.executable, "-c", "pass"],
+                                 self.root / "new.console.log", process_log, 60)
+        self.assertEqual(code, 0)
+        actual = process_log.read_text()
+        self.assertIn("".join(snapshot.splitlines(keepends=True)[:30]), actual)
+        self.assertNotIn("/tmp/program --arg 29\n", actual)
+        timestamp = r"=== \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{9} ==="
+        self.assertEqual(len(re.findall(timestamp, actual)), 4)
+        self.assertEqual(re.sub(timestamp, "=== TIMESTAMP ===", actual),
+                         re.sub(timestamp, "=== TIMESTAMP ===", reference))
 
     def test_runner_failure_is_recorded_and_later_jobs_still_run(self):
         self.args.input_json = self.sources[:1]

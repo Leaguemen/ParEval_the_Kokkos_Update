@@ -68,7 +68,17 @@ process_logs/kokkos-rerun-<timestamp>/
 
 The console log captures combined stdout and stderr, including compiler errors and executable diagnostics. The runner emits those details at `DEBUG` even when `--log-build-errors` is supplied, so the wrapper requests `DEBUG` and shows only concise progress in your terminal. Full diagnostics are also retained in the result JSON by the existing runner.
 
-The process log periodically records the runner's process group, including active compiler and benchmark children: PID, parent PID, CPU use, memory use, resident memory, elapsed time, and command. It watches the exact launched job rather than searching for every process named `run-all.py`, and stops when that job finishes. It does not collect GPU-utilization measurements.
+The process log matches the format of `scripts/process_logger.sh` and the existing logs in `process_logs/`: `=== YYYY-MM-DD HH:MM:SS.nnnnnnnnn ===` timestamp markers, followed by the first 30 lines of `ps -eo pid,ppid,user,%cpu,%mem,cmd --sort=-%cpu`. Each snapshot contains the header and up to 29 system processes, ordered by CPU use, with the columns `PID PPID USER %CPU %MEM CMD`. It includes the same waiting, detected, and finished messages. Process timestamps use the machine's local timezone (or the launch environment's `TZ`), just like the shell logger. Logging stops when the specific launched job finishes. The default interval is 60 seconds.
+
+```text
+=== 2026-10-05 18:00:00.123456789 === Waiting for drivers/run-all.py to start...
+=== 2026-10-05 18:00:00.124456789 === Detected drivers/run-all.py, starting logging.
+=== 2026-10-05 18:00:00.125456789 ===
+    PID    PPID USER     %CPU %MEM CMD
+  12345   12300 sean     99.0  0.1 /tmp/benchmark/a.out
+```
+
+This format applies to newly launched batches; existing log files are preserved.
 
 The manifest records commands, input/configuration hashes, benchmark-driver hashes, result/log paths, job statuses, start/end times, and runner exit codes. `completed` means the evaluation runner exited normally; generated samples may still have compilation failures, crashes, or failed validation. Inspect the result JSON for sample correctness. A nonzero runner exit is recorded, later jobs are attempted, and the wrapper exits nonzero after the batch.
 

@@ -1,0 +1,17 @@
+2026-10-05T17:58:15+07:00 START runner_pid=2050136 process_group=2050136
+
+2026-10-05T17:58:15+07:00 SNAPSHOT
+PID PPID PGID STAT %CPU %MEM RSS_KiB ELAPSED COMMAND
+2050136 2050135 2050136 Rs    0.0  0.0 13168       00:00 /home/sean/ParEval_the_Kokkos_Update/.venv/bin/python3 -u /home/sean/ParEval_the_Kokkos_Update/drivers/run-all.py --input_json /home/sean/ParEval_the_Kokkos_Update/llm_generated_codes/kokkos-claude-real.json --output /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/kokkos-rerun-20261005-175815-079845/01-kokkos-claude-real-Serial.json --driver-root /home/sean/ParEval_the_Kokkos_Update/drivers --launch-configs /home/sean/ParEval_the_Kokkos_Update/configs/launch_configs/launch_config_build_test.json --build-configs /home/sean/ParEval_the_Kokkos_Update/configs/build_configs/build_configs.json --problem-sizes /home/sean/ParEval_the_Kokkos_Update/configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log DEBUG --log-build-errors --log-runs --hide-progress --yes-to-all --kokkos-build Serial --overwrite
+
+2026-10-05T17:59:15+07:00 SNAPSHOT
+PID PPID PGID STAT %CPU %MEM RSS_KiB ELAPSED COMMAND
+2050136 2050135 2050136 Ss    0.1  0.0 18164       01:00 /home/sean/ParEval_the_Kokkos_Update/.venv/bin/python3 -u /home/sean/ParEval_the_Kokkos_Update/drivers/run-all.py --input_json /home/sean/ParEval_the_Kokkos_Update/llm_generated_codes/kokkos-claude-real.json --output /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/kokkos-rerun-20261005-175815-079845/01-kokkos-claude-real-Serial.json --driver-root /home/sean/ParEval_the_Kokkos_Update/drivers --launch-configs /home/sean/ParEval_the_Kokkos_Update/configs/launch_configs/launch_config_build_test.json --build-configs /home/sean/ParEval_the_Kokkos_Update/configs/build_configs/build_configs.json --problem-sizes /home/sean/ParEval_the_Kokkos_Update/configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log DEBUG --log-build-errors --log-runs --hide-progress --yes-to-all --kokkos-build Serial --overwrite
+2051875 2050136 2050136 R     102  0.0  1924       00:06 /tmp/tmpwkkoomcu/a.out
+
+2026-10-05T18:00:15+07:00 SNAPSHOT
+PID PPID PGID STAT %CPU %MEM RSS_KiB ELAPSED COMMAND
+2050136 2050135 2050136 Ss    0.1  0.0 18164       02:00 /home/sean/ParEval_the_Kokkos_Update/.venv/bin/python3 -u /home/sean/ParEval_the_Kokkos_Update/drivers/run-all.py --input_json /home/sean/ParEval_the_Kokkos_Update/llm_generated_codes/kokkos-claude-real.json --output /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/kokkos-rerun-20261005-175815-079845/01-kokkos-claude-real-Serial.json --driver-root /home/sean/ParEval_the_Kokkos_Update/drivers --launch-configs /home/sean/ParEval_the_Kokkos_Update/configs/launch_configs/launch_config_build_test.json --build-configs /home/sean/ParEval_the_Kokkos_Update/configs/build_configs/build_configs.json --problem-sizes /home/sean/ParEval_the_Kokkos_Update/configs/problem_sizes/problem_sizes.json --include-models kokkos --build-timeout 100 --run-timeout 300 --log DEBUG --log-build-errors --log-runs --hide-progress --yes-to-all --kokkos-build Serial --overwrite
+2053222 2050136 2050136 S     0.0  0.0 12716       00:00 cmake --build /tmp/tmpw3ugdsca
+2053223 2053222 2050136 S     0.0  0.0  2516       00:00 /usr/bin/gmake -f Makefile -j1
+2026-10-05T18:00:45+07:00 STOP runner_pid=2050136

@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 from zoneinfo import ZoneInfo
 
 
@@ -56,7 +57,7 @@ def get_args(argv=None):
     parser.add_argument("--build-timeout", type=positive, default=100)
     parser.add_argument("--run-timeout", type=positive, default=300)
     parser.add_argument("--log-interval", type=positive, default=60,
-                        help="Seconds between process-tree snapshots (default: 60).")
+                        help="Seconds between system process snapshots (default: 60).")
     parser.add_argument("--output-root", type=Path,
                         default=ROOT / "results_after_running/as_json")
     parser.add_argument("--log-root", type=Path, default=ROOT / "process_logs")
@@ -85,28 +86,32 @@ def make_command(args, source, output, selected_backend, runner):
     ]
 
 
-def monitor_processes(pid, path, stop, interval):
-    """Watch this runner's process group, including compilers and executables."""
-    with path.open("x", buffering=1) as log:
-        log.write(f"{now()} START runner_pid={pid} process_group={pid}\n")
-        while not stop.is_set():
-            log.write(f"\n{now()} SNAPSHOT\n")
-            log.write("PID PPID PGID STAT %CPU %MEM RSS_KiB ELAPSED COMMAND\n")
-            try:
-                snapshot = subprocess.run(
-                    ["ps", "-eo", "pid=,ppid=,pgid=,stat=,pcpu=,pmem=,rss=,etime=,args="],
-                    capture_output=True, text=True, errors="replace", timeout=5,
-                )
-                if snapshot.returncode:
-                    log.write("ps failed: " + snapshot.stderr + "\n")
-                for line in snapshot.stdout.splitlines():
-                    fields = line.split(None, 3)
-                    if len(fields) == 4 and fields[2] == str(pid):
-                        log.write(line.strip() + "\n")
-            except (OSError, subprocess.TimeoutExpired) as exc:
-                log.write(f"Process snapshot unavailable: {exc}\n")
-            stop.wait(interval)
-        log.write(f"{now()} STOP runner_pid={pid}\n")
+def process_timestamp():
+    """Match process_logger.sh's local `date '+%Y-%m-%d %H:%M:%S.%N'`."""
+    seconds, nanoseconds = divmod(time.time_ns(), 1_000_000_000)
+    local_time = datetime.fromtimestamp(seconds).strftime("%Y-%m-%d %H:%M:%S")
+    return f"=== {local_time}.{nanoseconds:09d} ==="
+
+
+def monitor_processes(log, stop, interval):
+    """Match process_logger.sh's format while following the launched job's lifetime."""
+    log.write(f"{process_timestamp()} Detected drivers/run-all.py, starting logging.\n")
+    while True:
+        log.write(f"{process_timestamp()}\n")
+        try:
+            snapshot = subprocess.run(
+                ["ps", "-eo", "pid,ppid,user,%cpu,%mem,cmd", "--sort=-%cpu"],
+                capture_output=True, text=True, errors="replace", timeout=5,
+            )
+            if snapshot.returncode:
+                log.write("ps failed: " + snapshot.stderr + "\n")
+            # Same as `head -30`: the header plus up to 29 system processes.
+            log.writelines(snapshot.stdout.splitlines(keepends=True)[:30])
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            log.write(f"Process snapshot unavailable: {exc}\n")
+        if stop.wait(interval):
+            break
+    log.write(f"{process_timestamp()} drivers/run-all.py finished, exiting.\n")
 
 
 def stop_group(process):
@@ -130,14 +135,15 @@ def stop_group(process):
 def run_job(command, console_log, process_log, interval):
     env = dict(os.environ, PYTHONUNBUFFERED="1", CMAKE_BUILD_PARALLEL_LEVEL="1",
                TZ="Asia/Jakarta")
-    with console_log.open("x", buffering=1) as log:
+    with console_log.open("x", buffering=1) as log, process_log.open("x", buffering=1) as processes:
         log.write(f"{now()} COMMAND {shlex.join(command)}\n")
+        processes.write(f"{process_timestamp()} Waiting for drivers/run-all.py to start...\n")
         process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, text=True, errors="replace",
                                    bufsize=1, start_new_session=True)
         stop = threading.Event()
         monitor = threading.Thread(target=monitor_processes,
-                                   args=(process.pid, process_log, stop, interval))
+                                   args=(processes, stop, interval))
         monitor.start()
         try:
             for line in process.stdout:
