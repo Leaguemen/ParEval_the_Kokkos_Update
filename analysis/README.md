@@ -3,6 +3,19 @@
 This subdirectory contains scripts for analyzing the LLM outputs and driver
 results.
 
+`dataframes.py` -- shared loading and null handling for `tasks`, `outputs`, and
+`runs`. All four notebooks in `analysis/notebook` load fresh DataFrames with:
+
+```python
+from analysis.dataframes import load_dataframes
+
+tasks, outputs, runs = load_dataframes()
+```
+
+The default dataset is
+`results_after_running/as_json/kokkos-rerun-20261006-103721-542249`.
+Pass another directory to `load_dataframes(path)` to change datasets.
+
 `create-dataframe.py` -- convert results json files into CSV format
 
 `metrics.py` -- compute pass@k, efficiency@k, speedup@k, and build@k for a 
