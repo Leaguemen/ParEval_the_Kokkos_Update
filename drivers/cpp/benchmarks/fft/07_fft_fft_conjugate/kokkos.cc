@@ -28,13 +28,15 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_x = Kokkos::create_mirror_view(ctx->x);
     fillRand(ctx->real, -1.0, 1.0);
     fillRand(ctx->imag, -1.0, 1.0);
     
     for (size_t i = 0; i < ctx->x_host.size(); i += 1) {
         ctx->x_host[i] = std::complex<double>(ctx->real[i], ctx->imag[i]);
-        ctx->x(i) = Kokkos::complex<double>(ctx->real[i], ctx->imag[i]);
+        host_x(i) = Kokkos::complex<double>(ctx->real[i], ctx->imag[i]);
     }
+    Kokkos::deep_copy(ctx->x, host_x);
 }
 
 Context *init() {
@@ -66,23 +68,26 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int i = 0; i < numTries; i += 1) {
+        auto host_x = Kokkos::create_mirror_view(x);
         // set up input
         fillRand(real, -1.0, 1.0);
         fillRand(imag, -1.0, 1.0);
         
         for (size_t j = 0; j < x_host.size(); j += 1) {
             x_host[j] = std::complex<double>(real[j], imag[j]);
-            x(j) = Kokkos::complex<double>(real[j], imag[j]);
+            host_x(j) = Kokkos::complex<double>(real[j], imag[j]);
         }
+        Kokkos::deep_copy(x, host_x);
 
         // compute correct result
         correctFft(x_host);
 
         // compute test result
         fftConjugate(x);
-        
+        auto result_x = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, x);
+
         for (size_t j = 0; j < x_host.size(); j += 1) {
-            if (std::abs(x_host[j].real() - x(j).real()) > 1e-4 || std::abs(x_host[j].imag() - x(j).imag()) > 1e-4) {
+            if (std::abs(x_host[j].real() - result_x(j).real()) > 1e-4 || std::abs(x_host[j].imag() - result_x(j).imag()) > 1e-4) {
                 return false;
             }
         }

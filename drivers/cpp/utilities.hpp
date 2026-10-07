@@ -146,7 +146,13 @@ void fillRandString(T &x, size_t minLen, size_t maxLen) {
 // utility functions
 template <typename T, typename DType>
 void fillRand(T &x, DType min, DType max) {
-    
+#if defined(USE_KOKKOS)
+    if constexpr (Kokkos::is_view<T>::value) {
+        static_assert(Kokkos::SpaceAccessibility<Kokkos::HostSpace,
+                          typename T::memory_space>::accessible,
+                      "fillRand uses host loops; use fillRandKokkos for device Views");
+    }
+#endif
     for (int i = 0; i < x.size(); i += 1) {
         DType val;
         if constexpr (std::is_floating_point_v<DType>) {

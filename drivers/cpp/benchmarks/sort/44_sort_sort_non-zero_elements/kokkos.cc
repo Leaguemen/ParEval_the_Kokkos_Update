@@ -36,13 +36,15 @@ void fillRandWithZeroes(std::vector<int> &x) {
 }
 
 void fillRandWithZeroesKokkos(Kokkos::View<int*> &x) {
+    auto host_x = Kokkos::create_mirror_view(x);
     // fill x with random values, but set some to zero
     for (int i = 0; i < x.size(); i += 1) {
-        x(i) = rand();
+        host_x(i) = rand();
         if (rand() % 5) {
-            x(i) = 0;
+            host_x(i) = 0;
         }
     }
+    Kokkos::deep_copy(x, host_x);
 }
 
 void reset(Context *ctx) {

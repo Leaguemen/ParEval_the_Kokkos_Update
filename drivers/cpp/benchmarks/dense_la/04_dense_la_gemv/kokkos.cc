@@ -32,6 +32,7 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_A = Kokkos::create_mirror_view(ctx->A);
     fillRand(ctx->A_host, -10.0, 10.0);
     fillRand(ctx->x_host, -10.0, 10.0);
 
@@ -40,11 +41,12 @@ void reset(Context *ctx) {
     /* A has to be done manually since it's 2D */
     for (int i = 0; i < ctx->M; i += 1) {
         for (int j = 0; j < ctx->N; j += 1) {
-            ctx->A(i, j) = ctx->A_host[i * ctx->N + j];
+            host_A(i, j) = ctx->A_host[i * ctx->N + j];
         }
     }
     ctx->Aconst = ctx->A;
     ctx->xconst = ctx->x;
+    Kokkos::deep_copy(ctx->A, host_A);
 }
 
 Context *init() {
@@ -85,16 +87,18 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_A_view = Kokkos::create_mirror_view(A_view);
         // set up input
         fillRand(A, -10.0, 10.0);
         fillRand(x, -10.0, 10.0);
 
         for (int i = 0; i < TEST_SIZE; i += 1) {
             for (int j = 0; j < TEST_SIZE; j += 1) {
-                A_view(i, j) = A[i * TEST_SIZE + j];
+                host_A_view(i, j) = A[i * TEST_SIZE + j];
             }
         }
         copyVectorToView(x, x_view);
+        Kokkos::deep_copy(A_view, host_A_view);
 
         // compute correct result
         correctGemv(A, x, correct, TEST_SIZE, TEST_SIZE);

@@ -56,24 +56,23 @@ bool isCOOEqual(std::vector<COOElement> &a, std::vector<COOElement> &b, double e
 }
 
 void reset(Context *ctx) {
+    auto host_A = Kokkos::create_mirror_view(ctx->A);
+
     for (int i = 0; i < ctx->A_host.size(); i += 1) {
         ctx->A_host[i] = {rand() % ctx->N, rand() % ctx->N, (rand() / (double) RAND_MAX) * 20.0 - 10.0};
     }
     sortCOO(ctx->A_host);
     for (int i = 0; i < ctx->A_host.size(); i += 1) {
-        ctx->A(i) = ctx->A_host[i];
+        host_A(i) = ctx->A_host[i];
     }
     ctx->A_const = ctx->A;
 
     std::fill(ctx->L_host.begin(), ctx->L_host.end(), 0.0);
     std::fill(ctx->U_host.begin(), ctx->U_host.end(), 0.0);
 
-    for (int i = 0; i < ctx->N; i += 1) {
-        for (int j = 0; j < ctx->N; j += 1) {
-            ctx->L(i, j) = 0.0;
-            ctx->U(i, j) = 0.0;
-        }
-    }
+    Kokkos::deep_copy(ctx->A, host_A);
+    Kokkos::deep_copy(ctx->L, 0);
+    Kokkos::deep_copy(ctx->U, 0);
 }
 
 Context *init() {
@@ -115,36 +114,36 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_A = Kokkos::create_mirror_view(A);
         // set up input
         for (int i = 0; i < nVals; i += 1) {
             A_host[i] = {rand() % TEST_SIZE, rand() % TEST_SIZE, (rand() / (double) RAND_MAX) * 20.0 - 10.0};
         }
         sortCOO(A_host);
         for (int i = 0; i < nVals; i += 1) {
-            A(i) = A_host[i];
+            host_A(i) = A_host[i];
         }
         Kokkos::View<const COOElement*> A_const = A;
 
         std::fill(L_host.begin(), L_host.end(), 0.0);
         std::fill(U_host.begin(), U_host.end(), 0.0);
 
-        for (int i = 0; i < TEST_SIZE; i += 1) {
-            for (int j = 0; j < TEST_SIZE; j += 1) {
-                L(i, j) = 0.0;
-                U(i, j) = 0.0;
-            }
-        }
+        Kokkos::deep_copy(A, host_A);
+        Kokkos::deep_copy(L, 0);
+        Kokkos::deep_copy(U, 0);
 
         // compute correct result
         correctLuFactorize(A_host, L_host, U_host, TEST_SIZE);
 
         // compute test result
         luFactorize(A_const, L, U, TEST_SIZE);
-        
+        auto result_L = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, L);
+        auto result_U = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, U);
+
         for (int i = 0; i < TEST_SIZE; i += 1) {
             for (int j = 0; j < TEST_SIZE; j += 1) {
-                L_test[i*TEST_SIZE + j] = L(i, j);
-                U_test[i*TEST_SIZE + j] = U(i, j);
+                L_test[i*TEST_SIZE + j] = result_L(i, j);
+                U_test[i*TEST_SIZE + j] = result_U(i, j);
             }
         }
 

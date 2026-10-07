@@ -39,6 +39,7 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_A = Kokkos::create_mirror_view(ctx->A);
     ctx->alpha = (rand() / (double) RAND_MAX) * 2.0 - 1.0;
     ctx->beta = (rand() / (double) RAND_MAX) * 2.0 - 1.0;
 
@@ -55,10 +56,11 @@ void reset(Context *ctx) {
     });
 
     for (size_t i = 0; i < ctx->AHost.size(); i += 1) {
-        ctx->A(i) = ctx->AHost[i];
+        host_A(i) = ctx->AHost[i];
     }
     ctx->AConst = ctx->A;
     ctx->xConst = ctx->x;
+    Kokkos::deep_copy(ctx->A, host_A);
 }
 
 Context *init() {
@@ -102,6 +104,7 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_A = Kokkos::create_mirror_view(A);
         // set up input
         double alpha = (rand() / (double) RAND_MAX) * 2.0 - 1.0;
         double beta = (rand() / (double) RAND_MAX) * 2.0 - 1.0;
@@ -118,10 +121,11 @@ bool validate(Context *ctx) {
         });
 
         for (size_t i = 0; i < AHost.size(); i += 1) {
-            A(i) = AHost[i];
+            host_A(i) = AHost[i];
         }
         Kokkos::View<const double*> xConst = x;
         Kokkos::View<const COOElement*> AConst = A;
+        Kokkos::deep_copy(A, host_A);
 
         // compute correct result
         correctSpmv(alpha, AHost, xHost, beta, yHost, TEST_SIZE, TEST_SIZE);

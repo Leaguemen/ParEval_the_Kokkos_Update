@@ -28,7 +28,7 @@ struct Context {
 };
 
 void reset(Context *ctx) {
-    fillRand(ctx->x, 1, 100);
+    fillRandKokkos(ctx->x, 1, 100);
     fillRand(ctx->cpuX, 1, 100);
 }
 

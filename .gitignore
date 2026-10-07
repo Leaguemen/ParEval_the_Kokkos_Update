@@ -39,3 +39,4 @@ workspace/
 
 env.py
 /analysis/summary.md
+/analysis/kokkos_cuda_memory_access/

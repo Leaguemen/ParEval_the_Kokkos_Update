@@ -87,9 +87,10 @@ bool validate(Context *ctx) {
 
         // compute test result
         reversePrefixSum(x, test);
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
 
         for (int i = 0; i < TEST_SIZE; i++) {
-            if (correct[i] != test(i)) {
+            if (correct[i] != result_test(i)) {
                 return false;
             }
         }

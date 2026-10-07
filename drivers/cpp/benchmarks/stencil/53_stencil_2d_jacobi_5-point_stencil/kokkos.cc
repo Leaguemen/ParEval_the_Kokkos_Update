@@ -33,16 +33,19 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_input = Kokkos::create_mirror_view(ctx->input);
+
     fillRand(ctx->input_host, -100.0, 100.0);
     std::fill(ctx->output_host.begin(), ctx->output_host.end(), 0);
 
     for (size_t i = 0; i < ctx->N; i += 1) {
         for (size_t j = 0; j < ctx->N; j += 1) {
-            ctx->input(i, j) = ctx->input_host[i * ctx->N + j];
-            ctx->output(i, j) = 0;
+            host_input(i, j) = ctx->input_host[i * ctx->N + j];
         }
     }
     ctx->input_const = ctx->input;
+    Kokkos::deep_copy(ctx->input, host_input);
+    Kokkos::deep_copy(ctx->output, 0);
 }
 
 Context *init() {
@@ -77,27 +80,31 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_input = Kokkos::create_mirror_view(input);
+
         // set up input
         fillRand(input_host, -100.0, 100.0);
         std::fill(correct.begin(), correct.end(), 0);
 
         for (size_t i = 0; i < TEST_SIZE; i += 1) {
             for (size_t j = 0; j < TEST_SIZE; j += 1) {
-                input(i, j) = input_host[i * TEST_SIZE + j];
-                test(i, j) = 0;
+                host_input(i, j) = input_host[i * TEST_SIZE + j];
             }
         }
         Kokkos::View<const double**> input_const = input;
+        Kokkos::deep_copy(input, host_input);
+        Kokkos::deep_copy(test, 0);
 
         // compute correct result
         correctJacobi2D(input_host, correct, TEST_SIZE);
 
         // compute test result
         jacobi2D(input_const, test, TEST_SIZE);
+        auto result_test = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, test);
 
         for (size_t i = 1; i < TEST_SIZE-1; i += 1) {
             for (size_t j = 1; j < TEST_SIZE-1; j += 1) {
-                if (std::abs(test(i, j) - correct[i * TEST_SIZE + j]) > 1e-4) {
+                if (std::abs(result_test(i, j) - correct[i * TEST_SIZE + j]) > 1e-4) {
                     return false;
                 }
             }

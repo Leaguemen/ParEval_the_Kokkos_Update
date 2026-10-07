@@ -32,15 +32,17 @@ struct Context {
 };
 
 void reset(Context *ctx) {
+    auto host_results = Kokkos::create_mirror_view(ctx->results);
     for (int i = 0; i < ctx->results_host.size(); i += 1) {
         ctx->results_host[i].startTime = rand() % 100;
         ctx->results_host[i].duration = rand() % 10 + 1;
         ctx->results_host[i].value = rand() / (float) RAND_MAX * 2.0 - 1.0;
 
-        ctx->results(i).startTime = ctx->results_host[i].startTime;
-        ctx->results(i).duration = ctx->results_host[i].duration;
-        ctx->results(i).value = ctx->results_host[i].value;
+        host_results(i).startTime = ctx->results_host[i].startTime;
+        host_results(i).duration = ctx->results_host[i].duration;
+        host_results(i).value = ctx->results_host[i].value;
     }
+    Kokkos::deep_copy(ctx->results, host_results);
 }
 
 Context *init() {
@@ -69,27 +71,30 @@ bool validate(Context *ctx) {
 
     const size_t numTries = MAX_VALIDATION_ATTEMPTS;
     for (int trialIter = 0; trialIter < numTries; trialIter += 1) {
+        auto host_results = Kokkos::create_mirror_view(results);
         // set up input
         for (int i = 0; i < results_host.size(); i += 1) {
             results_host[i].startTime = rand() % 100;
             results_host[i].duration = rand() % 10 + 1;
             results_host[i].value = rand() / (float) RAND_MAX * 2.0 - 1.0;
 
-            results(i).startTime = results_host[i].startTime;
-            results(i).duration = results_host[i].duration;
-            results(i).value = results_host[i].value;
+            host_results(i).startTime = results_host[i].startTime;
+            host_results(i).duration = results_host[i].duration;
+            host_results(i).value = results_host[i].value;
         }
+        Kokkos::deep_copy(results, host_results);
 
         // compute correct result
         correctSortByStartTime(results_host);
 
         // compute test result
         sortByStartTime(results);
-        
+        auto result_results = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, results);
+
         for (int i = 0; i < results_host.size(); i += 1) {
-            if (results_host[i].startTime != results(i).startTime ||
-                results_host[i].duration != results(i).duration ||
-                results_host[i].value != results(i).value) {
+            if (results_host[i].startTime != result_results(i).startTime ||
+                results_host[i].duration != result_results(i).duration ||
+                results_host[i].value != result_results(i).value) {
                 return false;
             }
         }

@@ -27,7 +27,7 @@ struct Context {
 };
 
 void reset(Context *ctx) {
-    fillRand(ctx->x, -50.0, 50.0);
+    fillRandKokkos(ctx->x, -50.0, 50.0);
     fillRand(ctx->vecX, -50.0, 50.0);
 }
 
