@@ -1,0 +1,17 @@
+digraph execution_records {
+  graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.65", ranksep="0.55", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF4FA", color="#3974A6", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.10"];
+  edge [color="#586B7D", arrowsize=0.7, penwidth=1.2, fontname="DejaVu Sans", fontsize=10];
+
+  logger [label="1. Start process_logger.sh\nwait for run-all.py", fillcolor="#FFF4DF", color="#A87925"];
+  runner [label="2. Start run-all.py\nwith samples + configurations"];
+  observer [label="process_logger.sh detects run-all.py\nrecords ps about every 60 s", fillcolor="#FFF4DF", color="#A87925"];
+  results [label="Result JSON\nsample and launch records", fillcolor="#E6F3EA", color="#43825A"];
+  logs [label="Process logs\nmachine activity context", fillcolor="#FFF4DF", color="#A87925"];
+
+  logger -> runner [label="start next"];
+  logger -> observer [label="continues", color="#A87925", fontcolor="#A87925"];
+  runner -> results [label="writes", color="#43825A", fontcolor="#43825A"];
+  observer -> logs [label="writes", color="#A87925", fontcolor="#A87925"];
+  { rank=same; observer; results; }
+}

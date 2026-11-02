@@ -281,6 +281,26 @@ class CppDriverWrapper(DriverWrapper):
                 macro = f"-DUSE_{self.parallelism_model.upper()}"
             cmd = f"{CXX} {CXXFLAGS} -Icpp -Icpp/models {macro} {binaries_str} -o {output_path}"
             try:
+                """ 
+                suppose that:
+                    Current directory: drivers/
+                    Generated header:  /tmp/example123/generated-code.hpp
+                
+                an example run command would look something like:
+                
+                g++ \
+                    -std=c++20 -O3 -fopenmp \
+                    -DUSE_KOKKOS \
+                    '-DDRIVER_PROBLEM_SIZE=(1<<20)' \
+                    -Icpp \
+                    -Icpp/models \
+                    -I/tmp/example123 \
+                    cpp/models/kokkos-driver.cc \
+                    cpp/benchmarks/dense_la/03_dense_la_axpy/kokkos.cc \
+                    -o /tmp/example123/a.out \
+                
+                Use -I<directory> to tell g++ where to search for headers
+                """
                 compile_process = run_command(cmd, timeout=self.build_timeout, dry=self.dry)
             except subprocess.TimeoutExpired as e:
                 return BuildOutput(-1, str(e.stdout), f"[Timeout] {str(e.stderr)}")
@@ -303,14 +323,15 @@ class CppDriverWrapper(DriverWrapper):
         return RunOutput(run_process.returncode, run_process.stdout, run_process.stderr, config=run_config)
 
     def test_single_output(self, prompt: str, output: str, test_driver_file: PathLike, problem_size: str,kokkos_build:str = "openMP") -> GeneratedTextResult:
-        """ Test a single generated output. """
+        """ Test a single generated output.
+        - output parameter is generated code
+        - src path is the path where the full generated code now resides in (in hpp for Kokkos) 
+        """
         logging.debug(f"Testing output:\n{output}")
         with tempfile.TemporaryDirectory(dir=self.scratch_dir) as tmpdir:
             # write out the prompt + output
             src_ext = "cuh" if self.parallelism_model in ["cuda", "hip"] else "hpp"
             src_path = os.path.join(tmpdir, f"generated-code.{src_ext}")
-            # 関数名と中括弧{ が同じ行にあり，さらに他に空白以外に文字がないことを仮定
-            # これが動作しなければSYSTEM_PROMPTを変更し，NO_INLINEを明記するようにする
             output = self.patch_output(prompt, output)
             prompt = self.patch_prompt(prompt)
             write_success = self.write_source(prompt+"\n"+output, src_path)
@@ -321,6 +342,13 @@ class CppDriverWrapper(DriverWrapper):
             compiler_kwargs = copy.deepcopy(self.build_configs[self.parallelism_model])
             compiler_kwargs["problem_size"] = problem_size  # for kokkos
             compiler_kwargs["CXXFLAGS"] += f" -I{tmpdir} -DDRIVER_PROBLEM_SIZE=\"{problem_size}\""
+            """
+            Compilation actually takes 4 files and combine to 1 executable:
+            - The driver: model_driver_file --> driver programUse -I<directory> to tell g++ where to search for headers for a given backend model (e.g. Kokkos) supplies the main function to run the benchmark (e.g. cpp/models/kokkos-driver.cc)
+            - The benchmark harness: test_driver_file --> benchmark harness, includes to both the baseline (correct result) and generated code is here (e.g. cpp/benchmarks/dense_la/03_dense_la_axpy/kokkos.cc)
+            - The generated code file: src_path is not passed in directly but is included in the benchmark harness
+            - The baseline code file: its in the same directory as the benchmark harness, also included in the benchmark harness, contains functions that gives the correct result
+            """
             build_result = self.compile(self.model_driver_file, test_driver_file, output_path=exec_path, **compiler_kwargs,kokkos_build=kokkos_build)
             logging.debug(f"Build result: {build_result}")
             if self.display_build_errors and build_result.stderr and not build_result.did_build:
