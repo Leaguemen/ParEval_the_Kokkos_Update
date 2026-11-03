@@ -21,8 +21,11 @@ Pass another directory to `load_dataframes(path)` to change datasets.
 `metrics.py` -- compute pass@k, efficiency@k, speedup@k, and build@k for a 
 particular results csv file
 
-`metrics-scaling.py` -- compute the metrics at different resource counts; used
-to get scaling results
+`metrics-scaling.py` -- compute metrics at different resource counts. Its
+`load_kokkos_openmp_scaling` and `summarize_kokkos_openmp_scaling` functions
+calculate paired strong-scaling speedup and efficiency (including maxima) from
+complete valid Kokkos OpenMP thread sweeps. The older CSV command uses a
+sequential-reference definition and should not be mixed with these results.
 
 `bin-the-stack.py` -- a utility script for analyzing The Stack dataset.
 

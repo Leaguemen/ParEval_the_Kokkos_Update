@@ -4,11 +4,157 @@
 import argparse
 import json
 from math import comb
+from pathlib import Path
 from typing import Union
 
 # tpl imports
 import numpy as np
 import pandas as pd
+
+
+# Strong-scaling functions for the Kokkos OpenMP thesis analysis. The older
+# CSV functions below use a sequential reference and a different population.
+DEFAULT_OPENMP_THREADS = (1, 2, 4, 8, 16, 32)
+
+
+def _checked_thread_times(thread_times, thread_counts=DEFAULT_OPENMP_THREADS):
+    """Validate one generated sample's complete, positive runtime sweep."""
+    counts = tuple(thread_counts)
+    if not counts or counts[0] != 1 or len(set(counts)) != len(counts):
+        raise ValueError("thread_counts must start at 1 and contain unique counts")
+    if any(not isinstance(n, int) or n < 1 for n in counts):
+        raise ValueError("thread counts must be positive integers")
+    if set(thread_times) != set(counts):
+        raise ValueError("one runtime is required for each configured thread count")
+    times = {n: float(thread_times[n]) for n in counts}
+    if any(not np.isfinite(value) or value <= 0 for value in times.values()):
+        raise ValueError("runtimes must be finite and positive")
+    return counts, times
+
+
+def speedup_n_at_1(thread_times, n):
+    """Paired strong-scaling speedup T_1/T_n for one generated sample."""
+    _, times = _checked_thread_times(thread_times, tuple(sorted(thread_times)))
+    if n not in times:
+        raise ValueError(f"No runtime for {n} threads")
+    return times[1] / times[n]
+
+
+def efficiency_n_at_1(thread_times, n):
+    """Paired strong-scaling efficiency T_1/(n*T_n)."""
+    return speedup_n_at_1(thread_times, n) / n
+
+
+def speedup_max_at_1(thread_times):
+    """Best T_1/T_n across the configured thread counts, including n=1."""
+    _, times = _checked_thread_times(thread_times, tuple(sorted(thread_times)))
+    return max(times[1] / times[n] for n in times)
+
+
+def efficiency_max_at_1(thread_times):
+    """Best T_1/(n*T_n) over parallel configurations (n > 1)."""
+    _, times = _checked_thread_times(thread_times, tuple(sorted(thread_times)))
+    parallel = [n for n in times if n > 1]
+    if not parallel:
+        raise ValueError("efficiency_max@1 requires a parallel configuration")
+    return max(times[1] / (n * times[n]) for n in parallel)
+
+
+def load_kokkos_openmp_scaling(path, llm, thread_counts=DEFAULT_OPENMP_THREADS):
+    """Read one result JSON and return complete valid sweeps plus coverage.
+
+    Only samples with a successful build and exactly one valid, positive-time
+    run at every configured thread count are eligible. Invalid samples remain
+    in the coverage table, never in a partial scaling curve.
+    """
+    counts = tuple(thread_counts)
+    path = Path(path)
+    with path.open(encoding="utf-8") as file:
+        tasks = json.load(file)
+    if not tasks:
+        raise ValueError(f"No tasks in {path}")
+
+    samples, coverage = [], []
+    seen_names = set()
+    for task in tasks:
+        if task.get("parallelism_model") != "kokkos":
+            raise ValueError(f"Non-Kokkos task in {path}: {task.get('name')}")
+        name = task["name"]
+        if name in seen_names:
+            raise ValueError(f"Duplicate task {name} in {path}")
+        seen_names.add(name)
+        outputs = task.get("outputs") or []
+        eligible = 0
+        for output_idx, output in enumerate(outputs):
+            runs = output.get("runs") or []
+            by_threads = {run.get("num_threads"): run for run in runs}
+            if (
+                output.get("did_build") is not True
+                or len(runs) != len(counts)
+                or len(by_threads) != len(counts)
+                or set(by_threads) != set(counts)
+                or not all(
+                    run.get("did_run") is True
+                    and run.get("is_valid") is True
+                    and run.get("exit_code") == 0
+                    for run in runs
+                )
+            ):
+                continue
+            try:
+                _, times = _checked_thread_times(
+                    {n: run["runtime"] for n, run in by_threads.items()}, counts
+                )
+            except (ValueError, TypeError, KeyError):
+                continue
+            eligible += 1
+            samples.append({
+                "LLM": llm,
+                "source_file": path.name,
+                "name": name,
+                "problem_type": task["problem_type"],
+                "output_idx": output_idx,
+                **{f"speedup_{n}@1": speedup_n_at_1(times, n) for n in counts},
+                **{f"efficiency_{n}@1": efficiency_n_at_1(times, n) for n in counts},
+                "speedup_max@1": speedup_max_at_1(times),
+                "efficiency_max@1": efficiency_max_at_1(times),
+            })
+        coverage.append({
+            "LLM": llm, "source_file": path.name, "name": name,
+            "problem_type": task["problem_type"],
+            "samples": len(outputs), "eligible_samples": eligible,
+        })
+    return pd.DataFrame(samples), pd.DataFrame(coverage)
+
+
+def summarize_kokkos_openmp_scaling(samples, coverage, thread_counts=DEFAULT_OPENMP_THREADS):
+    """Average eligible samples within tasks, then tasks within each LLM.
+
+    Tasks with no complete valid sweep are absent from metric averages and
+    remain visible in coverage. The two LLMs are never pooled.
+    """
+    counts = tuple(thread_counts)
+    metric_columns = [
+        *[f"speedup_{n}@1" for n in counts], "speedup_max@1",
+        *[f"efficiency_{n}@1" for n in counts], "efficiency_max@1",
+    ]
+    if samples.empty:
+        raise ValueError("No complete valid sweeps")
+    task_metrics = (samples.groupby(["LLM", "source_file", "name", "problem_type"],
+                                    as_index=False)[metric_columns].mean())
+    task_metrics = task_metrics.merge(
+        coverage, on=["LLM", "source_file", "name", "problem_type"],
+        validate="one_to_one"
+    )
+    model_metrics = (task_metrics.groupby("LLM", as_index=False)[metric_columns].mean())
+    model_coverage = coverage.groupby("LLM", as_index=False).agg(
+        total_tasks=("name", "size"),
+        total_samples=("samples", "sum"),
+        eligible_samples=("eligible_samples", "sum"),
+        eligible_tasks=("eligible_samples", lambda series: int(series.gt(0).sum())),
+    )
+    model_metrics = model_coverage.merge(model_metrics, on="LLM", validate="one_to_one")
+    return task_metrics, model_metrics
 
 
 def get_args():
