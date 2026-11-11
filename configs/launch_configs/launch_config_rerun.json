@@ -1,0 +1,32 @@
+{
+    "serial": {
+        "format": "{exec_path} {args}",
+        "params": [{}]
+    },
+    "kokkos-openMP": {
+        "format": "{exec_path} {args} --kokkos-num-threads={num_threads}",
+        "params": [
+            {"num_threads": 32}
+        ]
+    },
+    "kokkos-CUDA": {
+        "format": "{exec_path} {args} --kokkos-device-id={device_id}",
+        "params": [
+            {"device_id": 0} 
+        ]
+    },
+    "kokkos-Serial": {
+        "format": "{exec_path} {args}",
+        "params": [{}]
+    },
+    "omp": {
+        "format": "{exec_path} {args} {num_threads}",
+        "params": [
+            {"num_threads": 32}
+        ]
+    },
+    "cuda": {
+        "format": "env CUDA_VISIBLE_DEVICES=0 {exec_path} {args}",
+        "params": [{}]
+    }
+}
