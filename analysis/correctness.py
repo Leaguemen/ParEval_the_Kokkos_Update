@@ -1,14 +1,16 @@
-"""Load ParEval execution results and count correctness per generated sample."""
+"""Muat hasil eksekusi ParEval dan hitung correctness per sample yang dihasilkan."""
 
 import json
+from collections.abc import Iterable, Mapping
 from math import comb
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
 
-def sample_succeeded(output):
-    """Require a build and successful validation in every recorded run."""
+def sample_succeeded(output: Mapping[str, Any]) -> bool:
+    """Pastikan build berhasil dan validation sukses pada setiap run yang tercatat."""
     runs = output.get("runs") or []
     return (
         output.get("did_build") is True
@@ -22,11 +24,12 @@ def sample_succeeded(output):
     )
 
 
-def load_result_dataframe(path, *, execution_model=None):
-    """Load one result file, optionally filtering prompts by execution model.
+def load_result_dataframe(path: str | Path, *, execution_model: str | None = None) -> pd.DataFrame:
+    """Muat satu file hasil, dengan opsi memfilter prompt berdasarkan execution model.
 
-    Each row is one generated sample. Nested runs, source, logs, and prompt
-    metadata are retained. Failed builds stay in the correctness denominator.
+    Setiap baris mewakili satu sample yang dihasilkan. Nested runs, source,
+    logs, dan metadata prompt tetap disimpan. Build yang gagal tetap dihitung
+    dalam penyebut correctness.
     """
     path = Path(path)
     with path.open(encoding="utf-8") as file:
@@ -54,8 +57,10 @@ def load_result_dataframe(path, *, execution_model=None):
     return df
 
 
-def load_result_dataframes(results_dir, pattern="*.json", *, execution_model=None):
-    """Return a filename-to-dataframe mapping without pooling separate files."""
+def load_result_dataframes(
+    results_dir: str | Path, pattern: str = "*.json", *, execution_model: str | None = None
+) -> dict[str, pd.DataFrame]:
+    """Kembalikan mapping nama file ke DataFrame tanpa menggabungkan file terpisah."""
     paths = sorted(Path(results_dir).glob(pattern))
     if not paths:
         raise FileNotFoundError(f"No files matching {pattern!r} in {results_dir}")
@@ -65,11 +70,13 @@ def load_result_dataframes(results_dir, pattern="*.json", *, execution_model=Non
     }
 
 
-def summarize_correctness(dataframes, *, group_by=None):
-    """Count samples by file and optionally by columns such as problem_type.
+def summarize_correctness(
+    dataframes: Mapping[str, pd.DataFrame], *, group_by: str | Iterable[str] | None = None
+) -> pd.DataFrame:
+    """Hitung sample per file dan, jika diminta, per kolom seperti problem_type.
 
-    Accepts a mapping returned by load_result_dataframes, including filtered
-    dataframes. Empty selections produce an empty summary with stable columns.
+    Menerima mapping dari load_result_dataframes, termasuk DataFrame yang sudah
+    difilter. Pilihan kosong menghasilkan ringkasan kosong dengan kolom tetap.
     """
     groups = [group_by] if isinstance(group_by, str) else list(group_by or [])
     rows = []
@@ -92,11 +99,12 @@ def summarize_correctness(dataframes, *, group_by=None):
     return pd.DataFrame(rows, columns=columns).set_index(["file", *groups])
 
 
-def pass_at_k(n, c, k):
-    """Probability of at least one success in k draws without replacement.
-
-    n is the number of generated samples for one problem and c is the number
-    that passed every recorded run. Only 1 <= k <= n is defined.
+def pass_at_k(n: int, c: int, k: int) -> float:
+    """Probabilitas setidaknya satu success dalam k pengambilan tanpa pengembalian.
+    n adalah jumlah sample yang dihasilkan untuk satu problem, sedangkan c
+    adalah jumlah sample yang lolos setiap run yang tercatat. Hanya
+    1 <= k <= n yang didefinisikan.
+    C(n-c,k) the amount of combination where all of the samples are wrong when we pick k sampels
     """
     if not (isinstance(n, int) and isinstance(c, int) and isinstance(k, int)):
         raise TypeError("n, c, and k must be integers")
@@ -105,12 +113,16 @@ def pass_at_k(n, c, k):
     return 1.0 - (comb(n - c, k) / comb(n, k) if n - c >= k else 0.0)
 
 
-def summarize_correctness_metrics(dataframes, *, ks=range(1, 6)):
-    """Return per-problem and per-file compilation, success, and pass@k.
+def summarize_correctness_metrics(
+    dataframes: Mapping[str, pd.DataFrame], *, ks: Iterable[int] = range(1, 6)
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Kembalikan compilation, success, dan pass@k per problem dan per file.
 
-    Rates use all generated samples as their denominator. File-level pass@k is
-    the unweighted mean of problem-level pass@k values. This requires at least
-    max(ks) samples for every included problem.
+    Rate menggunakan seluruh sample yang dihasilkan sebagai penyebut. pass@k
+    per file adalah rata-rata tanpa bobot dari nilai pass@k per problem. Setiap
+    problem yang disertakan harus memiliki setidaknya max(ks) 
+    (i.e. klo satu problem digenerate 5 sampel, semua problem harus 5 sampel juga)
+    sample.
     """
     ks = tuple(ks)
     if not ks or any(not isinstance(k, int) or k < 1 for k in ks):
@@ -147,7 +159,7 @@ def summarize_correctness_metrics(dataframes, *, ks=range(1, 6)):
         successful=("successful", "sum"),
         **{column: (column, "mean") for column in rate_columns},
     ).reset_index()
-    # Pool samples for the two descriptive rates; pass@k remains a task mean.
+    # Gabungkan sample untuk dua rate deskriptif; pass@k tetap rata-rata per task.
     files["compilation_rate"] = files["compiled"] / files["samples"]
     files["success_rate"] = files["successful"] / files["samples"]
     return problems, files

@@ -5,7 +5,7 @@ import argparse
 import json
 from math import comb
 from pathlib import Path
-from typing import Union
+from typing import Mapping, Sequence, Union
 
 # tpl imports
 import numpy as np
@@ -17,7 +17,10 @@ import pandas as pd
 DEFAULT_OPENMP_THREADS = (1, 2, 4, 8, 16, 32)
 
 
-def _checked_thread_times(thread_times, thread_counts=DEFAULT_OPENMP_THREADS):
+def _checked_thread_times(
+    thread_times: Mapping[int, float],
+    thread_counts: Sequence[int] = DEFAULT_OPENMP_THREADS,
+) -> tuple[tuple[int, ...], dict[int, float]]:
     """Validate one generated sample's complete, positive runtime sweep."""
     counts = tuple(thread_counts)
     if not counts or counts[0] != 1 or len(set(counts)) != len(counts):
@@ -32,35 +35,77 @@ def _checked_thread_times(thread_times, thread_counts=DEFAULT_OPENMP_THREADS):
     return counts, times
 
 
-def speedup_n_at_1(thread_times, n):
-    """Paired strong-scaling speedup T_1/T_n for one generated sample."""
+def _sample_speedup_n(thread_times: Mapping[int, float], n: int) -> float:
+    """Return one sample's T_1/T_n, using its own one-thread runtime."""
     _, times = _checked_thread_times(thread_times, tuple(sorted(thread_times)))
     if n not in times:
         raise ValueError(f"No runtime for {n} threads")
     return times[1] / times[n]
 
 
-def efficiency_n_at_1(thread_times, n):
-    """Paired strong-scaling efficiency T_1/(n*T_n)."""
-    return speedup_n_at_1(thread_times, n) / n
+def _sample_efficiency_n(thread_times: Mapping[int, float], n: int) -> float:
+    """Return one sample's T_1/(n*T_n), using its own one-thread runtime."""
+    return _sample_speedup_n(thread_times, n) / n
 
 
-def speedup_max_at_1(thread_times):
-    """Best T_1/T_n across the configured thread counts, including n=1."""
-    _, times = _checked_thread_times(thread_times, tuple(sorted(thread_times)))
-    return max(times[1] / times[n] for n in times)
+#  Union[Sequence[float], pd.Series, np.ndarray] means the type can be Sequence[float], pd.Series np.ndarray
+def speedup_n_at_k(sample_speedups: Union[Sequence[float], pd.Series, np.ndarray], k: int) -> float:
+    """Return speedup_n@k: the weighted expected best of k sample speedups."""
+    if k == 1:
+        return speedup_n_at_1(sample_speedups)
+    return _expected_best(sample_speedups, k)
 
 
-def efficiency_max_at_1(thread_times):
-    """Best T_1/(n*T_n) over parallel configurations (n > 1)."""
-    _, times = _checked_thread_times(thread_times, tuple(sorted(thread_times)))
-    parallel = [n for n in times if n > 1]
-    if not parallel:
-        raise ValueError("efficiency_max@1 requires a parallel configuration")
-    return max(times[1] / (n * times[n]) for n in parallel)
+def speedup_n_at_1(sample_speedups: Union[Sequence[float], pd.Series, np.ndarray]) -> float:
+    """Return speedup_n@1 from all eligible samples' scores at fixed n.
+
+    Each score is T_1/T_n for one sample; the expectation weights and sums
+    those scores, with weight 1/N for every sample when k=1.
+    """
+    return _expected_best(sample_speedups, 1)
 
 
-def load_kokkos_openmp_scaling(path, llm, thread_counts=DEFAULT_OPENMP_THREADS):
+def efficiency_n_at_k(sample_efficiencies: Union[Sequence[float], pd.Series, np.ndarray], k: int) -> float:
+    """Return efficiency_n@k: the weighted expected best of k samples."""
+    if k == 1:
+        return efficiency_n_at_1(sample_efficiencies)
+    return _expected_best(sample_efficiencies, k)
+
+
+def efficiency_n_at_1(sample_efficiencies: Union[Sequence[float], pd.Series, np.ndarray]) -> float:
+    """Return efficiency_n@1 from all eligible samples' scores at fixed n."""
+    return _expected_best(sample_efficiencies, 1)
+
+
+def speedup_max_at_k(candidate_speedups: Union[Sequence[float], pd.Series, np.ndarray], k: int) -> float:
+    """Return speedup_max@k over pooled sample-by-thread candidate scores."""
+    if k == 1:
+        return speedup_max_at_1(candidate_speedups)
+    return _expected_best(candidate_speedups, k)
+
+
+def speedup_max_at_1(candidate_speedups: Union[Sequence[float], pd.Series, np.ndarray]) -> float:
+    """Return speedup_max@1 over all pooled sample-by-thread candidates."""
+    return _expected_best(candidate_speedups, 1)
+
+
+def efficiency_max_at_k(candidate_efficiencies: Union[Sequence[float], pd.Series, np.ndarray], k: int) -> float:
+    """Return efficiency_max@k over pooled sample-by-thread candidates."""
+    if k == 1:
+        return efficiency_max_at_1(candidate_efficiencies)
+    return _expected_best(candidate_efficiencies, k)
+
+
+def efficiency_max_at_1(candidate_efficiencies: Union[Sequence[float], pd.Series, np.ndarray]) -> float:
+    """Return efficiency_max@1 over all pooled sample-by-thread candidates."""
+    return _expected_best(candidate_efficiencies, 1)
+
+
+def load_kokkos_openmp_scaling(
+    path: Union[str, Path],
+    llm: str,
+    thread_counts: Sequence[int] = DEFAULT_OPENMP_THREADS,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Read one result JSON and return complete valid sweeps plus coverage.
 
     Only samples with a successful build and exactly one valid, positive-time
@@ -114,10 +159,8 @@ def load_kokkos_openmp_scaling(path, llm, thread_counts=DEFAULT_OPENMP_THREADS):
                 "name": name,
                 "problem_type": task["problem_type"],
                 "output_idx": output_idx,
-                **{f"speedup_{n}@1": speedup_n_at_1(times, n) for n in counts},
-                **{f"efficiency_{n}@1": efficiency_n_at_1(times, n) for n in counts},
-                "speedup_max@1": speedup_max_at_1(times),
-                "efficiency_max@1": efficiency_max_at_1(times),
+                **{f"sample_speedup_{n}": _sample_speedup_n(times, n) for n in counts},
+                **{f"sample_efficiency_{n}": _sample_efficiency_n(times, n) for n in counts},
             })
         coverage.append({
             "LLM": llm, "source_file": path.name, "name": name,
@@ -127,21 +170,46 @@ def load_kokkos_openmp_scaling(path, llm, thread_counts=DEFAULT_OPENMP_THREADS):
     return pd.DataFrame(samples), pd.DataFrame(coverage)
 
 
-def summarize_kokkos_openmp_scaling(samples, coverage, thread_counts=DEFAULT_OPENMP_THREADS):
-    """Average eligible samples within tasks, then tasks within each LLM.
+def summarize_kokkos_openmp_scaling(
+    samples: pd.DataFrame,
+    coverage: pd.DataFrame,
+    thread_counts: Sequence[int] = DEFAULT_OPENMP_THREADS,
+    k: int = 1,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Estimate the best of k eligible samples per task, then average tasks.
 
-    Tasks with no complete valid sweep are absent from metric averages and
-    remain visible in coverage. The two LLMs are never pooled.
+    For each n, the paper's combination weights apply to the per-sample
+    T_1/T_n or T_1/(n*T_n) values. Unlike the paper, T_1 belongs to the same
+    generated sample rather than a separate sequential reference. For max@k,
+    candidates are pooled across samples and thread counts as in its Eq. (4).
+    Only eligible samples enter these conditional estimates. Tasks with no
+    eligible samples remain in coverage; k must fit every included task.
     """
     counts = tuple(thread_counts)
-    metric_columns = [
-        *[f"speedup_{n}@1" for n in counts], "speedup_max@1",
-        *[f"efficiency_{n}@1" for n in counts], "efficiency_max@1",
-    ]
     if samples.empty:
         raise ValueError("No complete valid sweeps")
-    task_metrics = (samples.groupby(["LLM", "source_file", "name", "problem_type"],
-                                    as_index=False)[metric_columns].mean())
+    metric_columns = [
+        *[f"speedup_{n}@{k}" for n in counts], f"speedup_max@{k}",
+        *[f"efficiency_{n}@{k}" for n in counts], f"efficiency_max@{k}",
+    ]
+    task_rows = []
+    group_columns = ["LLM", "source_file", "name", "problem_type"]
+    for keys, group in samples.groupby(group_columns):
+    # a group is groups the 5 samples in  each problem to a single data frame
+        if len(group) < k:
+            raise ValueError(f"k={k} exceeds the {len(group)} eligible samples for {keys}")
+        row = dict(zip(group_columns, keys))
+        for n in counts:
+            row[f"speedup_{n}@{k}"] = speedup_n_at_k(group[f"sample_speedup_{n}"], k)
+            row[f"efficiency_{n}@{k}"] = efficiency_n_at_k(group[f"sample_efficiency_{n}"], k)
+        row[f"speedup_max@{k}"] = speedup_max_at_k(
+            group[[f"sample_speedup_{n}" for n in counts]].to_numpy().ravel(), k
+        )
+        row[f"efficiency_max@{k}"] = efficiency_max_at_k(
+            group[[f"sample_efficiency_{n}" for n in counts]].to_numpy().ravel(), k
+        )
+        task_rows.append(row)
+    task_metrics = pd.DataFrame(task_rows)
     task_metrics = task_metrics.merge(
         coverage, on=["LLM", "source_file", "name", "problem_type"],
         validate="one_to_one"
@@ -157,7 +225,26 @@ def summarize_kokkos_openmp_scaling(samples, coverage, thread_counts=DEFAULT_OPE
     return task_metrics, model_metrics
 
 
-def get_args():
+def _expected_best(values: Union[Sequence[float], pd.Series, np.ndarray], k: int) -> float:
+    """Return the paper's expected maximum from k uniform draws without replacement.
+
+    With N sorted candidate scores, candidate j has probability
+    comb(j - 1, k - 1) / comb(N, k) of being the best selected score.
+    """
+    scores = np.sort(np.asarray(values, dtype=float).ravel())
+    total = len(scores)
+    if not isinstance(k, int) or k < 1 or k > total:
+        raise ValueError(f"k must be between 1 and {total}")
+    if not np.all(np.isfinite(scores)):
+        raise ValueError("candidate scores must be finite")
+    denominator = comb(total, k)
+    return float(sum(
+        comb(j - 1, k - 1) / denominator * score
+        for j, score in enumerate(scores, start=1) if j >= k
+    ))
+
+
+def get_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input_csv", type=str, help="Input CSV file containing the test cases.")
     parser.add_argument("-k", "--k", type=int, default=1, help="K value for speedup@k and efficiency@k")
@@ -173,7 +260,7 @@ def nCr(n: int, r: int) -> int:
         return 1
     return comb(n, r)
 
-def _speedupk(runtimes: Union[pd.Series, np.ndarray], baseline_runtime: float, k: int, n: int) -> float:
+def _speedupk(runtimes: Union[pd.Series, np.ndarray], baseline_runtime: float, k: int, n: int) -> pd.Series:
     """ Compute the speedup@k metric """
     # create a copy of the runtimes
     if isinstance(runtimes, pd.Series):
@@ -217,7 +304,7 @@ def speedupk(df: pd.DataFrame, k: int, n: int) -> pd.DataFrame:
 
     return df
 
-def _efficiencyk(runtimes: Union[pd.Series, np.ndarray], baseline_runtime: float, k: int, n_resources: Union[pd.Series, np.ndarray]) -> float:
+def _efficiencyk(runtimes: Union[pd.Series, np.ndarray], baseline_runtime: float, k: int, n_resources: Union[pd.Series, np.ndarray]) -> pd.Series:
     """ Compute the efficiency@k metric """
     # create a copy of the runtimes
     if isinstance(runtimes, pd.Series):
@@ -275,7 +362,7 @@ def parse_problem_size(problem_size: str) -> int:
     num = problem_size.split("<<")[1][:-1]
     return 2 ** int(num)
 
-def main():
+def main() -> None:
     args = get_args()
 
     # read in input

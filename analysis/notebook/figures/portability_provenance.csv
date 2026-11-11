@@ -1,0 +1,13 @@
+LLM,kind,backend,file,verified_size_config,evidence
+Claude,kokkos,serial,05-kokkos-claude-real-Serial.json,True,Author-attested size config path; current config hash matches manifest
+Claude,kokkos,openmp,03-kokkos-claude-real-openMP.json,True,"Rerun manifest, config hash, archived file match"
+Claude,kokkos,cuda,01-kokkos-claude-real-CUDA.json,True,"Rerun manifest, config hash, archived file match"
+Claude,native,serial,serial-claude-real.json,True,"Process command, unchanged config, archived file match"
+Claude,native,openmp,openmp-claude-real.json,True,"Process command, unchanged config, archived file match"
+Claude,native,cuda,cuda-claude-real.json,True,"Process command, unchanged config, archived file match"
+GPT,kokkos,serial,06-kokkos-gpt-real-Serial.json,True,Author-attested size config path; current config hash matches manifest
+GPT,kokkos,openmp,04-kokkos-gpt-real-openMP.json,True,"Rerun manifest, config hash, archived file match"
+GPT,kokkos,cuda,02-kokkos-gpt-real-CUDA.json,True,"Rerun manifest, config hash, archived file match"
+GPT,native,serial,serial-gpt-real.json,True,"Process command, unchanged config, archived file match"
+GPT,native,openmp,openmp-gpt-real.json,True,Author-attested size config path; current config hash matches manifest
+GPT,native,cuda,cuda-gpt-real.json,True,Author-attested size config path; current config hash matches manifest

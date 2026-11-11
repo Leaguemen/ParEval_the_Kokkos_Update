@@ -27,6 +27,16 @@ calculate paired strong-scaling speedup and efficiency (including maxima) from
 complete valid Kokkos OpenMP thread sweeps. The older CSV command uses a
 sequential-reference definition and should not be mixed with these results.
 
+`performance_portability.py` -- compute uncapped native-relative efficiency,
+three-backend harmonic portability, and portable@k for matched Kokkos samples.
+Call `analyze_portability(kokkos_files, native_files, verified_sizes, llm=...)`
+with Serial, OpenMP, and CUDA result paths for the same LLM. `verified_sizes`
+must map **each of the six result filenames** to attested performance sizes by
+problem name; the saved results do not contain these sizes. The function returns
+sample metrics, per-problem metrics, and an excluded-problem audit. Use
+`summarize_portability(problems)` for equal-weight means over comparable
+problems. OpenMP uses 32 threads by default for both Kokkos and native runs.
+
 `bin-the-stack.py` -- a utility script for analyzing The Stack dataset.
 
 The arguments to each of these scripts can be found with `--help`. In general,
