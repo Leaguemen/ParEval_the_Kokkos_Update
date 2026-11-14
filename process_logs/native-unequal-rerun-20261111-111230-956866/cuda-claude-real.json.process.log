@@ -1,0 +1,1119 @@
+=== 2026-11-11 13:36:37.024346268 === Waiting for drivers/run-all.py to start...
+=== 2026-11-11 13:36:37.025367823 === Detected drivers/run-all.py, starting logging.
+=== 2026-11-11 13:36:37.025423383 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 13:37:37.055268105 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+1371225 1358907 sean      0.1  0.0 /home/sean/ParEval_the_Kokkos_Update/.venv/bin/python3 -u /home/sean/ParEval_the_Kokkos_Update/drivers/run-all.py --input_json /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/native-unequal-rerun-20261111-111230-956866/_work/inputs/cuda-claude-real.json --output /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/native-unequal-rerun-20261111-111230-956866/_work/results/cuda-claude-real.json --driver-root /home/sean/ParEval_the_Kokkos_Update/drivers --build-configs /home/sean/ParEval_the_Kokkos_Update/configs/build_configs/build_configs.json --launch-configs /home/sean/ParEval_the_Kokkos_Update/configs/launch_configs/launch_config_rerun.json --problem-sizes /home/sean/ParEval_the_Kokkos_Update/configs/problem_sizes/problem_sizes.json --include-models cuda --build-timeout 100 --run-timeout 300 --log DEBUG --log-build-errors --log-runs --hide-progress --yes-to-all
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:38:37.085300532 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 13:39:37.115741888 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 13:40:37.145623791 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 13:41:37.175508116 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374519 1371225 sean     99.2  7.9 /tmp/tmpfh0q_1eh/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:42:37.205812963 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374519 1371225 sean     99.7  7.9 /tmp/tmpfh0q_1eh/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:43:37.236221246 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374519 1371225 sean     99.8  7.9 /tmp/tmpfh0q_1eh/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:44:37.266719309 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374519 1371225 sean     99.9  7.9 /tmp/tmpfh0q_1eh/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:45:37.296379860 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374519 1371225 sean     99.9  7.9 /tmp/tmpfh0q_1eh/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:46:37.325866949 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374868 1371225 sean      101  7.9 /tmp/tmp1o2pr19_/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:47:37.356056243 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374868 1371225 sean      100  7.9 /tmp/tmp1o2pr19_/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:48:37.385923928 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374868 1371225 sean      100  7.9 /tmp/tmp1o2pr19_/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:49:37.416293211 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374868 1371225 sean      100  7.9 /tmp/tmp1o2pr19_/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:50:37.446551964 ===
+    PID    PPID USER     %CPU %MEM CMD
+1374868 1371225 sean     99.7  7.9 /tmp/tmp1o2pr19_/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:51:37.476846538 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375236 1371225 sean     99.7  7.9 /tmp/tmp9rvpgi0a/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:52:37.507350291 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375236 1371225 sean     99.9  7.9 /tmp/tmp9rvpgi0a/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:53:37.537095733 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375236 1371225 sean     99.9  7.9 /tmp/tmp9rvpgi0a/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:54:37.567089767 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375236 1371225 sean      100  7.9 /tmp/tmp9rvpgi0a/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:55:37.597287260 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375236 1371225 sean      100  7.9 /tmp/tmp9rvpgi0a/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:56:37.627254781 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375590 1371225 sean     98.1  7.9 /tmp/tmp9v_xdvsm/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:57:37.657256998 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375590 1371225 sean     99.4  7.9 /tmp/tmp9v_xdvsm/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:58:37.688147990 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375590 1371225 sean     99.6  7.9 /tmp/tmp9v_xdvsm/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 13:59:37.718351045 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375590 1371225 sean     99.8  7.9 /tmp/tmp9v_xdvsm/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+=== 2026-11-11 14:00:37.748302314 ===
+    PID    PPID USER     %CPU %MEM CMD
+1375590 1371225 sean     99.8  7.9 /tmp/tmp9v_xdvsm/a.out
+1376041 1375889 _apt      5.6  0.0 /usr/lib/apt/methods/store
+1375905 1375889 _apt      4.6  0.0 /usr/lib/apt/methods/http
+1375904 1375889 _apt      3.3  0.0 /usr/lib/apt/methods/http
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+1375889 1375861 root      0.3  0.0 apt-get -qq -y update
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1375902 1375889 _apt      0.1  0.0 /usr/lib/apt/methods/https
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+=== 2026-11-11 14:01:37.779225809 ===
+    PID    PPID USER     %CPU %MEM CMD
+1376485 1371225 sean      100  7.9 /tmp/tmp74qb5lkf/a.out
+1376041 1375889 _apt     64.3  0.0 /usr/lib/apt/methods/store
+1375905 1375889 _apt      2.8  0.0 /usr/lib/apt/methods/http
+1375904 1375889 _apt      2.7  0.0 /usr/lib/apt/methods/http
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+=== 2026-11-11 14:02:37.842679911 ===
+    PID    PPID USER     %CPU %MEM CMD
+1376485 1371225 sean      100  7.9 /tmp/tmp74qb5lkf/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:03:37.873162699 ===
+    PID    PPID USER     %CPU %MEM CMD
+1376485 1371225 sean      100  7.9 /tmp/tmp74qb5lkf/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:04:37.903049739 ===
+    PID    PPID USER     %CPU %MEM CMD
+1376485 1371225 sean      100  7.9 /tmp/tmp74qb5lkf/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:05:37.933030866 ===
+    PID    PPID USER     %CPU %MEM CMD
+1376485 1371225 sean      100  7.9 /tmp/tmp74qb5lkf/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:06:37.963076723 ===
+    PID    PPID USER     %CPU %MEM CMD
+1377088 1371225 sean     98.3  0.1 /tmp/tmpypfekurs/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:07:37.993419487 ===
+    PID    PPID USER     %CPU %MEM CMD
+1377632 1371225 sean      100  0.1 /tmp/tmpv9iwxc6o/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:08:38.023443586 ===
+    PID    PPID USER     %CPU %MEM CMD
+1377923 1371225 sean     99.6  0.1 /tmp/tmpcors1b6h/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:09:38.053468484 ===
+    PID    PPID USER     %CPU %MEM CMD
+1378071 1371225 sean      101  0.1 /tmp/tmpeb5eth5_/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:10:38.083558441 ===
+    PID    PPID USER     %CPU %MEM CMD
+1378251 1371225 sean      123  0.1 /tmp/tmpwhx73tb1/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 14:11:38.113439459 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+     32       2 root      0.0  0.0 [idle_inject/3]
+=== 2026-11-11 14:11:44.162933917 === drivers/run-all.py finished, exiting.

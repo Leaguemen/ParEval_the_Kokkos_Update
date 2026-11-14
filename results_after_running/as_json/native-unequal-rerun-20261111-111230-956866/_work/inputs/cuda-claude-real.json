@@ -1,0 +1,602 @@
+[
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "13_geometry_closest_pair_2d",
+        "parallelism_model": "cuda",
+        "prompt": "struct Point {\n\tdouble x, y;\n};\n\n__device__ double distanceBetweenPoints(Point const& p1, Point const& p2) {\n\treturn sqrt(pow(p2.x-p1.x, 2) + pow(p2.y-p1.y, 2));\n}\n\n/* Compute the distance between the closest two points in the vector points.\n   Store the result in distance.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as points.\n   Example: \n\n   input: [{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}]\n   output: 1.41421\n*/\n__global__ void closestPair(const Point *points, size_t numPoints, double *distance) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void closestPair(const Point *points, size_t numPoints, double *distance) {\n\tsize_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\n\tdouble localMin = DBL_MAX;\n\tif (i < numPoints) {\n\t\tfor (size_t j = i + 1; j < numPoints; ++j) {\n\t\t\tdouble d = distanceBetweenPoints(points[i], points[j]);\n\t\t\tif (d < localMin) {\n\t\t\t\tlocalMin = d;\n\t\t\t}\n\t\t}\n\t}\n\n\t// reduce within the warp/block via shared memory\n\t__shared__ double sharedMin[1024];\n\tunsigned int tid = threadIdx.x;\n\tsharedMin[tid] = localMin;\n\t__syncthreads();\n\n\tfor (unsigned int stride = blockDim.x / 2; stride > 0; stride >>= 1) {\n\t\tif (tid < stride) {\n\t\t\tif (sharedMin[tid + stride] < sharedMin[tid]) {\n\t\t\t\tsharedMin[tid] = sharedMin[tid + stride];\n\t\t\t}\n\t\t}\n\t\t__syncthreads();\n\t}\n\n\tif (tid == 0 && sharedMin[0] < DBL_MAX) {\n\t\t// atomic min on double via compare-and-swap\n\t\tunsigned long long int *addr = (unsigned long long int *)distance;\n\t\tunsigned long long int old = *addr;\n\t\tunsigned long long int assumed;\n\t\tdouble value = sharedMin[0];\n\t\tdo {\n\t\t\tassumed = old;\n\t\t\tif (__longlong_as_double(assumed) <= value) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\told = atomicCAS(addr, assumed, __double_as_longlong(value));\n\t\t} while (assumed != old);\n\t}\n}",
+            "__global__ void closestPair(const Point *points, size_t numPoints, double *distance) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= numPoints) return;\n\n\tdouble local = DBL_MAX;\n\tfor (size_t j = i + 1; j < numPoints; ++j) {\n\t\tdouble d = distanceBetweenPoints(points[i], points[j]);\n\t\tif (d < local) local = d;\n\t}\n\n\tif (local == DBL_MAX) return;\n\n\tunsigned long long int *addr = (unsigned long long int *)distance;\n\tunsigned long long int old = *addr, assumed;\n\tdo {\n\t\tassumed = old;\n\t\tif (__longlong_as_double(assumed) <= local) break;\n\t\told = atomicCAS(addr, assumed, __double_as_longlong(local));\n\t} while (assumed != old);\n}",
+            "__global__ void closestPair(const Point *points, size_t numPoints, double *distance) {\n\tsize_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\tif (i >= numPoints) return;\n\n\tdouble localMin = DBL_MAX;\n\tPoint p = points[i];\n\tfor (size_t j = i + 1; j < numPoints; ++j) {\n\t\tdouble d = distanceBetweenPoints(p, points[j]);\n\t\tif (d < localMin) localMin = d;\n\t}\n\n\tif (localMin == DBL_MAX) return;\n\n\t// atomic min on a double using CAS\n\tunsigned long long int *addr = reinterpret_cast<unsigned long long int *>(distance);\n\tunsigned long long int old = *addr;\n\tunsigned long long int assumed;\n\tdo {\n\t\tassumed = old;\n\t\tif (__longlong_as_double(assumed) <= localMin) break;\n\t\told = atomicCAS(addr, assumed, __double_as_longlong(localMin));\n\t} while (assumed != old);\n}",
+            "__global__ void closestPair(const Point *points, size_t numPoints, double *distance) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= numPoints) return;\n\n\tdouble localMin = DBL_MAX;\n\tfor (size_t j = i + 1; j < numPoints; ++j) {\n\t\tdouble d = distanceBetweenPoints(points[i], points[j]);\n\t\tif (d < localMin) localMin = d;\n\t}\n\n\tif (localMin == DBL_MAX) return;\n\n\t// atomic min on a double stored at *distance\n\tunsigned long long int *addr = reinterpret_cast<unsigned long long int *>(distance);\n\tunsigned long long int old = *addr;\n\tunsigned long long int assumed;\n\tdo {\n\t\tdouble current = __longlong_as_double(old);\n\t\tif (current <= localMin) break;\n\t\tassumed = old;\n\t\told = atomicCAS(addr, assumed, __double_as_longlong(localMin));\n\t} while (assumed != old);\n}",
+            "__global__ void closestPair(const Point *points, size_t numPoints, double *distance) {\n\tsize_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\tif (i >= numPoints) return;\n\n\tdouble localMin = 1.0e308;\n\tfor (size_t j = i + 1; j < numPoints; ++j) {\n\t\tdouble d = distanceBetweenPoints(points[i], points[j]);\n\t\tif (d < localMin) localMin = d;\n\t}\n\n\tif (localMin == 1.0e308) return;\n\n\t// atomic min on a double stored in global memory via CAS\n\tunsigned long long int *addr = reinterpret_cast<unsigned long long int *>(distance);\n\tunsigned long long int old = *addr;\n\tunsigned long long int assumed;\n\tdo {\n\t\tassumed = old;\n\t\tdouble current = __longlong_as_double(static_cast<long long int>(assumed));\n\t\tif (current <= localMin) break;\n\t\told = atomicCAS(addr, assumed,\n\t\t                static_cast<unsigned long long int>(__double_as_longlong(localMin)));\n\t} while (assumed != old);\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2080,
+            "output_tokens": 1963,
+            "inference_tokens": 1723
+        }
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "12_geometry_smallest_triangle",
+        "parallelism_model": "cuda",
+        "prompt": "struct Point {\n\tdouble x, y;\n};\n\n__device__ double triangleArea(Point const& A, Point const& B, Point const& C) {\n  return 0.5 * fabs( A.x*(B.y-C.y) + B.x*(C.y-A.y) + C.x*(A.y-B.y) );\n}\n\n/* Compute the area of the smallest triangle that can be formed by any 3 points.\n   Return the result in area.\n   The caller initializes *area to positive infinity before launching the kernel.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n   input: [{0, 10}, {5, 5}, {1,0}, {-1, 1}, {-10, 0}]\n   output: 5.5\n*/\n__global__ void smallestArea(const Point *points, size_t N, double *area) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void smallestArea(const Point *points, size_t N, double *area) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    double best = INFINITY;\n    for (size_t j = i + 1; j < N; ++j) {\n        for (size_t k = j + 1; k < N; ++k) {\n            double a = triangleArea(points[i], points[j], points[k]);\n            if (a < best) best = a;\n        }\n    }\n\n    if (!(best < INFINITY)) return;\n\n    unsigned long long int *addr = reinterpret_cast<unsigned long long int *>(area);\n    unsigned long long int old = *addr, assumed;\n    do {\n        if (__longlong_as_double(old) <= best) break;\n        assumed = old;\n        old = atomicCAS(addr, assumed, __double_as_longlong(best));\n    } while (assumed != old);\n}",
+            "__global__ void smallestArea(const Point *points, size_t N, double *area) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    double best = CUDART_INF;\n    best = __longlong_as_double(0x7FF0000000000000LL); // +infinity\n\n    Point A = points[i];\n    for (size_t j = i + 1; j < N; ++j) {\n        Point B = points[j];\n        for (size_t k = j + 1; k < N; ++k) {\n            double a = triangleArea(A, B, points[k]);\n            if (a < best) best = a;\n        }\n    }\n\n    if (best < __longlong_as_double(0x7FF0000000000000LL)) {\n        // Non-negative doubles compare identically to their bit patterns as\n        // unsigned 64-bit integers, so atomicMin on the bits gives the minimum.\n        unsigned long long *addr = reinterpret_cast<unsigned long long *>(area);\n        atomicMin(addr, __double_as_longlong(best));\n    }\n}",
+            "__global__ void smallestArea(const Point *points, size_t N, double *area) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    double best = CUDART_INF;\n    Point A = points[i];\n    for (size_t j = i + 1; j < N; ++j) {\n        Point B = points[j];\n        for (size_t k = j + 1; k < N; ++k) {\n            double a = triangleArea(A, B, points[k]);\n            if (a < best) best = a;\n        }\n    }\n\n    if (best == CUDART_INF) return;\n\n    // Non-negative doubles compare identically to their bit patterns\n    // reinterpreted as unsigned 64-bit integers, so atomicMin works directly.\n    unsigned long long int val = __double_as_longlong(best);\n    atomicMin(reinterpret_cast<unsigned long long int *>(area), val);\n}",
+            "__global__ void smallestArea(const Point *points, size_t N, double *area) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= N) return;\n\n\tdouble best = CUDART_INF;\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tfor (size_t k = j + 1; k < N; ++k) {\n\t\t\tdouble a = triangleArea(points[i], points[j], points[k]);\n\t\t\tif (a < best) best = a;\n\t\t}\n\t}\n\n\tif (!(best < CUDART_INF)) return;\n\n\tunsigned long long *addr = reinterpret_cast<unsigned long long *>(area);\n\tunsigned long long old = *addr, assumed;\n\tdo {\n\t\tif (__longlong_as_double(old) <= best) break;\n\t\tassumed = old;\n\t\told = atomicCAS(addr, assumed, __double_as_longlong(best));\n\t} while (assumed != old);\n}",
+            "__global__ void smallestArea(const Point *points, size_t N, double *area) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= N) return;\n\n\tdouble best = INFINITY;\n\tPoint A = points[i];\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tPoint B = points[j];\n\t\tfor (size_t k = j + 1; k < N; ++k) {\n\t\t\tdouble a = triangleArea(A, B, points[k]);\n\t\t\tif (a < best) best = a;\n\t\t}\n\t}\n\n\tif (best < INFINITY) {\n\t\tunsigned long long int *addr = (unsigned long long int *)area;\n\t\tunsigned long long int old = *addr, assumed;\n\t\tdo {\n\t\t\tdouble cur = __longlong_as_double((long long)old);\n\t\t\tif (cur <= best) break;\n\t\t\tassumed = old;\n\t\t\told = atomicCAS(addr, assumed,\n\t\t\t                (unsigned long long int)__double_as_longlong(best));\n\t\t} while (assumed != old);\n\t}\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2230,
+            "output_tokens": 1706,
+            "inference_tokens": 1550
+        }
+    },
+    {
+        "problem_type": "geometry",
+        "language": "cpp",
+        "name": "14_geometry_closest_pair_1d",
+        "parallelism_model": "cuda",
+        "prompt": "__device__ double distanceBetweenPoints(double x1, double x2) {\n\treturn fabs(x1 - x2);\n}\n\n/* Compute the distance between the closest two elements in the vector x.\n   Store the result in distance.\n   The caller initializes *distance to positive infinity before launching the kernel.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n   input: [7, 3, 9, 12, 31, 1]\n   output: 2\n*/\n__global__ void closestPair(const double *x, size_t N, double *distance) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void closestPair(const double *x, size_t N, double *distance) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= N) return;\n\n\tdouble local = INFINITY;\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tdouble d = distanceBetweenPoints(x[i], x[j]);\n\t\tif (d < local) local = d;\n\t}\n\n\tif (local == INFINITY) return;\n\n\tunsigned long long int *addr = (unsigned long long int *)distance;\n\tunsigned long long int old = *addr;\n\tunsigned long long int assumed;\n\tdo {\n\t\tdouble cur = __longlong_as_double((long long int)old);\n\t\tif (cur <= local) break;\n\t\tassumed = old;\n\t\told = atomicCAS(addr, assumed,\n\t\t                (unsigned long long int)__double_as_longlong(local));\n\t} while (assumed != old);\n}",
+            "__global__ void closestPair(const double *x, size_t N, double *distance) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= N) {\n\t\treturn;\n\t}\n\n\tdouble best = INFINITY;\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tdouble d = distanceBetweenPoints(x[i], x[j]);\n\t\tif (d < best) {\n\t\t\tbest = d;\n\t\t}\n\t}\n\n\tif (best == INFINITY) {\n\t\treturn;\n\t}\n\n\t// All candidate distances are non-negative, so the IEEE-754 bit patterns\n\t// compare in the same order as the doubles themselves.\n\tunsigned long long int *addr = reinterpret_cast<unsigned long long int *>(distance);\n\tunsigned long long int candidate = __double_as_longlong(best);\n\tunsigned long long int old = *addr;\n\twhile (candidate < old) {\n\t\tunsigned long long int assumed = old;\n\t\told = atomicCAS(addr, assumed, candidate);\n\t\tif (old == assumed) {\n\t\t\tbreak;\n\t\t}\n\t}\n}",
+            "__global__ void closestPair(const double *x, size_t N, double *distance) {\n\tsize_t i = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n\tif (i >= N) return;\n\n\tdouble best = INFINITY;\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tdouble d = distanceBetweenPoints(x[i], x[j]);\n\t\tif (d < best) best = d;\n\t}\n\n\tif (best < INFINITY) {\n\t\tunsigned long long *addr = reinterpret_cast<unsigned long long *>(distance);\n\t\tunsigned long long old = *addr, assumed;\n\t\tdo {\n\t\t\tassumed = old;\n\t\t\tif (__longlong_as_double(static_cast<long long>(assumed)) <= best) break;\n\t\t\told = atomicCAS(addr, assumed,\n\t\t\t                static_cast<unsigned long long>(__double_as_longlong(best)));\n\t\t} while (assumed != old);\n\t}\n}",
+            "__global__ void closestPair(const double *x, size_t N, double *distance) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= N) return;\n\n\tdouble best = INFINITY;\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tdouble d = distanceBetweenPoints(x[i], x[j]);\n\t\tif (d < best) best = d;\n\t}\n\tif (!(best < INFINITY)) return;\n\n\tunsigned long long *addr = (unsigned long long *)distance;\n\tunsigned long long old = *addr, assumed;\n\tdo {\n\t\tassumed = old;\n\t\tdouble cur = __longlong_as_double((long long)assumed);\n\t\tif (cur <= best) break;\n\t\told = atomicCAS(addr, assumed,\n\t\t                (unsigned long long)__double_as_longlong(best));\n\t} while (assumed != old);\n}",
+            "__global__ void closestPair(const double *x, size_t N, double *distance) {\n\tsize_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\tif (i >= N) return;\n\n\tdouble best = INFINITY;\n\tfor (size_t j = i + 1; j < N; ++j) {\n\t\tdouble d = distanceBetweenPoints(x[i], x[j]);\n\t\tif (d < best) best = d;\n\t}\n\n\tif (best == INFINITY) return;\n\n\t// Atomic min on a double via CAS loop.\n\tunsigned long long *addr = reinterpret_cast<unsigned long long *>(distance);\n\tunsigned long long old = *addr;\n\tunsigned long long assumed;\n\tdo {\n\t\tdouble cur = __longlong_as_double(static_cast<long long>(old));\n\t\tif (cur <= best) break;\n\t\tassumed = old;\n\t\told = atomicCAS(addr, assumed,\n\t\t                static_cast<unsigned long long>(__double_as_longlong(best)));\n\t} while (assumed != old);\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1790,
+            "output_tokens": 1695,
+            "inference_tokens": 1402
+        }
+    },
+    {
+        "problem_type": "transform",
+        "language": "cpp",
+        "name": "55_transform_relu",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the ReLU function on every element of x. Elements less than zero become zero,\n   while elements greater than zero stay the same.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: [-1.8, 24.0, 1.2, 0.0, -5.1, -0.2, 4.5]\n   output: [0, 24.0, 1.2, 0, 0, 0, 4.5]\n*/\n__global__ void relu(double *x, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void relu(double *x, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        double v = x[i];\n        x[i] = v > 0.0 ? v : 0.0;\n    }\n}",
+            "__global__ void relu(double *x, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N && x[i] < 0.0) {\n        x[i] = 0.0;\n    }\n}",
+            "__global__ void relu(double *x, size_t N) {\n    size_t idx = blockIdx.x * blockDim.x + threadIdx.x;\n    if (idx < N) {\n        double v = x[idx];\n        x[idx] = v > 0.0 ? v : 0.0;\n    }\n}",
+            "__global__ void relu(double *x, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N && x[i] < 0.0) {\n        x[i] = 0.0;\n    }\n}",
+            "__global__ void relu(double *x, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        double v = x[i];\n        x[i] = v > 0.0 ? v : 0.0;\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1705,
+            "output_tokens": 499,
+            "inference_tokens": 9
+        }
+    },
+    {
+        "problem_type": "transform",
+        "language": "cpp",
+        "name": "56_transform_negate_odds",
+        "parallelism_model": "cuda",
+        "prompt": "/* In the vector x negate the odd values and divide the even values by 2.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: [16, 11, 12, 14, 1, 0, 5]\n   output: [8, -11, 6, 7, -1, 0, -5]\n*/\n__global__ void negateOddsAndHalveEvens(int *x, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void negateOddsAndHalveEvens(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 == 0) {\n            x[i] = v / 2;\n        } else {\n            x[i] = -v;\n        }\n    }\n}",
+            "__global__ void negateOddsAndHalveEvens(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 == 0) {\n            x[i] = v / 2;\n        } else {\n            x[i] = -v;\n        }\n    }\n}",
+            "__global__ void negateOddsAndHalveEvens(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 == 0) {\n            x[i] = v / 2;\n        } else {\n            x[i] = -v;\n        }\n    }\n}",
+            "__global__ void negateOddsAndHalveEvens(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 == 0) {\n            x[i] = v / 2;\n        } else {\n            x[i] = -v;\n        }\n    }\n}",
+            "__global__ void negateOddsAndHalveEvens(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 == 0) {\n            x[i] = v / 2;\n        } else {\n            x[i] = -v;\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1610,
+            "output_tokens": 700,
+            "inference_tokens": 45
+        }
+    },
+    {
+        "problem_type": "transform",
+        "language": "cpp",
+        "name": "58_transform_squaring",
+        "parallelism_model": "cuda",
+        "prompt": "/* Replace every element of x with the square of its value.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: [5, 1, 2, -4, 8]\n   output: [25, 1, 4, 16, 64]\n*/\n__global__ void squareEach(int *x, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void squareEach(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}",
+            "__global__ void squareEach(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}",
+            "__global__ void squareEach(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}",
+            "__global__ void squareEach(int *x, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}",
+            "__global__ void squareEach(int *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        x[i] = v * v;\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1425,
+            "output_tokens": 485,
+            "inference_tokens": 65
+        }
+    },
+    {
+        "problem_type": "reduce",
+        "language": "cpp",
+        "name": "27_reduce_average",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the average of the vector x. Store the result in average.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Examples:\n   \n\t input: [1, 8, 4, 5, 1]\n   output: 3.8\n\n   input: [2, 2, 2, 3]\n   output: 2.25\n*/\n__global__ void average(const double *x, size_t N, double *average) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void average(const double *x, size_t N, double *average) {\n    extern __shared__ double sdata[];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    sdata[tid] = (i < N) ? x[i] : 0.0;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && N > 0) {\n        atomicAdd(average, sdata[0] / (double)N);\n    }\n}",
+            "__global__ void average(const double *x, size_t N, double *average) {\n    __shared__ double sdata[1024];\n\n    size_t tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    sdata[tid] = (i < N) ? x[i] : 0.0;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && N > 0) {\n        atomicAdd(average, sdata[0] / (double)N);\n    }\n}",
+            "__global__ void average(const double *x, size_t N, double *average) {\n    extern __shared__ double sdata[];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    sdata[tid] = (i < N) ? x[i] : 0.0;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && N > 0) {\n        atomicAdd(average, sdata[0] / (double)N);\n    }\n}",
+            "__global__ void average(const double *x, size_t N, double *average) {\n    extern __shared__ double sdata[];\n\n    size_t gid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    unsigned int tid = threadIdx.x;\n\n    sdata[tid] = (gid < N) ? x[gid] / (double)N : 0.0;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && N > 0) {\n        atomicAdd(average, sdata[0]);\n    }\n}",
+            "__global__ void average(const double *x, size_t N, double *average) {\n    extern __shared__ double sdata[];\n\n    size_t tid = threadIdx.x;\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\n    sdata[tid] = (i < N) ? x[i] : 0.0;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && N > 0) {\n        atomicAdd(average, sdata[0] / (double)N);\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1525,
+            "output_tokens": 1284,
+            "inference_tokens": 621
+        }
+    },
+    {
+        "problem_type": "reduce",
+        "language": "cpp",
+        "name": "28_reduce_smallest_odd_number",
+        "parallelism_model": "cuda",
+        "prompt": "/* Find the value of the smallest odd number in the vector x. Store it in smallest.\n   Use CUDA to compute in parallel. The kernel is launched with the same number of threads as elements in x.\n   Examples:\n\n   input: [7, 9, 5, 2, 8, 16, 4, 1]\n   output: 1\n\n   input: [8, 36, 7, 2, 11]\n   output: 7\n*/\n__global__ void smallestOdd(const int *x, size_t N, int *smallest) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void smallestOdd(const int *x, size_t N, int *smallest) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 != 0) {\n            atomicMin(smallest, v);\n        }\n    }\n}",
+            "__global__ void smallestOdd(const int *x, size_t N, int *smallest) {\n    extern __shared__ int sdata[];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    int val = INT_MAX;\n    if (i < N) {\n        int v = x[i];\n        // handles negative odd values as well (v % 2 could be -1)\n        if (v % 2 != 0) {\n            val = v;\n        }\n    }\n    sdata[tid] = val;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            if (sdata[tid + s] < sdata[tid]) {\n                sdata[tid] = sdata[tid + s];\n            }\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0] != INT_MAX) {\n        atomicMin(smallest, sdata[0]);\n    }\n}",
+            "__global__ void smallestOdd(const int *x, size_t N, int *smallest) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 != 0) {\n            atomicMin(smallest, v);\n        }\n    }\n}",
+            "__global__ void smallestOdd(const int *x, size_t N, int *smallest) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 != 0) {\n            atomicMin(smallest, v);\n        }\n    }\n}",
+            "__global__ void smallestOdd(const int *x, size_t N, int *smallest) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        int v = x[i];\n        if (v % 2 != 0) {\n            atomicMin(smallest, v);\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1655,
+            "output_tokens": 868,
+            "inference_tokens": 603
+        }
+    },
+    {
+        "problem_type": "reduce",
+        "language": "cpp",
+        "name": "25_reduce_xor",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the logical XOR reduction of the vector of bools x. Store the result in output.\n   Use CUDA to reduce in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: [false, false, false, true]\n   output: true\n*/\n__global__ void reduceLogicalXOR(const bool *x, size_t N, bool *output) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void reduceLogicalXOR(const bool *x, size_t N, bool *output) {\n    __shared__ int sdata[1024];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = (size_t)blockIdx.x * blockDim.x + tid;\n\n    sdata[tid] = (i < N && x[i]) ? 1 : 0;\n    __syncthreads();\n\n    for (unsigned int s = 1; s < blockDim.x; s *= 2) {\n        if ((tid % (2 * s)) == 0 && (tid + s) < blockDim.x) {\n            sdata[tid] ^= sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0] != 0) {\n        atomicXor(reinterpret_cast<unsigned int *>(output), 1u);\n    }\n}",
+            "__global__ void reduceLogicalXOR(const bool *x, size_t N, bool *output) {\n    __shared__ bool sdata[1024];\n\n    size_t tid = threadIdx.x;\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\n    sdata[tid] = (i < N) ? x[i] : false;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] = sdata[tid] != sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0]) {\n        atomicXor(reinterpret_cast<unsigned int *>(output), 1u);\n    }\n}",
+            "__global__ void reduceLogicalXOR(const bool *x, size_t N, bool *output) {\n    extern __shared__ bool sdata[];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = static_cast<size_t>(blockIdx.x) * blockDim.x + tid;\n\n    sdata[tid] = (i < N) ? x[i] : false;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] = sdata[tid] != sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0]) {\n        atomicXor(reinterpret_cast<unsigned int *>(output), 1u);\n    }\n}",
+            "__global__ void reduceLogicalXOR(const bool *x, size_t N, bool *output) {\n    extern __shared__ unsigned int sdata[];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + tid;\n\n    sdata[tid] = (i < N) ? (x[i] ? 1u : 0u) : 0u;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] ^= sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0] != 0u) {\n        // Toggle the output flag atomically; assumes *output starts as false.\n        atomicXor(reinterpret_cast<unsigned int *>(output), 1u);\n    }\n}",
+            "__global__ void reduceLogicalXOR(const bool *x, size_t N, bool *output) {\n    extern __shared__ unsigned int sdata[];\n\n    unsigned int tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    sdata[tid] = (i < N) ? (x[i] ? 1u : 0u) : 0u;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] ^= sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0) {\n        if (blockIdx.x == 0) {\n            // ensure the initial value is well defined for the first block\n        }\n        if (sdata[0]) {\n            atomicXor(reinterpret_cast<unsigned int *>(output), 1u);\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1495,
+            "output_tokens": 1524,
+            "inference_tokens": 3502
+        }
+    },
+    {
+        "problem_type": "reduce",
+        "language": "cpp",
+        "name": "29_reduce_sum_of_min_of_pairs",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the sum of the minimum value at each index of vectors x and y for all indices.\n   i.e. sum = min(x_0, y_0) + min(x_1, y_1) + min(x_2, y_2) + ...\n   Store the result in sum.\n   Use CUDA to sum in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: x=[3, 4, 0, 2, 3], y=[2, 5, 3, 1, 7]\n   output: 10\n*/\n__global__ void sumOfMinimumElements(const double *x, const double *y, size_t N, double *sum) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void sumOfMinimumElements(const double *x, const double *y, size_t N, double *sum) {\n    extern __shared__ double sdata[];\n\n    size_t gid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    unsigned int tid = threadIdx.x;\n\n    double val = 0.0;\n    if (gid < N) {\n        double a = x[gid];\n        double b = y[gid];\n        val = (a < b) ? a : b;\n    }\n    sdata[tid] = val;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0) {\n        atomicAdd(sum, sdata[0]);\n    }\n}",
+            "__global__ void sumOfMinimumElements(const double *x, const double *y, size_t N, double *sum) {\n    extern __shared__ double sdata[];\n\n    size_t tid = threadIdx.x;\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    double val = 0.0;\n    if (i < N) {\n        double a = x[i];\n        double b = y[i];\n        val = (a < b) ? a : b;\n    }\n    sdata[tid] = val;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0] != 0.0) {\n        atomicAdd(sum, sdata[0]);\n    }\n}",
+            "__global__ void sumOfMinimumElements(const double *x, const double *y, size_t N, double *sum) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    double val = 0.0;\n    if (i < N) {\n        val = (x[i] < y[i]) ? x[i] : y[i];\n    }\n\n    // Reduce within the warp first to limit atomic traffic.\n    unsigned mask = 0xFFFFFFFFu;\n    for (int offset = warpSize / 2; offset > 0; offset /= 2) {\n        val += __shfl_down_sync(mask, val, offset);\n    }\n\n    if ((threadIdx.x & (warpSize - 1)) == 0 && val != 0.0) {\n        atomicAdd(sum, val);\n    }\n}",
+            "__global__ void sumOfMinimumElements(const double *x, const double *y, size_t N, double *sum) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    double val = 0.0;\n    if (i < N) {\n        val = (x[i] < y[i]) ? x[i] : y[i];\n    }\n\n    // Warp-level reduction to reduce the number of atomic operations.\n    unsigned mask = 0xffffffffu;\n    for (int offset = warpSize / 2; offset > 0; offset /= 2) {\n        val += __shfl_down_sync(mask, val, offset);\n    }\n\n    if ((threadIdx.x & (warpSize - 1)) == 0 && val != 0.0) {\n        atomicAdd(sum, val);\n    }\n}",
+            "__global__ void sumOfMinimumElements(const double *x, const double *y, size_t N, double *sum) {\n    extern __shared__ double sdata[];\n\n    size_t gid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    unsigned int tid = threadIdx.x;\n\n    double val = 0.0;\n    if (gid < N) {\n        double a = x[gid];\n        double b = y[gid];\n        val = (a < b) ? a : b;\n    }\n    sdata[tid] = val;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0) {\n        atomicAdd(sum, sdata[0]);\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1905,
+            "output_tokens": 1492,
+            "inference_tokens": 592
+        }
+    },
+    {
+        "problem_type": "dense_la",
+        "language": "cpp",
+        "name": "00_dense_la_lu_decomp",
+        "parallelism_model": "cuda",
+        "prompt": "/* Factorize the matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   Store the results for L and U into the original matrix A. \n   A is an NxN matrix stored in row-major.\n   Use CUDA to compute in parallel. The kernel is launched on an NxN grid of threads.\n   Example:\n\n   input: [[4, 3], [6, 3]]\n   output: [[4, 3], [1.5, -1.5]]\n*/\n__global__ void luFactorize(double *A, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void luFactorize(double *A, size_t N) {\n    cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n\n    size_t i = blockIdx.y * blockDim.y + threadIdx.y;  // row\n    size_t j = blockIdx.x * blockDim.x + threadIdx.x;  // column\n\n    for (size_t k = 0; k < N; ++k) {\n        // compute the multipliers (the L part) for column k\n        if (i < N && j < N && i > k && j == k) {\n            A[i * N + k] /= A[k * N + k];\n        }\n        grid.sync();\n\n        // update the trailing submatrix\n        if (i < N && j < N && i > k && j > k) {\n            A[i * N + j] -= A[i * N + k] * A[k * N + j];\n        }\n        grid.sync();\n    }\n}",
+            "__global__ void luFactorize(double *A, size_t N) {\n    cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n\n    size_t i = blockIdx.y * blockDim.y + threadIdx.y;  // row\n    size_t j = blockIdx.x * blockDim.x + threadIdx.x;  // column\n\n    for (size_t k = 0; k < N; ++k) {\n        // compute the multipliers (L part) for column k\n        if (i < N && j < N && j == k && i > k) {\n            A[i * N + k] /= A[k * N + k];\n        }\n        grid.sync();\n\n        // update the trailing submatrix\n        if (i < N && j < N && i > k && j > k) {\n            A[i * N + j] -= A[i * N + k] * A[k * N + j];\n        }\n        grid.sync();\n    }\n}",
+            "__global__ void luFactorize(double *A, size_t N) {\n    namespace cg = cooperative_groups;\n    cg::grid_group grid = cg::this_grid();\n\n    size_t col = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t row = blockIdx.y * blockDim.y + threadIdx.y;\n\n    for (size_t k = 0; k < N; ++k) {\n        // compute multipliers in column k below the diagonal\n        if (row < N && col < N && col == k && row > k) {\n            A[row * N + k] /= A[k * N + k];\n        }\n        grid.sync();\n\n        // update the trailing submatrix\n        if (row < N && col < N && row > k && col > k) {\n            A[row * N + col] -= A[row * N + k] * A[k * N + col];\n        }\n        grid.sync();\n    }\n}",
+            "__global__ void luFactorize(double *A, size_t N) {\n    namespace cg = cooperative_groups;\n    cg::grid_group grid = cg::this_grid();\n\n    size_t row = blockIdx.y * blockDim.y + threadIdx.y;\n    size_t col = blockIdx.x * blockDim.x + threadIdx.x;\n\n    for (size_t k = 0; k < N; ++k) {\n        // compute the multipliers in column k (stored in L)\n        if (row > k && row < N && col == k) {\n            A[row * N + k] /= A[k * N + k];\n        }\n        grid.sync();\n\n        // update the trailing submatrix\n        if (row > k && row < N && col > k && col < N) {\n            A[row * N + col] -= A[row * N + k] * A[k * N + col];\n        }\n        grid.sync();\n    }\n}",
+            "__global__ void luFactorize(double *A, size_t N) {\n    namespace cg = cooperative_groups;\n    cg::grid_group grid = cg::this_grid();\n\n    size_t i = blockIdx.y * blockDim.y + threadIdx.y;  // row\n    size_t j = blockIdx.x * blockDim.x + threadIdx.x;  // column\n\n    for (size_t k = 0; k < N; ++k) {\n        // Compute the multipliers (the L part) for column k.\n        if (i < N && j < N && i > k && j == k) {\n            A[i * N + k] /= A[k * N + k];\n        }\n        grid.sync();\n\n        // Update the trailing submatrix (the U part / Schur complement).\n        if (i < N && j < N && i > k && j > k) {\n            A[i * N + j] -= A[i * N + k] * A[k * N + j];\n        }\n        grid.sync();\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1750,
+            "output_tokens": 1491,
+            "inference_tokens": 2116
+        }
+    },
+    {
+        "problem_type": "dense_la",
+        "language": "cpp",
+        "name": "01_dense_la_solve",
+        "parallelism_model": "cuda",
+        "prompt": "/* Solve the linear system Ax=b for x.\n   A is an NxN matrix in row-major. x and b have N elements.\n   Use CUDA to compute in parallel. The kernel is launched on an NxN grid of threads.\n   Example:\n   \n   input: A=[[1,4,2], [1,2,3], [2,1,3]] b=[11, 11, 13]\n   output: x=[3, 1, 2]\n*/\n__global__ void solveLinearSystem(const double *A, const double *b, double *x, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void solveLinearSystem(const double *A, const double *b, double *x, size_t N) {\n    namespace cg = cooperative_groups;\n    cg::grid_group grid = cg::this_grid();\n\n    const size_t j = (size_t)blockIdx.x * blockDim.x + threadIdx.x;  // column\n    const size_t i = (size_t)blockIdx.y * blockDim.y + threadIdx.y;  // row\n    const size_t W = N + 1;                                          // augmented width\n\n    if (grid.thread_rank() == 0) {\n        gLS_work = (double *)malloc(N * W * sizeof(double));\n    }\n    grid.sync();\n\n    double *M = gLS_work;\n    if (M == nullptr) return;\n\n    // Build augmented matrix [A | b]\n    if (i < N && j < N) {\n        M[i * W + j] = A[i * N + j];\n        if (j == 0) M[i * W + N] = b[i];\n    }\n    grid.sync();\n\n    for (size_t k = 0; k < N; ++k) {\n        // ---- find pivot row (serial, one thread) ----\n        if (grid.thread_rank() == 0) {\n            size_t p = k;\n            double mx = fabs(M[k * W + k]);\n            for (size_t r = k + 1; r < N; ++r) {\n                double v = fabs(M[r * W + k]);\n                if (v > mx) { mx = v; p = r; }\n            }\n            gLS_pivot = (unsigned long long)p;\n        }\n        grid.sync();\n\n        const size_t p = (size_t)gLS_pivot;\n\n        // ---- swap rows k and p ----\n        if (p != k && i == k && j < N) {\n            double t = M[k * W + j];\n            M[k * W + j] = M[p * W + j];\n            M[p * W + j] = t;\n            if (j == 0) {\n                double tn = M[k * W + N];\n                M[k * W + N] = M[p * W + N];\n                M[p * W + N] = tn;\n            }\n        }\n        grid.sync();\n\n        // ---- normalize pivot row ----\n        const double piv = M[k * W + k];\n        grid.sync();\n        if (piv != 0.0 && i == k && j < N) {\n            M[k * W + j] /= piv;\n            if (j == 0) M[k * W + N] /= piv;\n        }\n        grid.sync();\n\n        // ---- eliminate column k from all other rows ----\n        double f = 0.0, rkj = 0.0, rkn = 0.0;\n        if (i < N && j < N) {\n            f   = M[i * W + k];\n            rkj = M[k * W + j];\n            rkn = M[k * W + N];\n        }\n        grid.sync();\n        if (i < N && j < N && i != k) {\n            M[i * W + j] -= f * rkj;\n            if (j == 0) M[i * W + N] -= f * rkn;\n        }\n        grid.sync();\n    }\n\n    if (i < N && j == 0) {\n        x[i] = M[i * W + N];\n    }\n    grid.sync();\n\n    if (grid.thread_rank() == 0) {\n        free(gLS_work);\n        gLS_work = nullptr;\n    }\n}",
+            "__global__ void solveLinearSystem(const double *A, const double *b, double *x, size_t N) {\n    extern __shared__ double M[];              // N x (N+1) augmented matrix, per block\n\n    const size_t tid  = threadIdx.y * blockDim.x + threadIdx.x;\n    const size_t nthr = (size_t)blockDim.x * blockDim.y;\n    const size_t W    = N + 1;\n\n    // Load the augmented matrix [A | b] into shared memory.\n    for (size_t idx = tid; idx < N * W; idx += nthr) {\n        size_t r = idx / W;\n        size_t c = idx % W;\n        M[idx] = (c == N) ? b[r] : A[r * N + c];\n    }\n    __syncthreads();\n\n    for (size_t k = 0; k < N; ++k) {\n        // Partial pivoting (done by a single thread).\n        if (tid == 0) {\n            size_t piv = k;\n            double best = fabs(M[k * W + k]);\n            for (size_t r = k + 1; r < N; ++r) {\n                double v = fabs(M[r * W + k]);\n                if (v > best) { best = v; piv = r; }\n            }\n            if (piv != k) {\n                for (size_t c = k; c < W; ++c) {\n                    double t = M[k * W + c];\n                    M[k * W + c] = M[piv * W + c];\n                    M[piv * W + c] = t;\n                }\n            }\n        }\n        __syncthreads();\n\n        // Normalize the pivot row.\n        double pivot = M[k * W + k];\n        for (size_t c = k + tid; c < W; c += nthr) {\n            M[k * W + c] /= pivot;\n        }\n        __syncthreads();\n\n        // Eliminate column k from all other rows (columns k+1..N only,\n        // so the multiplier in column k stays intact for every thread).\n        size_t cnt = W - (k + 1);\n        if (cnt > 0) {\n            for (size_t idx = tid; idx < N * cnt; idx += nthr) {\n                size_t r = idx / cnt;\n                if (r == k) continue;\n                size_t c = (k + 1) + (idx % cnt);\n                M[r * W + c] -= M[r * W + k] * M[k * W + c];\n            }\n        }\n        __syncthreads();\n\n        // Zero out column k below/above the pivot (bookkeeping only).\n        for (size_t r = tid; r < N; r += nthr) {\n            if (r != k) M[r * W + k] = 0.0;\n        }\n        __syncthreads();\n    }\n\n    // Write out the solution.\n    for (size_t i = tid; i < N; i += nthr) {\n        x[i] = M[i * W + N];\n    }\n}",
+            "__global__ void solveLinearSystem(const double *A, const double *b, double *x, size_t N) {\n    // Gauss-Jordan elimination with partial pivoting on the augmented matrix [A|b].\n    // Launch configuration: N x N threads in a single block, with\n    // N*(N+1)*sizeof(double) bytes of dynamic shared memory.\n    extern __shared__ double s[];      // augmented matrix, row stride (N+1)\n    __shared__ size_t pivotRow;\n\n    const size_t row = blockIdx.y * blockDim.y + threadIdx.y;\n    const size_t col = blockIdx.x * blockDim.x + threadIdx.x;\n    if (N == 0 || row >= N || col >= N) return;\n\n    const size_t stride = N + 1;\n\n    // Load A and b into shared memory.\n    s[row * stride + col] = A[row * N + col];\n    if (col == 0) s[row * stride + N] = b[row];\n    __syncthreads();\n\n    for (size_t k = 0; k < N; ++k) {\n        // Select pivot row (largest magnitude in column k, rows k..N-1).\n        if (row == 0 && col == 0) {\n            size_t p = k;\n            double best = fabs(s[k * stride + k]);\n            for (size_t i = k + 1; i < N; ++i) {\n                double v = fabs(s[i * stride + k]);\n                if (v > best) { best = v; p = i; }\n            }\n            pivotRow = p;\n        }\n        __syncthreads();\n\n        const size_t p = pivotRow;\n\n        // Swap row k and row p.\n        if (p != k && row == k) {\n            double t = s[k * stride + col];\n            s[k * stride + col] = s[p * stride + col];\n            s[p * stride + col] = t;\n            if (col == 0) {\n                t = s[k * stride + N];\n                s[k * stride + N] = s[p * stride + N];\n                s[p * stride + N] = t;\n            }\n        }\n        __syncthreads();\n\n        // Cache the values needed before they are overwritten.\n        const double pivot   = s[k * stride + k];\n        const double rowkCol = s[k * stride + col];\n        const double rowkAug = s[k * stride + N];\n        const double factor  = s[row * stride + k];\n        __syncthreads();\n\n        if (pivot != 0.0) {\n            if (row == k) {\n                s[k * stride + col] = rowkCol / pivot;\n                if (col == 0) s[k * stride + N] = rowkAug / pivot;\n            } else {\n                s[row * stride + col] -= factor * (rowkCol / pivot);\n                if (col == 0) s[row * stride + N] -= factor * (rowkAug / pivot);\n            }\n        }\n        __syncthreads();\n    }\n\n    if (col == 0) x[row] = s[row * stride + N];\n}",
+            "__global__ void solveLinearSystem(const double *A, const double *b, double *x, size_t N) {\n    cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n\n    const size_t row = blockIdx.y * blockDim.y + threadIdx.y;\n    const size_t col = blockIdx.x * blockDim.x + threadIdx.x;\n    const size_t tid = grid.thread_rank();\n    const size_t W   = N + 1;   /* width of the augmented matrix */\n\n    if (tid == 0) {\n        d_solveLinearSystem_aug = (double *)malloc(N * W * sizeof(double));\n    }\n    grid.sync();\n\n    double *M = d_solveLinearSystem_aug;\n    if (M == nullptr) return;\n\n    /* Build the augmented matrix [A | b]. */\n    if (row < N && col < N) {\n        M[row * W + col] = A[row * N + col];\n        if (col == 0) M[row * W + N] = b[row];\n    }\n    grid.sync();\n\n    for (size_t k = 0; k < N; ++k) {\n        /* Partial pivoting: pick the largest pivot and swap rows. */\n        if (tid == 0) {\n            size_t p = k;\n            double best = fabs(M[k * W + k]);\n            for (size_t i = k + 1; i < N; ++i) {\n                double v = fabs(M[i * W + k]);\n                if (v > best) { best = v; p = i; }\n            }\n            if (p != k) {\n                for (size_t j = k; j < W; ++j) {\n                    double t = M[k * W + j];\n                    M[k * W + j] = M[p * W + j];\n                    M[p * W + j] = t;\n                }\n            }\n        }\n        grid.sync();\n\n        double piv = M[k * W + k];\n        grid.sync();\n\n        /* Normalize the pivot row. */\n        if (row == k && col < N && piv != 0.0) {\n            M[k * W + col] /= piv;\n            if (col == 0) M[k * W + N] /= piv;\n        }\n        grid.sync();\n\n        /* Read the elimination factors before the column is zeroed out. */\n        double factor = 0.0;\n        if (row < N && col < N && row != k) factor = M[row * W + k];\n        grid.sync();\n\n        /* Eliminate column k from all other rows. */\n        if (row < N && col < N && row != k) {\n            M[row * W + col] -= factor * M[k * W + col];\n            if (col == 0) M[row * W + N] -= factor * M[k * W + N];\n        }\n        grid.sync();\n    }\n\n    if (row < N && col == 0) {\n        x[row] = M[row * W + N];\n    }\n    grid.sync();\n\n    if (tid == 0) {\n        free(M);\n        d_solveLinearSystem_aug = nullptr;\n    }\n}",
+            "__global__ void solveLinearSystem(const double *A, const double *b, double *x, size_t N) {\n    namespace cg = cooperative_groups;\n    cg::grid_group grid = cg::this_grid();\n\n    // Scratch storage for the augmented matrix [A|b] and the elimination factors.\n    __device__ static double s_M[1024 * 1025];\n    __device__ static double s_f[1024];\n    __device__ static int s_p;\n\n    const size_t tid = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n    const size_t total = N * N;\n    const size_t W = N + 1;\n\n    const size_t row = (tid < total) ? tid / N : 0;\n    const size_t col = (tid < total) ? tid % N : 0;\n    const bool active = (tid < total);\n\n    // Load the augmented matrix.\n    if (active) {\n        s_M[row * W + col] = A[row * N + col];\n        if (col == 0) s_M[row * W + N] = b[row];\n    }\n    grid.sync();\n\n    for (size_t k = 0; k < N; ++k) {\n        // Partial pivoting: one thread selects the pivot row.\n        if (tid == 0) {\n            int p = (int)k;\n            double best = fabs(s_M[k * W + k]);\n            for (size_t r = k + 1; r < N; ++r) {\n                double v = fabs(s_M[r * W + k]);\n                if (v > best) { best = v; p = (int)r; }\n            }\n            s_p = p;\n        }\n        grid.sync();\n\n        const size_t p = (size_t)s_p;\n\n        // Swap rows k and p, then normalize row k.\n        if (active && row == k) {\n            if (p != k) {\n                double t = s_M[k * W + col];\n                s_M[k * W + col] = s_M[p * W + col];\n                s_M[p * W + col] = t;\n                if (col == 0) {\n                    double t2 = s_M[k * W + N];\n                    s_M[k * W + N] = s_M[p * W + N];\n                    s_M[p * W + N] = t2;\n                }\n            }\n        }\n        grid.sync();\n\n        const double piv = s_M[k * W + k];\n        if (active && row == k) {\n            s_M[k * W + col] /= piv;\n            if (col == 0) s_M[k * W + N] /= piv;\n        }\n        grid.sync();\n\n        // Save the elimination factors before the row updates.\n        if (active && col == 0 && row != k) {\n            s_f[row] = s_M[row * W + k];\n        }\n        grid.sync();\n\n        if (active && row != k) {\n            const double f = s_f[row];\n            s_M[row * W + col] -= f * s_M[k * W + col];\n            if (col == 0) s_M[row * W + N] -= f * s_M[k * W + N];\n        }\n        grid.sync();\n    }\n\n    if (active && col == 0) {\n        x[row] = s_M[row * W + N];\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1730,
+            "output_tokens": 5011,
+            "inference_tokens": 10233
+        }
+    },
+    {
+        "problem_type": "dense_la",
+        "language": "cpp",
+        "name": "03_dense_la_axpy",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute z = alpha*x+y where x and y are vectors. Store the result in z.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n   \n   input: x=[1, -5, 2, 9] y=[0, 4, 1, -1] alpha=2\n   output: z=[2, -6, 5, 17]\n*/\n__global__ void axpy(double alpha, const double *x, const double *y, double *z, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void axpy(double alpha, const double *x, const double *y, double *z, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        z[i] = alpha * x[i] + y[i];\n    }\n}",
+            "__global__ void axpy(double alpha, const double *x, const double *y, double *z, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        z[i] = alpha * x[i] + y[i];\n    }\n}",
+            "__global__ void axpy(double alpha, const double *x, const double *y, double *z, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        z[i] = alpha * x[i] + y[i];\n    }\n}",
+            "__global__ void axpy(double alpha, const double *x, const double *y, double *z, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        z[i] = alpha * x[i] + y[i];\n    }\n}",
+            "__global__ void axpy(double alpha, const double *x, const double *y, double *z, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        z[i] = alpha * x[i] + y[i];\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1655,
+            "output_tokens": 535,
+            "inference_tokens": 12
+        }
+    },
+    {
+        "problem_type": "sparse_la",
+        "language": "cpp",
+        "name": "48_sparse_la_sparse_axpy",
+        "parallelism_model": "cuda",
+        "prompt": "struct Element {\n\tsize_t index;\n  double value;\n};\n\n/* Compute z = alpha*x+y where x and y are sparse vectors of size Nx and Ny. Store the result in the dense vector z.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x or y.\n   Example:\n   \n   input: x=[{5, 12}, {8, 3}, {12, -1}], y=[{3, 1}, {5, -2}, {7, 1}, {8, -3}], alpha=1\n   output: z=[0, 0, 0, 1, 0, 10, 0, 1, 0, 0, 0, 0, -1]\n*/\n__global__ void sparseAxpy(double alpha, const Element *x, const Element *y, double *z, size_t Nx, size_t Ny, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void sparseAxpy(double alpha, const Element *x, const Element *y, double *z, size_t Nx, size_t Ny, size_t N) {\n\tsize_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\n\tif (i < Nx) {\n\t\tsize_t idx = x[i].index;\n\t\tif (idx < N) {\n\t\t\tatomicAdd(&z[idx], alpha * x[i].value);\n\t\t}\n\t}\n\n\tif (i < Ny) {\n\t\tsize_t idx = y[i].index;\n\t\tif (idx < N) {\n\t\t\tatomicAdd(&z[idx], y[i].value);\n\t\t}\n\t}\n}",
+            "__global__ void sparseAxpy(double alpha, const Element *x, const Element *y, double *z, size_t Nx, size_t Ny, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    // Zero out the dense result vector (each entry handled by exactly one thread)\n    for (size_t j = i; j < N; j += gridDim.x * (size_t)blockDim.x) {\n        z[j] = 0.0;\n    }\n    __syncthreads();\n    // Ensure all zeroing is visible before accumulating\n    __threadfence();\n\n    if (i < Nx) {\n        size_t idx = x[i].index;\n        if (idx < N) {\n            atomicAdd(&z[idx], alpha * x[i].value);\n        }\n    }\n\n    if (i < Ny) {\n        size_t idx = y[i].index;\n        if (idx < N) {\n            atomicAdd(&z[idx], y[i].value);\n        }\n    }\n}",
+            "__global__ void sparseAxpy(double alpha, const Element *x, const Element *y, double *z, size_t Nx, size_t Ny, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    if (i < Nx) {\n        size_t idx = x[i].index;\n        if (idx < N) {\n            atomicAdd(&z[idx], alpha * x[i].value);\n        }\n    }\n\n    if (i < Ny) {\n        size_t idx = y[i].index;\n        if (idx < N) {\n            atomicAdd(&z[idx], y[i].value);\n        }\n    }\n}",
+            "__global__ void sparseAxpy(double alpha, const Element *x, const Element *y, double *z, size_t Nx, size_t Ny, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\n    if (i < Nx) {\n        size_t idx = x[i].index;\n        if (idx < N) {\n            atomicAdd(&z[idx], alpha * x[i].value);\n        }\n    }\n\n    if (i < Ny) {\n        size_t idx = y[i].index;\n        if (idx < N) {\n            atomicAdd(&z[idx], y[i].value);\n        }\n    }\n}",
+            "__global__ void sparseAxpy(double alpha, const Element *x, const Element *y, double *z, size_t Nx, size_t Ny, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n\n    if (i < Nx) {\n        const Element e = x[i];\n        if (e.index < N) {\n            atomicAdd(&z[e.index], alpha * e.value);\n        }\n    }\n\n    if (i < Ny) {\n        const Element e = y[i];\n        if (e.index < N) {\n            atomicAdd(&z[e.index], e.value);\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2240,
+            "output_tokens": 1235,
+            "inference_tokens": 1204
+        }
+    },
+    {
+        "problem_type": "sparse_la",
+        "language": "cpp",
+        "name": "45_sparse_la_sparse_solve",
+        "parallelism_model": "cuda",
+        "prompt": "struct COOElement {\n   size_t row, column;\n   double value;\n};\n\n/* Solve the sparse linear system Ax=b for x.\n   A is a sparse NxN matrix in COO format with sizeA elements. x and b are dense vectors with N elements.\n   Use CUDA to compute in parallel. The kernel is launched with at least sizeA threads.\n   Example:\n   \n   input: A=[{0,0,1}, {0,1,1}, {1,1,-2}] b=[1,4]\n   output: x=[3,-2]\n*/\n__global__ void solveLinearSystem(const COOElement *A, size_t sizeA, const double *b, double *x, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void solveLinearSystem(const COOElement *A, size_t sizeA, const double *b, double *x, size_t N) {\n    cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n\n    const size_t idx = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    const size_t stride = (size_t)gridDim.x * (size_t)blockDim.x;\n\n    // start from the zero vector\n    for (size_t i = idx; i < N; i += stride) {\n        x[i] = 0.0;\n    }\n    grid.sync();\n\n    const int maxIterations = 1000;\n    for (int iter = 0; iter < maxIterations; ++iter) {\n        // each pass over the rows; every thread owns row (base + idx)\n        for (size_t base = 0; base < N; base += stride) {\n            const size_t row = base + idx;\n\n            double offDiagonal = 0.0;\n            double diagonal = 0.0;\n\n            if (row < N) {\n                for (size_t k = 0; k < sizeA; ++k) {\n                    const COOElement e = A[k];\n                    if (e.row == row) {\n                        if (e.column == row) {\n                            diagonal += e.value;\n                        } else if (e.column < N) {\n                            offDiagonal += e.value * x[e.column];\n                        }\n                    }\n                }\n            }\n\n            // make sure every thread finished reading x before it is overwritten\n            grid.sync();\n\n            if (row < N) {\n                x[row] = (diagonal != 0.0) ? (b[row] - offDiagonal) / diagonal : 0.0;\n            }\n\n            grid.sync();\n        }\n    }\n}",
+            "__global__ void solveLinearSystem(const COOElement *A, size_t sizeA, const double *b, double *x, size_t N) {\n    // Back substitution for an upper triangular system, performed by a single thread\n    // to guarantee the sequential dependency between rows is respected.\n    if (blockIdx.x * blockDim.x + threadIdx.x != 0) return;\n\n    for (size_t k = N; k-- > 0; ) {\n        double sum = b[k];\n        double diag = 0.0;\n        for (size_t e = 0; e < sizeA; ++e) {\n            if (A[e].row != k) continue;\n            if (A[e].column == k) {\n                diag += A[e].value;\n            } else {\n                sum -= A[e].value * x[A[e].column];\n            }\n        }\n        x[k] = (diag != 0.0) ? (sum / diag) : 0.0;\n    }\n}",
+            "__global__ void solveLinearSystem(const COOElement *A, size_t sizeA, const double *b, double *x, size_t N) {\n    size_t idx = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t stride = (size_t)gridDim.x * blockDim.x;\n\n    size_t r = 0, c = 0;\n    double v = 0.0;\n    bool valid = (idx < sizeA);\n    if (valid) {\n        r = A[idx].row;\n        c = A[idx].column;\n        v = A[idx].value;\n    }\n\n    // Start from x = b\n    for (size_t i = idx; i < N; i += stride) {\n        x[i] = b[i];\n    }\n    __syncthreads();\n\n    // Back substitution (upper triangular system), one row at a time\n    for (size_t row = N; row-- > 0; ) {\n        // Divide by the diagonal entry of this row\n        if (valid && r == row && c == row) {\n            x[row] = x[row] / v;\n        }\n        __syncthreads();\n\n        // Eliminate the just-solved unknown from all rows above\n        if (valid && c == row && r < row) {\n            atomicAdd(&x[r], -v * x[row]);\n        }\n        __syncthreads();\n    }\n}",
+            "__global__ void solveLinearSystem(const COOElement *A, size_t sizeA, const double *b, double *x, size_t N) {\n    size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (tid != 0) return;\n\n    for (size_t i = 0; i < N; ++i) {\n        x[i] = b[i];\n    }\n\n    for (size_t r = N; r-- > 0; ) {\n        double diag = 0.0;\n        double sum = 0.0;\n        for (size_t e = 0; e < sizeA; ++e) {\n            if (A[e].row != r) continue;\n            if (A[e].column == r) {\n                diag += A[e].value;\n            } else if (A[e].column > r) {\n                sum += A[e].value * x[A[e].column];\n            }\n        }\n        x[r] = (x[r] - sum) / diag;\n    }\n}",
+            "__global__ void solveLinearSystem(const COOElement *A, size_t sizeA, const double *b, double *x, size_t N) {\n    size_t tid = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t stride = (size_t)blockDim.x * gridDim.x;\n\n    // Initialize x with b\n    for (size_t i = tid; i < N; i += stride) {\n        x[i] = b[i];\n    }\n    __syncthreads();\n\n    // Backward substitution: A is upper triangular\n    for (size_t r = N; r-- > 0; ) {\n        if (tid < sizeA) {\n            COOElement e = A[tid];\n            if (e.row == r && e.column > r) {\n                atomicAdd(&x[r], -e.value * x[e.column]);\n            }\n        }\n        __syncthreads();\n\n        if (tid < sizeA) {\n            COOElement e = A[tid];\n            if (e.row == r && e.column == r) {\n                x[r] /= e.value;\n            }\n        }\n        __syncthreads();\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1975,
+            "output_tokens": 1971,
+            "inference_tokens": 7593
+        }
+    },
+    {
+        "problem_type": "sparse_la",
+        "language": "cpp",
+        "name": "49_sparse_la_sparse_lu_decomp",
+        "parallelism_model": "cuda",
+        "prompt": "struct COOElement {\n   size_t row, column;\n   double value;\n};\n\n/* Factorize the sparse matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   A is a sparse NxN matrix stored in COO format with sizeA elements.\n   Use CUDA to compute in parallel. The kernel is launched with at least sizeA threads.\n   Example:\n\n   input: A=[{0,0,4}, {0,1,3}, {1,0,6}, {1,1,3}]\n   output: L=[{0,0,1},{1,0,1.5}, {1,1,1}] U=[{0,0,4}, {0,1,3}, {1,1,-1.5}]\n*/\n__global__ void luFactorize(const COOElement *A, size_t sizeA, double *L, double *U, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void luFactorize(const COOElement *A, size_t sizeA, double *L, double *U, size_t N) {\n    cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n\n    size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    size_t stride = (size_t)gridDim.x * blockDim.x;\n\n    // Initialize U to zero and L to the identity matrix.\n    for (size_t idx = tid; idx < N * N; idx += stride) {\n        size_t r = idx / N;\n        size_t c = idx % N;\n        U[idx] = 0.0;\n        L[idx] = (r == c) ? 1.0 : 0.0;\n    }\n    grid.sync();\n\n    // Scatter the sparse COO entries of A into the dense working matrix U.\n    for (size_t i = tid; i < sizeA; i += stride) {\n        U[A[i].row * N + A[i].column] = A[i].value;\n    }\n    grid.sync();\n\n    // Doolittle elimination: rows below the pivot are eliminated in parallel.\n    for (size_t k = 0; k < N; ++k) {\n        double pivot = U[k * N + k];\n        for (size_t i = k + 1 + tid; i < N; i += stride) {\n            double factor = (pivot != 0.0) ? (U[i * N + k] / pivot) : 0.0;\n            L[i * N + k] = factor;\n            for (size_t j = k; j < N; ++j) {\n                U[i * N + j] -= factor * U[k * N + j];\n            }\n        }\n        grid.sync();\n    }\n}",
+            "__global__ void luFactorize(const COOElement *A, size_t sizeA, double *L, double *U, size_t N) {\n    size_t idx = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t stride = (size_t)gridDim.x * blockDim.x;\n\n    // Initialize L to the identity matrix and U to zero.\n    for (size_t i = idx; i < N * N; i += stride) {\n        L[i] = 0.0;\n        U[i] = 0.0;\n    }\n    __syncthreads();\n\n    for (size_t i = idx; i < N; i += stride) {\n        L[i * N + i] = 1.0;\n    }\n\n    // Scatter the sparse COO input into the dense working matrix U.\n    for (size_t i = idx; i < sizeA; i += stride) {\n        U[A[i].row * N + A[i].column] = A[i].value;\n    }\n    __syncthreads();\n\n    // Doolittle elimination: each thread handles a set of rows below the pivot.\n    for (size_t k = 0; k < N; ++k) {\n        double pivot = U[k * N + k];\n        if (pivot != 0.0) {\n            for (size_t r = k + 1 + idx; r < N; r += stride) {\n                double factor = U[r * N + k] / pivot;\n                L[r * N + k] = factor;\n                for (size_t c = k; c < N; ++c) {\n                    U[r * N + c] -= factor * U[k * N + c];\n                }\n            }\n        }\n        __syncthreads();\n    }\n}",
+            "__global__ void luFactorize(const COOElement *A, size_t sizeA, double *L, double *U, size_t N) {\n    size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n\n    // The factorization is inherently sequential and requires the full matrix to be\n    // assembled first, so a single thread performs the whole computation. This avoids\n    // needing a grid-wide synchronization between the scatter and the elimination.\n    if (tid != 0) return;\n\n    // Initialize L to the identity matrix and U to zero.\n    for (size_t i = 0; i < N; ++i) {\n        for (size_t j = 0; j < N; ++j) {\n            L[i * N + j] = (i == j) ? 1.0 : 0.0;\n            U[i * N + j] = 0.0;\n        }\n    }\n\n    // Scatter the sparse COO entries of A into the dense U matrix.\n    for (size_t e = 0; e < sizeA; ++e) {\n        COOElement el = A[e];\n        if (el.row < N && el.column < N) {\n            U[el.row * N + el.column] += el.value;\n        }\n    }\n\n    // Doolittle elimination: U is reduced in place, multipliers are stored in L.\n    for (size_t k = 0; k < N; ++k) {\n        double pivot = U[k * N + k];\n        if (pivot == 0.0) continue;\n        for (size_t i = k + 1; i < N; ++i) {\n            double factor = U[i * N + k] / pivot;\n            L[i * N + k] = factor;\n            if (factor == 0.0) continue;\n            for (size_t j = k; j < N; ++j) {\n                U[i * N + j] -= factor * U[k * N + j];\n            }\n        }\n    }\n}",
+            "__global__ void luFactorize(const COOElement *A, size_t sizeA, double *L, double *U, size_t N) {\n    size_t tid = blockIdx.x * blockDim.x + threadIdx.x;\n\n    // Single-threaded factorization to guarantee correct ordering of the\n    // sequential dependencies of the LU elimination.\n    if (tid != 0) return;\n\n    // Initialize: U = A (dense), L = 0\n    for (size_t i = 0; i < N * N; ++i) {\n        L[i] = 0.0;\n        U[i] = 0.0;\n    }\n    for (size_t e = 0; e < sizeA; ++e) {\n        U[A[e].row * N + A[e].column] = A[e].value;\n    }\n\n    for (size_t k = 0; k < N; ++k) {\n        L[k * N + k] = 1.0;\n        double pivot = U[k * N + k];\n        if (pivot == 0.0) continue;\n        for (size_t i = k + 1; i < N; ++i) {\n            double factor = U[i * N + k] / pivot;\n            L[i * N + k] = factor;\n            if (factor == 0.0) continue;\n            for (size_t j = k; j < N; ++j) {\n                U[i * N + j] -= factor * U[k * N + j];\n            }\n        }\n    }\n}",
+            "__global__ void luFactorize(const COOElement *A, size_t sizeA, double *L, double *U, size_t N) {\n    namespace cg = cooperative_groups;\n    cg::grid_group grid = cg::this_grid();\n\n    const size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    const size_t stride = (size_t)gridDim.x * blockDim.x;\n\n    // Initialize L to the identity matrix and U to zero.\n    for (size_t idx = tid; idx < N * N; idx += stride) {\n        size_t r = idx / N;\n        size_t c = idx % N;\n        L[idx] = (r == c) ? 1.0 : 0.0;\n        U[idx] = 0.0;\n    }\n    grid.sync();\n\n    // Scatter the sparse input into the dense U matrix.\n    for (size_t i = tid; i < sizeA; i += stride) {\n        U[A[i].row * N + A[i].column] = A[i].value;\n    }\n    grid.sync();\n\n    // Doolittle elimination, one pivot column at a time.\n    for (size_t k = 0; k + 1 < N; ++k) {\n        double pivot = U[k * N + k];\n\n        // Compute the multipliers for the current column.\n        for (size_t i = k + 1 + tid; i < N; i += stride) {\n            L[i * N + k] = (pivot != 0.0) ? (U[i * N + k] / pivot) : 0.0;\n        }\n        grid.sync();\n\n        // Update the trailing submatrix.\n        size_t rows = N - k - 1;\n        size_t cols = N - k;\n        for (size_t idx = tid; idx < rows * cols; idx += stride) {\n            size_t i = k + 1 + idx / cols;\n            size_t j = k + idx % cols;\n            U[i * N + j] -= L[i * N + k] * U[k * N + j];\n        }\n        grid.sync();\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2240,
+            "output_tokens": 2792,
+            "inference_tokens": 3335
+        }
+    },
+    {
+        "problem_type": "stencil",
+        "language": "cpp",
+        "name": "52_stencil_1d_jacobi_3-point_stencil",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute one iteration of a 3-point 1D jacobi stencil on `input`. Store the results in `output`.\n   Each element of `input` will be averaged with its two neighbors and stored in the corresponding element of `output`.\n   i.e. output[i] = (input[i-1]+input[i]+input[i+1])/3\n   Replace with 0 when reading past the boundaries of `input`.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n   input: [9, -6, -1, 2, 3]\n   output: [1, 2/3, -5/3, 4/3, 5/3]\n*/\n__global__ void jacobi1D(const double *input, double *output, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void jacobi1D(const double *input, double *output, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        double left  = (i > 0) ? input[i - 1] : 0.0;\n        double mid   = input[i];\n        double right = (i + 1 < N) ? input[i + 1] : 0.0;\n        output[i] = (left + mid + right) / 3.0;\n    }\n}",
+            "__global__ void jacobi1D(const double *input, double *output, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        double left = (i > 0) ? input[i - 1] : 0.0;\n        double center = input[i];\n        double right = (i + 1 < N) ? input[i + 1] : 0.0;\n        output[i] = (left + center + right) / 3.0;\n    }\n}",
+            "__global__ void jacobi1D(const double *input, double *output, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        double left = (i > 0) ? input[i - 1] : 0.0;\n        double center = input[i];\n        double right = (i + 1 < N) ? input[i + 1] : 0.0;\n        output[i] = (left + center + right) / 3.0;\n    }\n}",
+            "__global__ void jacobi1D(const double *input, double *output, size_t N) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N) {\n        double left = (i > 0) ? input[i - 1] : 0.0;\n        double center = input[i];\n        double right = (i + 1 < N) ? input[i + 1] : 0.0;\n        output[i] = (left + center + right) / 3.0;\n    }\n}",
+            "__global__ void jacobi1D(const double *input, double *output, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        double left  = (i > 0) ? input[i - 1] : 0.0;\n        double center = input[i];\n        double right = (i + 1 < N) ? input[i + 1] : 0.0;\n        output[i] = (left + center + right) / 3.0;\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2055,
+            "output_tokens": 830,
+            "inference_tokens": 36
+        }
+    },
+    {
+        "problem_type": "histogram",
+        "language": "cpp",
+        "name": "23_histogram_first_letter_counts",
+        "parallelism_model": "cuda",
+        "prompt": "/* For each letter in the alphabet, count the number of strings in the vector s that start with that letter.\n   Assume all strings are in lower case. Store the output in `bins` array.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n   input: [\"dog\", \"cat\", \"xray\", \"cow\", \"code\", \"type\", \"flower\"]\n   output: [0, 0, 3, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]\n*/\n__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (tid < N) {\n        const char *str = s[tid];\n        if (str != nullptr) {\n            char c = str[0];\n            if (c >= 'a' && c <= 'z') {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + (c - 'a'),\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}",
+            "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t tid = blockIdx.x * blockDim.x + threadIdx.x;\n    if (tid < N) {\n        const char *str = s[tid];\n        if (str != nullptr && str[0] >= 'a' && str[0] <= 'z') {\n            int idx = str[0] - 'a';\n            atomicAdd(reinterpret_cast<unsigned long long *>(bins) + idx,\n                      static_cast<unsigned long long>(1));\n        }\n    }\n}",
+            "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (tid < N) {\n        const char *str = s[tid];\n        if (str != nullptr) {\n            char c = str[0];\n            if (c >= 'a' && c <= 'z') {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + (c - 'a'),\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}",
+            "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t idx = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (idx < N) {\n        const char *str = s[idx];\n        if (str != nullptr && str[0] != '\\0') {\n            int c = str[0] - 'a';\n            if (c >= 0 && c < 26) {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + c,\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}",
+            "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t idx = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (idx < N) {\n        const char *str = s[idx];\n        if (str != nullptr) {\n            char c = str[0];\n            if (c >= 'a' && c <= 'z') {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + (c - 'a'),\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2070,
+            "output_tokens": 1049,
+            "inference_tokens": 225
+        }
+    },
+    {
+        "problem_type": "scan",
+        "language": "cpp",
+        "name": "32_scan_sum_of_prefix_sum_array",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the prefix sum array of the vector x and compute its sum. Store the result in sum.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Example:\n\n   input: [-7, 2, 1, 9, 4, 8]\n   output: 15\n*/\n__global__ void sumOfPrefixSum(const double *x, size_t N, double *sum) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void sumOfPrefixSum(const double *x, size_t N, double *sum) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        double prefix = 0.0;\n        for (size_t j = 0; j <= i; ++j) {\n            prefix += x[j];\n        }\n        atomicAdd(sum, prefix);\n    }\n}",
+            "__global__ void sumOfPrefixSum(const double *x, size_t N, double *sum) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        double prefix = 0.0;\n        for (size_t j = 0; j <= i; ++j) {\n            prefix += x[j];\n        }\n        atomicAdd(sum, prefix);\n    }\n}",
+            "__global__ void sumOfPrefixSum(const double *x, size_t N, double *sum) {\n    size_t idx = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    size_t stride = (size_t)blockDim.x * gridDim.x;\n\n    double local = 0.0;\n    for (size_t i = idx; i < N; i += stride) {\n        // x[i] appears in prefix sums i, i+1, ..., N-1  => (N - i) times\n        local += x[i] * (double)(N - i);\n    }\n\n    if (local != 0.0) {\n        atomicAdd(sum, local);\n    }\n}",
+            "__global__ void sumOfPrefixSum(const double *x, size_t N, double *sum) {\n    // The sum of all prefix sums equals sum_i (N - i) * x[i].\n    extern __shared__ double sdata[];\n\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    unsigned int tid = threadIdx.x;\n\n    sdata[tid] = (i < N) ? (double)(N - i) * x[i] : 0.0;\n    __syncthreads();\n\n    for (unsigned int s = blockDim.x / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n\n    if (tid == 0 && sdata[0] != 0.0) {\n        atomicAdd(sum, sdata[0]);\n    }\n}",
+            "__global__ void sumOfPrefixSum(const double *x, size_t N, double *sum) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    // Each element x[i] appears in the prefix sums at indices i..N-1,\n    // i.e. it contributes (N - i) times to the total sum of prefix sums.\n    double contribution = x[i] * (double)(N - i);\n    atomicAdd(sum, contribution);\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1550,
+            "output_tokens": 1019,
+            "inference_tokens": 1337
+        }
+    },
+    {
+        "problem_type": "scan",
+        "language": "cpp",
+        "name": "31_scan_scan_with_min_function",
+        "parallelism_model": "cuda",
+        "prompt": "/* Replace the i-th element of the vector x with the minimum value from indices 0 through i.\n   Use CUDA to compute in parallel. The kernel is launched with at least as many threads as values in x.\n   Examples:\n\n   input: [8, 6, -1, 7, 3, 4, 4]\n   output: [8, 6, -1, -1, -1, -1, -1]\n\n   input: [5, 4, 6, 4, 3, 6, 1, 1]\n   output: [5, 4, 4, 4, 3, 3, 1, 1]\n*/\n__global__ void partialMinimums(float *x, size_t N) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void partialMinimums(float *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    float m = x[0];\n    for (size_t j = 1; j <= i; ++j) {\n        float v = x[j];\n        if (v < m) m = v;\n    }\n\n    __syncthreads();\n    x[i] = m;\n}",
+            "__global__ void partialMinimums(float *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    float m = x[i];\n    for (size_t j = 0; j < i; ++j) {\n        float v = x[j];\n        if (v < m) m = v;\n    }\n    __syncthreads();\n    x[i] = m;\n}",
+            "__global__ void partialMinimums(float *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    float m = x[0];\n    for (size_t j = 1; j <= i; ++j) {\n        float v = x[j];\n        if (v < m) m = v;\n    }\n\n    __syncthreads();\n    x[i] = m;\n}",
+            "__global__ void partialMinimums(float *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i < N) {\n        float m = x[0];\n        for (size_t j = 1; j <= i; ++j) {\n            float v = x[j];\n            if (v < m) m = v;\n        }\n        __syncthreads();\n        x[i] = m;\n    }\n}",
+            "__global__ void partialMinimums(float *x, size_t N) {\n    size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (i >= N) return;\n\n    float m = x[0];\n    for (size_t j = 1; j <= i; ++j) {\n        float v = x[j];\n        if (v < m) m = v;\n    }\n\n    __syncthreads();\n\n    x[i] = m;\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1860,
+            "output_tokens": 760,
+            "inference_tokens": 1008
+        }
+    },
+    {
+        "problem_type": "graph",
+        "language": "cpp",
+        "name": "16_graph_largest_component",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the number of vertices in the largest component of the undirected graph defined by the adjacency matrix A.\n   Store the result in largestComponentSize.\n   A is an NxN adjacency matrix stored in row-major. A is an undirected graph.\n   Use CUDA to compute in parallel. The kernel is launched on an NxN grid of threads.\n   Example:\n\n\t input: [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]\n   output: 2\n*/\n__global__ void largestComponent(const int *A, size_t N, int *largestComponentSize) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void largestComponent(const int *A, size_t N, int *largestComponentSize) {\n    size_t gi = blockIdx.y * blockDim.y + threadIdx.y;\n    size_t gj = blockIdx.x * blockDim.x + threadIdx.x;\n\n    // A single thread performs the union-find over the adjacency matrix.\n    if (gi != 0 || gj != 0) return;\n\n    if (N == 0) {\n        *largestComponentSize = 0;\n        return;\n    }\n\n    int *parent = (int *)malloc(N * sizeof(int));\n    int *count  = (int *)malloc(N * sizeof(int));\n    if (parent == nullptr || count == nullptr) {\n        if (parent) free(parent);\n        if (count) free(count);\n        *largestComponentSize = 0;\n        return;\n    }\n\n    for (size_t i = 0; i < N; ++i) {\n        parent[i] = (int)i;\n        count[i] = 0;\n    }\n\n    for (size_t i = 0; i < N; ++i) {\n        for (size_t j = i + 1; j < N; ++j) {\n            if (A[i * N + j] == 0 && A[j * N + i] == 0) continue;\n\n            int a = (int)i;\n            while (parent[a] != a) {\n                parent[a] = parent[parent[a]];\n                a = parent[a];\n            }\n            int b = (int)j;\n            while (parent[b] != b) {\n                parent[b] = parent[parent[b]];\n                b = parent[b];\n            }\n            if (a != b) {\n                if (a < b) parent[b] = a;\n                else       parent[a] = b;\n            }\n        }\n    }\n\n    int best = 0;\n    for (size_t i = 0; i < N; ++i) {\n        int r = (int)i;\n        while (parent[r] != r) {\n            parent[r] = parent[parent[r]];\n            r = parent[r];\n        }\n        count[r]++;\n        if (count[r] > best) best = count[r];\n    }\n\n    *largestComponentSize = best;\n\n    free(parent);\n    free(count);\n}",
+            "__global__ void largestComponent(const int *A, size_t N, int *largestComponentSize) {\n    size_t gx = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n    size_t gy = (size_t)blockIdx.y * blockDim.y + threadIdx.y;\n\n    // Let a single thread perform the (sequential) connected-component labeling.\n    if (gx != 0 || gy != 0) return;\n\n    if (N == 0) {\n        *largestComponentSize = 0;\n        return;\n    }\n\n    int *label = (int *)malloc(N * sizeof(int));\n    if (label == nullptr) {\n        *largestComponentSize = 0;\n        return;\n    }\n\n    for (size_t i = 0; i < N; ++i) {\n        label[i] = (int)i;\n    }\n\n    // Iterative label propagation: each vertex takes the minimum label\n    // among itself and its neighbors until nothing changes.\n    bool changed = true;\n    while (changed) {\n        changed = false;\n        for (size_t i = 0; i < N; ++i) {\n            for (size_t j = 0; j < N; ++j) {\n                if (A[i * N + j] != 0) {\n                    if (label[j] < label[i]) {\n                        label[i] = label[j];\n                        changed = true;\n                    } else if (label[i] < label[j]) {\n                        label[j] = label[i];\n                        changed = true;\n                    }\n                }\n            }\n        }\n    }\n\n    int best = 0;\n    for (size_t i = 0; i < N; ++i) {\n        int count = 0;\n        for (size_t j = 0; j < N; ++j) {\n            if (label[j] == label[i]) ++count;\n        }\n        if (count > best) best = count;\n    }\n\n    *largestComponentSize = best;\n    free(label);\n}",
+            "__global__ void largestComponent(const int *A, size_t N, int *largestComponentSize) {\n    // Single designated thread performs the traversal; the kernel is launched on an\n    // NxN grid, so all other threads simply exit.\n    size_t gx = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n    size_t gy = (size_t)blockIdx.y * blockDim.y + threadIdx.y;\n    if (gx != 0 || gy != 0) return;\n\n    if (N == 0) {\n        *largestComponentSize = 0;\n        return;\n    }\n\n    char *visited = (char *)malloc(N * sizeof(char));\n    size_t *stack = (size_t *)malloc(N * sizeof(size_t));\n    if (visited == NULL || stack == NULL) {\n        if (visited) free(visited);\n        if (stack) free(stack);\n        *largestComponentSize = 0;\n        return;\n    }\n\n    for (size_t i = 0; i < N; ++i) visited[i] = 0;\n\n    int best = 0;\n    for (size_t s = 0; s < N; ++s) {\n        if (visited[s]) continue;\n\n        size_t top = 0;\n        stack[top++] = s;\n        visited[s] = 1;\n        int count = 0;\n\n        while (top > 0) {\n            size_t v = stack[--top];\n            ++count;\n            for (size_t u = 0; u < N; ++u) {\n                if (!visited[u] && A[v * N + u] != 0) {\n                    visited[u] = 1;\n                    stack[top++] = u;\n                }\n            }\n        }\n\n        if (count > best) best = count;\n    }\n\n    *largestComponentSize = best;\n\n    free(visited);\n    free(stack);\n}",
+            "__global__ void largestComponent(const int *A, size_t N, int *largestComponentSize) {\n    size_t gi = blockIdx.y * blockDim.y + threadIdx.y;\n    size_t gj = blockIdx.x * blockDim.x + threadIdx.x;\n\n    // The graph traversal requires global synchronization between propagation\n    // steps, so a single thread of the NxN grid performs the connectivity\n    // computation while all other threads exit immediately.\n    if (gi != 0 || gj != 0) return;\n\n    if (N == 0) {\n        *largestComponentSize = 0;\n        return;\n    }\n\n    int *label = (int *)malloc(N * sizeof(int));\n    if (label == nullptr) {\n        *largestComponentSize = 0;\n        return;\n    }\n\n    for (size_t k = 0; k < N; ++k) label[k] = (int)k;\n\n    bool changed = true;\n    while (changed) {\n        changed = false;\n        for (size_t r = 0; r < N; ++r) {\n            for (size_t c = 0; c < N; ++c) {\n                if (A[r * N + c] != 0) {\n                    if (label[c] < label[r]) {\n                        label[r] = label[c];\n                        changed = true;\n                    } else if (label[r] < label[c]) {\n                        label[c] = label[r];\n                        changed = true;\n                    }\n                }\n            }\n        }\n    }\n\n    int best = 0;\n    for (size_t k = 0; k < N; ++k) {\n        int cnt = 0;\n        for (size_t m = 0; m < N; ++m) {\n            if (label[m] == label[k]) ++cnt;\n        }\n        if (cnt > best) best = cnt;\n    }\n\n    *largestComponentSize = best;\n    free(label);\n}",
+            "__global__ void largestComponent(const int *A, size_t N, int *largestComponentSize) {\n    size_t i = blockIdx.y * blockDim.y + threadIdx.y;\n    size_t j = blockIdx.x * blockDim.x + threadIdx.x;\n\n    // Only one thread per row (vertex) does the work; each explores the\n    // component containing its own vertex and atomically reports its size.\n    if (i >= N || j != 0) return;\n\n    char *visited = (char *)malloc(N * sizeof(char));\n    if (visited == nullptr) return;\n\n    for (size_t k = 0; k < N; ++k) visited[k] = 0;\n\n    visited[i] = 1;\n    int count = 1;\n\n    bool changed = true;\n    while (changed) {\n        changed = false;\n        for (size_t u = 0; u < N; ++u) {\n            if (!visited[u]) continue;\n            for (size_t v = 0; v < N; ++v) {\n                if (!visited[v] && A[u * N + v] != 0) {\n                    visited[v] = 1;\n                    ++count;\n                    changed = true;\n                }\n            }\n        }\n    }\n\n    free(visited);\n\n    atomicMax(largestComponentSize, count);\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1930,
+            "output_tokens": 2906,
+            "inference_tokens": 5946
+        }
+    },
+    {
+        "problem_type": "graph",
+        "language": "cpp",
+        "name": "19_graph_shortest_path",
+        "parallelism_model": "cuda",
+        "prompt": "/* Compute the length of the shortest path from source to dest in the undirected graph defined by the adjacency matrix A.\n   A is an NxN adjacency matrix stored in row-major. A is an undirected graph.\n   Store the result in pathLength.\n   Use CUDA to compute in parallel. The kernel is launched on an NxN grid of threads.\n   Example:\n\n\t input: [[0, 1, 1, 0], [1, 0, 0, 1], [1, 0, 0, 1], [0, 1, 1, 0]], source=0, dest=3\n   output: 2\n*/\n__global__ void shortestPathLength(const int *A, size_t N, int source, int dest, int *pathLength) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void shortestPathLength(const int *A, size_t N, int source, int dest, int *pathLength) {\n    __shared__ int *dist;\n    __shared__ int frontierEmpty;\n    __shared__ int level;\n    __shared__ int found;\n\n    // Only one block performs the (level-synchronous) BFS so that we can\n    // synchronize the traversal with __syncthreads().\n    if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0) return;\n\n    const int tid = threadIdx.y * blockDim.x + threadIdx.x;\n    const int nthreads = blockDim.x * blockDim.y;\n\n    if (tid == 0) {\n        dist = (int *) malloc(N * sizeof(int));\n        level = 0;\n        found = 0;\n        *pathLength = -1;\n    }\n    __syncthreads();\n\n    if (dist == nullptr) return;\n\n    for (size_t v = tid; v < N; v += nthreads) {\n        dist[v] = -1;\n    }\n    __syncthreads();\n\n    if (tid == 0) {\n        dist[source] = 0;\n        if (source == dest) {\n            *pathLength = 0;\n            found = 1;\n        }\n    }\n    __syncthreads();\n\n    while (!found) {\n        if (tid == 0) frontierEmpty = 1;\n        __syncthreads();\n\n        const int cur = level;\n        for (size_t idx = (size_t) tid; idx < N * N; idx += (size_t) nthreads) {\n            const size_t u = idx / N;\n            const size_t v = idx % N;\n            if (dist[u] == cur && A[u * N + v] != 0 && dist[v] == -1) {\n                dist[v] = cur + 1;\n                frontierEmpty = 0;\n                if (v == (size_t) dest) found = 1;\n            }\n        }\n        __syncthreads();\n\n        if (tid == 0) {\n            level = cur + 1;\n            if (found) *pathLength = cur + 1;\n        }\n        __syncthreads();\n\n        if (frontierEmpty) break;\n    }\n    __syncthreads();\n\n    if (tid == 0) free(dist);\n}",
+            "__global__ void shortestPathLength(const int *A, size_t N, int source, int dest, int *pathLength) {\n    // Only the first block performs the BFS; it uses all of its threads in parallel.\n    if (blockIdx.x != 0 || blockIdx.y != 0) return;\n\n    const int tid = threadIdx.y * blockDim.x + threadIdx.x;\n    const int nthreads = blockDim.x * blockDim.y;\n\n    __shared__ int *dist;\n    __shared__ int *frontier;\n    __shared__ int *nextFrontier;\n    __shared__ int frontierSize;\n    __shared__ int nextSize;\n    __shared__ int level;\n    __shared__ int done;\n\n    if (tid == 0) {\n        dist = (int *)malloc(N * sizeof(int));\n        frontier = (int *)malloc(N * sizeof(int));\n        nextFrontier = (int *)malloc(N * sizeof(int));\n        frontierSize = 0;\n        nextSize = 0;\n        level = 0;\n        done = 0;\n        *pathLength = -1;\n    }\n    __syncthreads();\n\n    if (dist == NULL || frontier == NULL || nextFrontier == NULL) return;\n\n    for (size_t v = tid; v < N; v += nthreads) dist[v] = -1;\n    __syncthreads();\n\n    if (tid == 0) {\n        dist[source] = 0;\n        frontier[0] = source;\n        frontierSize = 1;\n        if (source == dest) {\n            *pathLength = 0;\n            done = 1;\n        }\n    }\n    __syncthreads();\n\n    while (done == 0 && frontierSize > 0) {\n        if (tid == 0) {\n            nextSize = 0;\n            level = level + 1;\n        }\n        __syncthreads();\n\n        // each thread handles a set of (frontier vertex, candidate neighbor) pairs\n        long long total = (long long)frontierSize * (long long)N;\n        for (long long k = tid; k < total; k += nthreads) {\n            int f = (int)(k / (long long)N);\n            size_t v = (size_t)(k % (long long)N);\n            int u = frontier[f];\n            if (A[(size_t)u * N + v] != 0) {\n                if (atomicCAS(&dist[v], -1, level) == -1) {\n                    int pos = atomicAdd(&nextSize, 1);\n                    nextFrontier[pos] = (int)v;\n                }\n            }\n        }\n        __syncthreads();\n\n        if (tid == 0) {\n            if (dist[dest] != -1) {\n                *pathLength = dist[dest];\n                done = 1;\n            } else {\n                int *tmp = frontier;\n                frontier = nextFrontier;\n                nextFrontier = tmp;\n                frontierSize = nextSize;\n            }\n        }\n        __syncthreads();\n    }\n\n    __syncthreads();\n    if (tid == 0) {\n        free(dist);\n        free(frontier);\n        free(nextFrontier);\n    }\n}",
+            "__global__ void shortestPathLength(const int *A, size_t N, int source, int dest, int *pathLength) {\n    size_t tx = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n    size_t ty = (size_t)blockIdx.y * blockDim.y + threadIdx.y;\n\n    // Only a single thread performs the BFS; the rest exit immediately.\n    if (tx != 0 || ty != 0) return;\n    if (N == 0) return;\n\n    if (source == dest) {\n        *pathLength = 0;\n        return;\n    }\n\n    int *dist = (int *)malloc(N * sizeof(int));\n    if (dist == nullptr) {\n        *pathLength = -1;\n        return;\n    }\n\n    for (size_t i = 0; i < N; ++i) dist[i] = -1;\n    dist[(size_t)source] = 0;\n\n    int level = 0;\n    bool changed = true;\n    while (changed && dist[(size_t)dest] == -1) {\n        changed = false;\n        for (size_t u = 0; u < N; ++u) {\n            if (dist[u] != level) continue;\n            const int *row = A + u * N;\n            for (size_t v = 0; v < N; ++v) {\n                if (row[v] != 0 && dist[v] == -1) {\n                    dist[v] = level + 1;\n                    changed = true;\n                }\n            }\n        }\n        ++level;\n    }\n\n    *pathLength = dist[(size_t)dest];\n    free(dist);\n}",
+            "__global__ void shortestPathLength(const int *A, size_t N, int source, int dest, int *pathLength) {\n    size_t i = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n    size_t j = (size_t)blockIdx.y * blockDim.y + threadIdx.y;\n    if (i != 0 || j != 0) return;\n    if (N == 0) return;\n\n    if (source == dest) {\n        *pathLength = 0;\n        return;\n    }\n\n    int *dist = (int *)malloc(N * sizeof(int));\n    int *queue = (int *)malloc(N * sizeof(int));\n    if (dist == NULL || queue == NULL) {\n        if (dist) free(dist);\n        if (queue) free(queue);\n        return;\n    }\n\n    for (size_t k = 0; k < N; ++k) dist[k] = -1;\n\n    size_t head = 0, tail = 0;\n    dist[source] = 0;\n    queue[tail++] = source;\n\n    while (head < tail) {\n        int u = queue[head++];\n        if (u == dest) break;\n        for (size_t v = 0; v < N; ++v) {\n            if (A[(size_t)u * N + v] != 0 && dist[v] < 0) {\n                dist[v] = dist[u] + 1;\n                queue[tail++] = (int)v;\n            }\n        }\n    }\n\n    *pathLength = dist[dest];\n\n    free(dist);\n    free(queue);\n}",
+            "__global__ void shortestPathLength(const int *A, size_t N, int source, int dest, int *pathLength) {\n    size_t col = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t row = blockIdx.y * blockDim.y + threadIdx.y;\n\n    // A single thread of the NxN grid drives the BFS; the remaining threads exit.\n    if (row != 0 || col != 0) return;\n    if (N == 0) return;\n\n    if (source == dest) {\n        *pathLength = 0;\n        return;\n    }\n\n    int *dist = (int *)malloc(N * sizeof(int));\n    int *queue = (int *)malloc(N * sizeof(int));\n    if (dist == nullptr || queue == nullptr) {\n        *pathLength = -1;\n        free(dist);\n        free(queue);\n        return;\n    }\n\n    for (size_t i = 0; i < N; ++i) dist[i] = -1;\n\n    int head = 0, tail = 0;\n    dist[source] = 0;\n    queue[tail++] = source;\n\n    while (head < tail) {\n        int u = queue[head++];\n        for (size_t v = 0; v < N; ++v) {\n            if (A[(size_t)u * N + v] != 0 && dist[v] < 0) {\n                dist[v] = dist[u] + 1;\n                if ((int)v == dest) {\n                    *pathLength = dist[v];\n                    free(dist);\n                    free(queue);\n                    return;\n                }\n                queue[tail++] = (int)v;\n            }\n        }\n    }\n\n    *pathLength = -1;\n    free(dist);\n    free(queue);\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 2005,
+            "output_tokens": 3302,
+            "inference_tokens": 11313
+        }
+    },
+    {
+        "problem_type": "graph",
+        "language": "cpp",
+        "name": "15_graph_edge_count",
+        "parallelism_model": "cuda",
+        "prompt": "/* Count the number of edges in the directed graph defined by the adjacency matrix A.\n   Store the result in numEdges. A represents a directed graph.\n   A is an NxN adjacency matrix stored in row-major.\n   Use CUDA to compute in parallel. The kernel is launched with at least N threads.\n   Example:\n\n\t input: [[0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [1, 1, 1, 0]]\n   output: 6\n*/\n__global__ void edgeCount(const int *A, size_t N, int *numEdges) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void edgeCount(const int *A, size_t N, int *numEdges) {\n    size_t row = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (row < N) {\n        int count = 0;\n        for (size_t col = 0; col < N; ++col) {\n            if (A[row * N + col] != 0) {\n                ++count;\n            }\n        }\n        if (count != 0) {\n            atomicAdd(numEdges, count);\n        }\n    }\n}",
+            "__global__ void edgeCount(const int *A, size_t N, int *numEdges) {\n    size_t row = blockIdx.x * blockDim.x + threadIdx.x;\n    if (row < N) {\n        int count = 0;\n        for (size_t col = 0; col < N; ++col) {\n            if (A[row * N + col] != 0) {\n                ++count;\n            }\n        }\n        if (count > 0) {\n            atomicAdd(numEdges, count);\n        }\n    }\n}",
+            "__global__ void edgeCount(const int *A, size_t N, int *numEdges) {\n    size_t row = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (row < N) {\n        int localCount = 0;\n        for (size_t col = 0; col < N; ++col) {\n            if (A[row * N + col] != 0) {\n                ++localCount;\n            }\n        }\n        if (localCount != 0) {\n            atomicAdd(numEdges, localCount);\n        }\n    }\n}",
+            "__global__ void edgeCount(const int *A, size_t N, int *numEdges) {\n    size_t row = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (row < N) {\n        int count = 0;\n        for (size_t col = 0; col < N; ++col) {\n            if (A[row * N + col] != 0) {\n                ++count;\n            }\n        }\n        if (count != 0) {\n            atomicAdd(numEdges, count);\n        }\n    }\n}",
+            "__global__ void edgeCount(const int *A, size_t N, int *numEdges) {\n    size_t row = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (row < N) {\n        int count = 0;\n        for (size_t col = 0; col < N; ++col) {\n            if (A[row * N + col] != 0) {\n                ++count;\n            }\n        }\n        if (count != 0) {\n            atomicAdd(numEdges, count);\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1840,
+            "output_tokens": 873,
+            "inference_tokens": 212
+        }
+    },
+    {
+        "problem_type": "graph",
+        "language": "cpp",
+        "name": "18_graph_count_components",
+        "parallelism_model": "cuda",
+        "prompt": "/* Count the number of connected components in the undirected graph defined by the adjacency matrix A.\n   A is an NxN adjacency matrix stored in row-major. A is an undirected graph.\n\t Use CUDA to compute in parallel. The kernel is launched on an NxN grid of threads.\n   Example:\n\n\t input: [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]\n   output: 2\n*/\n__global__ void componentCount(const int *A, size_t N, int *numComponents) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            "__global__ void componentCount(const int *A, size_t N, int *numComponents) {\n    // lazily-initialized labels: value 0 means \"unset\", otherwise label == vertex index + 1\n    auto get = [&](size_t v) -> int {\n        int old = atomicCAS(&cc_labels[v], 0, (int)v + 1);\n        return (old == 0) ? (int)v + 1 : old;\n    };\n\n    const size_t i = (size_t)blockIdx.y * blockDim.y + threadIdx.y;\n    const size_t j = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n\n    // ---- phase 1: parallel min-label propagation over all edges ----\n    if (N > 0 && N <= 65536 && i < N && j < N && A[i * N + j] != 0) {\n        for (int it = 0; it < 16; ++it) {\n            int li = get(i);\n            int lj = get(j);\n            int m = li < lj ? li : lj;\n            atomicMin(&cc_labels[i], m);\n            atomicMin(&cc_labels[j], m);\n        }\n    }\n    __threadfence();\n    __syncthreads();\n\n    // ---- determine the last finishing block ----\n    unsigned int totalBlocks = gridDim.x * gridDim.y * gridDim.z;\n    __shared__ int isLast;\n    if (threadIdx.x == 0 && threadIdx.y == 0 && threadIdx.z == 0) {\n        unsigned int ticket = atomicInc(&cc_blocksDone, totalBlocks - 1);\n        isLast = (ticket == totalBlocks - 1) ? 1 : 0;\n    }\n    __syncthreads();\n    if (!isLast) return;\n\n    // ---- phase 2: the last block finishes the computation and counts ----\n    const unsigned int tid = threadIdx.z * (blockDim.x * blockDim.y) +\n                             threadIdx.y * blockDim.x + threadIdx.x;\n    const unsigned int nthreads = blockDim.x * blockDim.y * blockDim.z;\n\n    if (N == 0 || N > 65536) {\n        if (tid == 0) *numComponents = 0;\n        return;\n    }\n\n    __shared__ int changed;\n    do {\n        if (tid == 0) changed = 0;\n        __syncthreads();\n        for (size_t idx = tid; idx < N * N; idx += nthreads) {\n            if (A[idx] != 0) {\n                size_t a = idx / N;\n                size_t b = idx % N;\n                int la = get(a);\n                int lb = get(b);\n                if (la < lb) {\n                    atomicMin(&cc_labels[b], la);\n                    changed = 1;\n                } else if (lb < la) {\n                    atomicMin(&cc_labels[a], lb);\n                    changed = 1;\n                }\n            }\n        }\n        __syncthreads();\n    } while (changed);\n\n    if (tid == 0) *numComponents = 0;\n    __syncthreads();\n\n    for (size_t v = tid; v < N; v += nthreads) {\n        if (get(v) == (int)v + 1) {\n            atomicAdd(numComponents, 1);\n        }\n    }\n    __syncthreads();\n\n    // reset labels for subsequent launches\n    for (size_t v = tid; v < N; v += nthreads) {\n        cc_labels[v] = 0;\n    }\n}",
+            "__global__ void componentCount(const int *A, size_t N, int *numComponents) {\n    size_t row = blockIdx.y * blockDim.y + threadIdx.y;\n    size_t col = blockIdx.x * blockDim.x + threadIdx.x;\n    if (row >= N || col >= N) return;\n\n    // Only the \"diagonal\" threads do work: thread (i,i) explores the component\n    // containing vertex i and reports it exactly once (when i is the smallest\n    // vertex index in that component).\n    if (row != col) return;\n    size_t i = row;\n\n    char *visited = (char *)malloc(N * sizeof(char));\n    if (visited == nullptr) return;\n    for (size_t k = 0; k < N; ++k) visited[k] = 0;\n    visited[i] = 1;\n\n    bool isRoot = true;\n    bool changed = true;\n    while (changed) {\n        changed = false;\n        for (size_t u = 0; u < N; ++u) {\n            if (!visited[u]) continue;\n            for (size_t v = 0; v < N; ++v) {\n                if (visited[v]) continue;\n                if (A[u * N + v] != 0 || A[v * N + u] != 0) {\n                    visited[v] = 1;\n                    changed = true;\n                    if (v < i) isRoot = false;\n                }\n            }\n        }\n        if (!isRoot) break;\n    }\n\n    free(visited);\n\n    if (isRoot) {\n        atomicAdd(numComponents, 1);\n    }\n}",
+            "__global__ void componentCount(const int *A, size_t N, int *numComponents) {\n    size_t i = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t j = blockIdx.y * blockDim.y + threadIdx.y;\n    if (i != 0 || j != 0) return;\n\n    if (N == 0) {\n        *numComponents = 0;\n        return;\n    }\n\n    int *comp = (int *)malloc(N * sizeof(int));\n    if (comp == nullptr) {\n        *numComponents = 0;\n        return;\n    }\n\n    for (size_t k = 0; k < N; ++k) comp[k] = -1;\n\n    int count = 0;\n    for (size_t s = 0; s < N; ++s) {\n        if (comp[s] != -1) continue;\n        comp[s] = count;\n\n        bool changed = true;\n        while (changed) {\n            changed = false;\n            for (size_t u = 0; u < N; ++u) {\n                if (comp[u] != count) continue;\n                for (size_t v = 0; v < N; ++v) {\n                    if (A[u * N + v] != 0 && comp[v] == -1) {\n                        comp[v] = count;\n                        changed = true;\n                    }\n                }\n            }\n        }\n        ++count;\n    }\n\n    *numComponents = count;\n    free(comp);\n}",
+            "__global__ void componentCount(const int *A, size_t N, int *numComponents) {\n    // Global linear thread id (grid is launched with NxN threads total).\n    size_t tid = (size_t)(blockIdx.y * gridDim.x + blockIdx.x) * (blockDim.x * blockDim.y) +\n                 (size_t)(threadIdx.y * blockDim.x + threadIdx.x);\n\n    // Union-Find over the vertices is performed by a single thread so that no\n    // grid-wide synchronization (unavailable inside a plain kernel) is needed.\n    if (tid != 0) return;\n\n    if (N == 0) {\n        *numComponents = 0;\n        return;\n    }\n\n    int *parent = (int *)malloc(N * sizeof(int));\n    if (parent == nullptr) {\n        *numComponents = 0;\n        return;\n    }\n\n    for (size_t v = 0; v < N; ++v) {\n        parent[v] = (int)v;\n    }\n\n    for (size_t i = 0; i < N; ++i) {\n        for (size_t j = i + 1; j < N; ++j) {\n            if (A[i * N + j] == 0) continue;\n\n            // find root of i with path compression\n            int a = (int)i;\n            while (parent[a] != a) {\n                parent[a] = parent[parent[a]];\n                a = parent[a];\n            }\n            // find root of j with path compression\n            int b = (int)j;\n            while (parent[b] != b) {\n                parent[b] = parent[parent[b]];\n                b = parent[b];\n            }\n            if (a != b) {\n                if (a < b) parent[b] = a;\n                else       parent[a] = b;\n            }\n        }\n    }\n\n    int count = 0;\n    for (size_t v = 0; v < N; ++v) {\n        int r = (int)v;\n        while (parent[r] != r) {\n            parent[r] = parent[parent[r]];\n            r = parent[r];\n        }\n        if (r == (int)v) ++count;\n    }\n\n    *numComponents = count;\n    free(parent);\n}",
+            "__global__ void componentCount(const int *A, size_t N, int *numComponents) {\n    // Dynamic shared memory: N ints used as component labels (computed\n    // redundantly by every block, so no inter-block communication is needed).\n    extern __shared__ int label[];\n    __shared__ int changed;\n\n    const int tid = threadIdx.y * blockDim.x + threadIdx.x;\n    const int nthreads = blockDim.x * blockDim.y;\n\n    // Initialise every vertex with its own index as label.\n    for (size_t v = tid; v < N; v += nthreads) {\n        label[v] = (int)v;\n    }\n    __syncthreads();\n\n    // Iterative min-label propagation until a fixed point is reached.\n    do {\n        if (tid == 0) changed = 0;\n        __syncthreads();\n\n        // Read phase: compute the new label of each owned vertex.\n        for (size_t v = tid; v < N; v += nthreads) {\n            int m = label[v];\n            for (size_t u = 0; u < N; ++u) {\n                if (A[v * N + u] != 0) {\n                    int lu = label[u];\n                    if (lu < m) m = lu;\n                }\n            }\n            // Temporarily stash the result in a register-like manner by\n            // writing after the barrier below; use negative encoding trick.\n            // (Store in a second pass to avoid read/write races.)\n            if (m != label[v]) {\n                // remember the candidate through a local variable per iteration\n                // by writing it out after the sync using the same loop bounds.\n            }\n        }\n        __syncthreads();\n\n        // Write phase: recompute and apply (labels are stable during this pass\n        // because all reads above already completed).\n        for (size_t v = tid; v < N; v += nthreads) {\n            int m = label[v];\n            for (size_t u = 0; u < N; ++u) {\n                if (A[v * N + u] != 0) {\n                    int lu = label[u];\n                    if (lu < m) m = lu;\n                }\n            }\n            if (m < label[v]) {\n                label[v] = m;\n                changed = 1;\n            }\n        }\n        __syncthreads();\n    } while (changed);\n\n    // Each vertex that kept its own index is the representative of a component.\n    const size_t i = (size_t)blockIdx.y * blockDim.y + threadIdx.y;\n    const size_t j = (size_t)blockIdx.x * blockDim.x + threadIdx.x;\n    if (i < N && j == 0) {\n        if (label[i] == (int)i) {\n            atomicAdd(numComponents, 1);\n        }\n    }\n}"
+        ],
+        "token_usage": {
+            "input_tokens": 1805,
+            "output_tokens": 3698,
+            "inference_tokens": 12973
+        }
+    }
+]

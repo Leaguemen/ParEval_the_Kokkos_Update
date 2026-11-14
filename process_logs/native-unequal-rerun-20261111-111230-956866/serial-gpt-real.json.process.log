@@ -1,0 +1,96 @@
+=== 2026-11-11 13:15:09.054634074 === Waiting for drivers/run-all.py to start...
+=== 2026-11-11 13:15:09.055284381 === Detected drivers/run-all.py, starting logging.
+=== 2026-11-11 13:15:09.055341190 ===
+    PID    PPID USER     %CPU %MEM CMD
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+     30       2 root      0.0  0.0 [kworker/2:0H-events_highpri]
+     31       2 root      0.0  0.0 [cpuhp/3]
+=== 2026-11-11 13:16:09.085426945 ===
+    PID    PPID USER     %CPU %MEM CMD
+1360180 1359789 sean      130  0.2 /tmp/tmpdpbtb_oc/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+1359789 1358907 sean      0.2  0.0 /home/sean/ParEval_the_Kokkos_Update/.venv/bin/python3 -u /home/sean/ParEval_the_Kokkos_Update/drivers/run-all.py --input_json /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/native-unequal-rerun-20261111-111230-956866/_work/inputs/serial-gpt-real.json --output /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/native-unequal-rerun-20261111-111230-956866/_work/results/serial-gpt-real.json --driver-root /home/sean/ParEval_the_Kokkos_Update/drivers --build-configs /home/sean/ParEval_the_Kokkos_Update/configs/build_configs/build_configs.json --launch-configs /home/sean/ParEval_the_Kokkos_Update/configs/launch_configs/launch_config_rerun.json --problem-sizes /home/sean/ParEval_the_Kokkos_Update/configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log DEBUG --log-build-errors --log-runs --hide-progress --yes-to-all
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+=== 2026-11-11 13:17:09.114488147 ===
+    PID    PPID USER     %CPU %MEM CMD
+1360487 1359789 sean     79.0  0.2 /tmp/tmpwud2u5ku/a.out
+   1997       1 root      0.6  0.0 /usr/bin/nv-hostengine -n --service-account nvidia-dcgm
+   1962       1 systemd+  0.1  0.0 /lib/systemd/systemd-oomd
+1355099 1355095 sean      0.1  0.2 /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/sean/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --agent-host-bridge-port=38795 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-ffe6cca0-78e8-4626-8252-92b407228324
+1359789 1358907 sean      0.1  0.0 /home/sean/ParEval_the_Kokkos_Update/.venv/bin/python3 -u /home/sean/ParEval_the_Kokkos_Update/drivers/run-all.py --input_json /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/native-unequal-rerun-20261111-111230-956866/_work/inputs/serial-gpt-real.json --output /home/sean/ParEval_the_Kokkos_Update/results_after_running/as_json/native-unequal-rerun-20261111-111230-956866/_work/results/serial-gpt-real.json --driver-root /home/sean/ParEval_the_Kokkos_Update/drivers --build-configs /home/sean/ParEval_the_Kokkos_Update/configs/build_configs/build_configs.json --launch-configs /home/sean/ParEval_the_Kokkos_Update/configs/launch_configs/launch_config_rerun.json --problem-sizes /home/sean/ParEval_the_Kokkos_Update/configs/problem_sizes/problem_sizes.json --include-models serial --build-timeout 100 --run-timeout 300 --log DEBUG --log-build-errors --log-runs --hide-progress --yes-to-all
+      1       0 root      0.0  0.0 /sbin/init
+      2       0 root      0.0  0.0 [kthreadd]
+      3       2 root      0.0  0.0 [rcu_gp]
+      4       2 root      0.0  0.0 [rcu_par_gp]
+      5       2 root      0.0  0.0 [slub_flushwq]
+      6       2 root      0.0  0.0 [netns]
+      8       2 root      0.0  0.0 [kworker/0:0H-events_highpri]
+     10       2 root      0.0  0.0 [mm_percpu_wq]
+     11       2 root      0.0  0.0 [rcu_tasks_rude_]
+     12       2 root      0.0  0.0 [rcu_tasks_trace]
+     13       2 root      0.0  0.0 [ksoftirqd/0]
+     14       2 root      0.0  0.0 [rcu_sched]
+     15       2 root      0.0  0.0 [migration/0]
+     16       2 root      0.0  0.0 [idle_inject/0]
+     18       2 root      0.0  0.0 [cpuhp/0]
+     19       2 root      0.0  0.0 [cpuhp/1]
+     20       2 root      0.0  0.0 [idle_inject/1]
+     21       2 root      0.0  0.0 [migration/1]
+     22       2 root      0.0  0.0 [ksoftirqd/1]
+     24       2 root      0.0  0.0 [kworker/1:0H-events_highpri]
+     25       2 root      0.0  0.0 [cpuhp/2]
+     26       2 root      0.0  0.0 [idle_inject/2]
+     27       2 root      0.0  0.0 [migration/2]
+     28       2 root      0.0  0.0 [ksoftirqd/2]
+=== 2026-11-11 13:17:46.916622284 === drivers/run-all.py finished, exiting.
