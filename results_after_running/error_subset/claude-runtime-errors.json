@@ -1,0 +1,162 @@
+[
+  {
+    "problem_type": "dense_la",
+    "language": "cpp",
+    "name": "00_dense_la_lu_decomp",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Factorize the matrix A into A=LU where L is a lower triangular matrix and U is an upper triangular matrix.\n   Store the results for L and U into the original matrix A. \n   A is an NxN matrix.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n\n   input: [[4, 3], [6, 3]]\n   output: [[4, 3], [1.5, -1.5]]\n*/\nvoid luFactorize(Kokkos::View<double**> &A, size_t N) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 16384,
+    "runtime_errors": [
+      {
+        "backend": "CUDA",
+        "output_index": 0,
+        "output": {
+          "generated_output": "void luFactorize(Kokkos::View<double**> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        const double pivot = A(k, k);\n\n        Kokkos::parallel_for(\"lu_update\", Kokkos::RangePolicy<>(k + 1, N),\n            KOKKOS_LAMBDA(const size_t i) {\n                A(i, k) /= pivot;\n                const double factor = A(i, k);\n                for (size_t j = k + 1; j < N; ++j) {\n                    A(i, j) -= factor * A(k, j);\n                }\n            });\n        Kokkos::fence();\n    }\n}",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "device_id": 0
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/bin/nvcc_wrapper - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: CUDA\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/lib/cmake/Kokkos\n-- Found CUDAToolkit: /usr/local/cuda-13.0/include (found version \"13.0.88\") \n-- Looking for pthread.h\n-- Looking for pthread.h - found\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Kokkos model driver: cpp/models/kokkos-cuda-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpilz9ec9l\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/00_dense_la_lu_decomp/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-cuda-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "KokkosDefaultExecutionSpace: Cuda\n  Kokkos Version: 5.0.0\nCompiler:\n  KOKKOS_COMPILER_GNU: 1140\n  KOKKOS_COMPILER_NVCC: 1300\nArchitecture:\n  CPU architecture: none\n  Default Device: Cuda\n  GPU architecture: AMPERE86\n  platform: 64bit\nAtomics:\n  desul atomics version: 79f928075837ffb5d302aae188e0ec7b7a79ae94\nView:\n  mdspan: enabled\n  mdspan version: 537053f83150f1b6f7528c1d961866d8628abc2e\nVectorization:\n  KOKKOS_ENABLE_PRAGMA_IVDEP: no\n  KOKKOS_ENABLE_PRAGMA_LOOPCOUNT: no\n  KOKKOS_ENABLE_PRAGMA_UNROLL: no\n  KOKKOS_ENABLE_PRAGMA_VECTOR: no\nMemory:\nOptions:\n  KOKKOS_ENABLE_ASM: yes\n  KOKKOS_ENABLE_CXX20: yes\n  KOKKOS_ENABLE_CXX23: no\n  KOKKOS_ENABLE_CXX26: no\n  KOKKOS_ENABLE_DEBUG_BOUNDS_CHECK: no\n  KOKKOS_ENABLE_HWLOC: no\n  KOKKOS_ENABLE_LIBDL: yes\nHost Parallel Execution Space:\n  KOKKOS_ENABLE_OPENMP: yes\n\nOpenMP Runtime Configuration:\nKokkos::OpenMP thread_pool_topology[ 1 x 32 x 1 ]\nDevice Execution Space:\n  KOKKOS_ENABLE_CUDA: yes\nCuda Options:\n  KOKKOS_ENABLE_CUDA_RELOCATABLE_DEVICE_CODE: no\n  KOKKOS_ENABLE_CUDA_UVM: no\n  KOKKOS_ENABLE_IMPL_CUDA_MALLOC_ASYNC: no\n\nCuda Runtime Configuration:\nmacro  KOKKOS_ENABLE_CUDA      : defined\nmacro  CUDA_VERSION          : 13000 = version 13.0\nKokkos::Cuda[ 0 ] NVIDIA RTX A6000 : Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 1 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 2 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 3 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\n",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"A\")\nBacktrace:\n[0x556e8de8d5f9] \n[0x556e8de644b0] \n[0x556e8de601da] \n[0x556e8de56b33] \n[0x556e8de58e24] \n[0x556e8de53ee5] \n[0x14a5589d4d90] \n[0x14a5589d4e40] __libc_start_main\n[0x556e8de55ca5] \n",
+          "tle": false
+        }
+      },
+      {
+        "backend": "CUDA",
+        "output_index": 1,
+        "output": {
+          "generated_output": "void luFactorize(Kokkos::View<double**> &A, size_t N) {\n  for (size_t k = 0; k < N; ++k) {\n    const double pivot = A(k, k);\n\n    Kokkos::parallel_for(\"lu_update\", Kokkos::RangePolicy<>(k + 1, N),\n      KOKKOS_LAMBDA(const size_t i) {\n        A(i, k) /= pivot;\n        const double factor = A(i, k);\n        for (size_t j = k + 1; j < N; ++j) {\n          A(i, j) -= factor * A(k, j);\n        }\n      });\n    Kokkos::fence();\n  }\n}",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "device_id": 0
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/bin/nvcc_wrapper - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: CUDA\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/lib/cmake/Kokkos\n-- Found CUDAToolkit: /usr/local/cuda-13.0/include (found version \"13.0.88\") \n-- Looking for pthread.h\n-- Looking for pthread.h - found\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Kokkos model driver: cpp/models/kokkos-cuda-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpxpes47g3\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/00_dense_la_lu_decomp/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-cuda-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "KokkosDefaultExecutionSpace: Cuda\n  Kokkos Version: 5.0.0\nCompiler:\n  KOKKOS_COMPILER_GNU: 1140\n  KOKKOS_COMPILER_NVCC: 1300\nArchitecture:\n  CPU architecture: none\n  Default Device: Cuda\n  GPU architecture: AMPERE86\n  platform: 64bit\nAtomics:\n  desul atomics version: 79f928075837ffb5d302aae188e0ec7b7a79ae94\nView:\n  mdspan: enabled\n  mdspan version: 537053f83150f1b6f7528c1d961866d8628abc2e\nVectorization:\n  KOKKOS_ENABLE_PRAGMA_IVDEP: no\n  KOKKOS_ENABLE_PRAGMA_LOOPCOUNT: no\n  KOKKOS_ENABLE_PRAGMA_UNROLL: no\n  KOKKOS_ENABLE_PRAGMA_VECTOR: no\nMemory:\nOptions:\n  KOKKOS_ENABLE_ASM: yes\n  KOKKOS_ENABLE_CXX20: yes\n  KOKKOS_ENABLE_CXX23: no\n  KOKKOS_ENABLE_CXX26: no\n  KOKKOS_ENABLE_DEBUG_BOUNDS_CHECK: no\n  KOKKOS_ENABLE_HWLOC: no\n  KOKKOS_ENABLE_LIBDL: yes\nHost Parallel Execution Space:\n  KOKKOS_ENABLE_OPENMP: yes\n\nOpenMP Runtime Configuration:\nKokkos::OpenMP thread_pool_topology[ 1 x 32 x 1 ]\nDevice Execution Space:\n  KOKKOS_ENABLE_CUDA: yes\nCuda Options:\n  KOKKOS_ENABLE_CUDA_RELOCATABLE_DEVICE_CODE: no\n  KOKKOS_ENABLE_CUDA_UVM: no\n  KOKKOS_ENABLE_IMPL_CUDA_MALLOC_ASYNC: no\n\nCuda Runtime Configuration:\nmacro  KOKKOS_ENABLE_CUDA      : defined\nmacro  CUDA_VERSION          : 13000 = version 13.0\nKokkos::Cuda[ 0 ] NVIDIA RTX A6000 : Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 1 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 2 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 3 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\n",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"A\")\nBacktrace:\n[0x55a0a3bb95f9] \n[0x55a0a3b904b0] \n[0x55a0a3b8c1da] \n[0x55a0a3b82b33] \n[0x55a0a3b84e24] \n[0x55a0a3b7fee5] \n[0x1471025d4d90] \n[0x1471025d4e40] __libc_start_main\n[0x55a0a3b81ca5] \n",
+          "tle": false
+        }
+      },
+      {
+        "backend": "CUDA",
+        "output_index": 2,
+        "output": {
+          "generated_output": "void luFactorize(Kokkos::View<double**> &A, size_t N) {\n  for (size_t k = 0; k < N; ++k) {\n    const double pivot = A(k, k);\n\n    Kokkos::parallel_for(\"lu_row_update\", Kokkos::RangePolicy<>(k + 1, N),\n      KOKKOS_LAMBDA(const size_t i) {\n        A(i, k) /= pivot;\n        const double factor = A(i, k);\n        for (size_t j = k + 1; j < N; ++j) {\n          A(i, j) -= factor * A(k, j);\n        }\n      });\n    Kokkos::fence();\n  }\n}",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "device_id": 0
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/bin/nvcc_wrapper - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: CUDA\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/lib/cmake/Kokkos\n-- Found CUDAToolkit: /usr/local/cuda-13.0/include (found version \"13.0.88\") \n-- Looking for pthread.h\n-- Looking for pthread.h - found\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Kokkos model driver: cpp/models/kokkos-cuda-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpayf1j1mt\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/00_dense_la_lu_decomp/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-cuda-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "KokkosDefaultExecutionSpace: Cuda\n  Kokkos Version: 5.0.0\nCompiler:\n  KOKKOS_COMPILER_GNU: 1140\n  KOKKOS_COMPILER_NVCC: 1300\nArchitecture:\n  CPU architecture: none\n  Default Device: Cuda\n  GPU architecture: AMPERE86\n  platform: 64bit\nAtomics:\n  desul atomics version: 79f928075837ffb5d302aae188e0ec7b7a79ae94\nView:\n  mdspan: enabled\n  mdspan version: 537053f83150f1b6f7528c1d961866d8628abc2e\nVectorization:\n  KOKKOS_ENABLE_PRAGMA_IVDEP: no\n  KOKKOS_ENABLE_PRAGMA_LOOPCOUNT: no\n  KOKKOS_ENABLE_PRAGMA_UNROLL: no\n  KOKKOS_ENABLE_PRAGMA_VECTOR: no\nMemory:\nOptions:\n  KOKKOS_ENABLE_ASM: yes\n  KOKKOS_ENABLE_CXX20: yes\n  KOKKOS_ENABLE_CXX23: no\n  KOKKOS_ENABLE_CXX26: no\n  KOKKOS_ENABLE_DEBUG_BOUNDS_CHECK: no\n  KOKKOS_ENABLE_HWLOC: no\n  KOKKOS_ENABLE_LIBDL: yes\nHost Parallel Execution Space:\n  KOKKOS_ENABLE_OPENMP: yes\n\nOpenMP Runtime Configuration:\nKokkos::OpenMP thread_pool_topology[ 1 x 32 x 1 ]\nDevice Execution Space:\n  KOKKOS_ENABLE_CUDA: yes\nCuda Options:\n  KOKKOS_ENABLE_CUDA_RELOCATABLE_DEVICE_CODE: no\n  KOKKOS_ENABLE_CUDA_UVM: no\n  KOKKOS_ENABLE_IMPL_CUDA_MALLOC_ASYNC: no\n\nCuda Runtime Configuration:\nmacro  KOKKOS_ENABLE_CUDA      : defined\nmacro  CUDA_VERSION          : 13000 = version 13.0\nKokkos::Cuda[ 0 ] NVIDIA RTX A6000 : Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 1 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 2 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 3 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\n",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"A\")\nBacktrace:\n[0x555e1a3235f9] \n[0x555e1a2fa4b0] \n[0x555e1a2f61da] \n[0x555e1a2ecb33] \n[0x555e1a2eee24] \n[0x555e1a2e9ee5] \n[0x151bb3dd4d90] \n[0x151bb3dd4e40] __libc_start_main\n[0x555e1a2ebca5] \n",
+          "tle": false
+        }
+      },
+      {
+        "backend": "CUDA",
+        "output_index": 3,
+        "output": {
+          "generated_output": "void luFactorize(Kokkos::View<double**> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        const double pivot = A(k, k);\n\n        Kokkos::parallel_for(\"lu_update\", Kokkos::RangePolicy<>(k + 1, N),\n            KOKKOS_LAMBDA(const size_t i) {\n                A(i, k) /= pivot;\n                const double factor = A(i, k);\n                for (size_t j = k + 1; j < N; ++j) {\n                    A(i, j) -= factor * A(k, j);\n                }\n            });\n        Kokkos::fence();\n    }\n}",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "device_id": 0
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/bin/nvcc_wrapper - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: CUDA\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/lib/cmake/Kokkos\n-- Found CUDAToolkit: /usr/local/cuda-13.0/include (found version \"13.0.88\") \n-- Looking for pthread.h\n-- Looking for pthread.h - found\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Kokkos model driver: cpp/models/kokkos-cuda-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmps0momgt8\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/00_dense_la_lu_decomp/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-cuda-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "KokkosDefaultExecutionSpace: Cuda\n  Kokkos Version: 5.0.0\nCompiler:\n  KOKKOS_COMPILER_GNU: 1140\n  KOKKOS_COMPILER_NVCC: 1300\nArchitecture:\n  CPU architecture: none\n  Default Device: Cuda\n  GPU architecture: AMPERE86\n  platform: 64bit\nAtomics:\n  desul atomics version: 79f928075837ffb5d302aae188e0ec7b7a79ae94\nView:\n  mdspan: enabled\n  mdspan version: 537053f83150f1b6f7528c1d961866d8628abc2e\nVectorization:\n  KOKKOS_ENABLE_PRAGMA_IVDEP: no\n  KOKKOS_ENABLE_PRAGMA_LOOPCOUNT: no\n  KOKKOS_ENABLE_PRAGMA_UNROLL: no\n  KOKKOS_ENABLE_PRAGMA_VECTOR: no\nMemory:\nOptions:\n  KOKKOS_ENABLE_ASM: yes\n  KOKKOS_ENABLE_CXX20: yes\n  KOKKOS_ENABLE_CXX23: no\n  KOKKOS_ENABLE_CXX26: no\n  KOKKOS_ENABLE_DEBUG_BOUNDS_CHECK: no\n  KOKKOS_ENABLE_HWLOC: no\n  KOKKOS_ENABLE_LIBDL: yes\nHost Parallel Execution Space:\n  KOKKOS_ENABLE_OPENMP: yes\n\nOpenMP Runtime Configuration:\nKokkos::OpenMP thread_pool_topology[ 1 x 32 x 1 ]\nDevice Execution Space:\n  KOKKOS_ENABLE_CUDA: yes\nCuda Options:\n  KOKKOS_ENABLE_CUDA_RELOCATABLE_DEVICE_CODE: no\n  KOKKOS_ENABLE_CUDA_UVM: no\n  KOKKOS_ENABLE_IMPL_CUDA_MALLOC_ASYNC: no\n\nCuda Runtime Configuration:\nmacro  KOKKOS_ENABLE_CUDA      : defined\nmacro  CUDA_VERSION          : 13000 = version 13.0\nKokkos::Cuda[ 0 ] NVIDIA RTX A6000 : Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 1 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 2 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 3 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\n",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"A\")\nBacktrace:\n[0x560366d7f5f9] \n[0x560366d564b0] \n[0x560366d521da] \n[0x560366d48b33] \n[0x560366d4ae24] \n[0x560366d45ee5] \n[0x151eed3d4d90] \n[0x151eed3d4e40] __libc_start_main\n[0x560366d47ca5] \n",
+          "tle": false
+        }
+      },
+      {
+        "backend": "CUDA",
+        "output_index": 4,
+        "output": {
+          "generated_output": "void luFactorize(Kokkos::View<double**> &A, size_t N) {\n    for (size_t k = 0; k < N; ++k) {\n        const double pivot = A(k, k);\n\n        Kokkos::parallel_for(\"lu_row_update\", Kokkos::RangePolicy<>(k + 1, N),\n            KOKKOS_LAMBDA(const size_t i) {\n                A(i, k) /= pivot;\n                const double factor = A(i, k);\n                for (size_t j = k + 1; j < N; ++j) {\n                    A(i, j) -= factor * A(k, j);\n                }\n            });\n        Kokkos::fence();\n    }\n}",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "device_id": 0
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/bin/nvcc_wrapper - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: CUDA\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/lib/cmake/Kokkos\n-- Found CUDAToolkit: /usr/local/cuda-13.0/include (found version \"13.0.88\") \n-- Looking for pthread.h\n-- Looking for pthread.h - found\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Kokkos model driver: cpp/models/kokkos-cuda-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp7mas6vnc\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/00_dense_la_lu_decomp/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-cuda-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "KokkosDefaultExecutionSpace: Cuda\n  Kokkos Version: 5.0.0\nCompiler:\n  KOKKOS_COMPILER_GNU: 1140\n  KOKKOS_COMPILER_NVCC: 1300\nArchitecture:\n  CPU architecture: none\n  Default Device: Cuda\n  GPU architecture: AMPERE86\n  platform: 64bit\nAtomics:\n  desul atomics version: 79f928075837ffb5d302aae188e0ec7b7a79ae94\nView:\n  mdspan: enabled\n  mdspan version: 537053f83150f1b6f7528c1d961866d8628abc2e\nVectorization:\n  KOKKOS_ENABLE_PRAGMA_IVDEP: no\n  KOKKOS_ENABLE_PRAGMA_LOOPCOUNT: no\n  KOKKOS_ENABLE_PRAGMA_UNROLL: no\n  KOKKOS_ENABLE_PRAGMA_VECTOR: no\nMemory:\nOptions:\n  KOKKOS_ENABLE_ASM: yes\n  KOKKOS_ENABLE_CXX20: yes\n  KOKKOS_ENABLE_CXX23: no\n  KOKKOS_ENABLE_CXX26: no\n  KOKKOS_ENABLE_DEBUG_BOUNDS_CHECK: no\n  KOKKOS_ENABLE_HWLOC: no\n  KOKKOS_ENABLE_LIBDL: yes\nHost Parallel Execution Space:\n  KOKKOS_ENABLE_OPENMP: yes\n\nOpenMP Runtime Configuration:\nKokkos::OpenMP thread_pool_topology[ 1 x 32 x 1 ]\nDevice Execution Space:\n  KOKKOS_ENABLE_CUDA: yes\nCuda Options:\n  KOKKOS_ENABLE_CUDA_RELOCATABLE_DEVICE_CODE: no\n  KOKKOS_ENABLE_CUDA_UVM: no\n  KOKKOS_ENABLE_IMPL_CUDA_MALLOC_ASYNC: no\n\nCuda Runtime Configuration:\nmacro  KOKKOS_ENABLE_CUDA      : defined\nmacro  CUDA_VERSION          : 13000 = version 13.0\nKokkos::Cuda[ 0 ] NVIDIA RTX A6000 : Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 1 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 2 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\nKokkos::Cuda[ 3 ] NVIDIA RTX A6000 : Not Selected\n  Capability: 8.6\n  Total Global Memory: 47.4 GiB\n  Shared Memory per Block: 48 KiB\n  Can access system allocated memory: 0\n    via Address Translation Service: 0\n",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::View ERROR: attempt to access inaccessible memory space (label=\"A\")\nBacktrace:\n[0x56262c90b5f9] \n[0x56262c8e24b0] \n[0x56262c8de1da] \n[0x56262c8d4b33] \n[0x56262c8d6e24] \n[0x56262c8d1ee5] \n[0x1463b17d4d90] \n[0x1463b17d4e40] __libc_start_main\n[0x56262c8d3ca5] \n",
+          "tle": false
+        }
+      }
+    ]
+  }
+]

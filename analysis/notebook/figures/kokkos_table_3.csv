@@ -1,0 +1,8 @@
+Status,Count,Percentage
+Pass,1506,83.7
+Logical error,81,4.5
+Runtime error,8,0.4
+Compilation error,145,8.1
+Time limit exceeded,60,3.3
+Needs investigation,0,0.0
+Total,1800,100.0

@@ -1,0 +1,672 @@
+[
+  {
+    "problem_type": "fft",
+    "language": "cpp",
+    "name": "08_fft_split_fft",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Compute the fourier transform of x. Store real part of results in r and imaginary in i.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n\n   input: [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n   output: r: [4, 1, 0, 1, 0, 1, 0, 1] i: [0, -2.41421, 0, -0.414214, 0, 0.414214, 0, 2.41421]\n*/\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x, Kokkos::View<double*> &r, Kokkos::View<double*> &i) {",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "do_sample": true,
+    "max_new_tokens": 16384,
+    "time_limit_exceeded": [
+      {
+        "backend": "OpenMP",
+        "output_index": 0,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x,\n         Kokkos::View<double*>& r,\n         Kokkos::View<double*>& i) {\n    const std::size_t n = x.extent(0);\n\n    if (r.extent(0) != n) {\n        r = Kokkos::View<double*>(\"fft_real\", n);\n    }\n    if (i.extent(0) != n) {\n        i = Kokkos::View<double*>(\"fft_imaginary\", n);\n    }\n\n    auto input = x;\n    auto real_output = r;\n    auto imag_output = i;\n\n    using policy_type =\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace,\n                            Kokkos::IndexType<std::size_t>>;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        policy_type(0, n),\n        KOKKOS_LAMBDA(const std::size_t frequency) {\n            constexpr double two_pi =\n                6.283185307179586476925286766559;\n            double real_sum = 0.0;\n            double imag_sum = 0.0;\n\n            for (std::size_t sample = 0; sample < n; ++sample) {\n                const double angle =\n                    -two_pi * static_cast<double>(frequency) *\n                    static_cast<double>(sample) / static_cast<double>(n);\n                const double cosine = Kokkos::cos(angle);\n                const double sine = Kokkos::sin(angle);\n                const double xr = input(sample).real();\n                const double xi = input(sample).imag();\n\n                real_sum += xr * cosine - xi * sine;\n                imag_sum += xr * sine + xi * cosine;\n            }\n\n            real_output(frequency) = real_sum;\n            imag_output(frequency) = imag_sum;\n        });\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0073865072,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 39.77197936099999,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.2513894846,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.5044954444,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpofvjwkhx\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/08_fft_split_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 39.77197936099999\nBestSequential: 0.00744144940000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.25138948460000\nBestSequential: 0.00738650720000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.50449544440000\nBestSequential: 0.00771592780000\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "OpenMP",
+        "output_index": 1,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x,\n         Kokkos::View<double*>& r,\n         Kokkos::View<double*>& i) {\n    const std::size_t n = x.extent(0);\n\n    if (r.extent(0) != n) Kokkos::resize(r, n);\n    if (i.extent(0) != n) Kokkos::resize(i, n);\n\n    auto input = x;\n    auto real_output = r;\n    auto imag_output = i;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            constexpr double two_pi = 6.283185307179586476925286766559;\n            double real_sum = 0.0;\n            double imag_sum = 0.0;\n\n            for (std::size_t t = 0; t < n; ++t) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(t) / static_cast<double>(n);\n                const double c = cos(angle);\n                const double s = sin(angle);\n                const double xr = input(t).real();\n                const double xi = input(t).imag();\n\n                real_sum += xr * c - xi * s;\n                imag_sum += xr * s + xi * c;\n            }\n\n            real_output(k) = real_sum;\n            imag_output(k) = imag_sum;\n        });\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0073261392,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 39.7311315864,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.2543865608,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.5063382854,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpyfibdutf\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/08_fft_split_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 39.73113158640000\nBestSequential: 0.00732613920000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.25438656080000\nBestSequential: 0.00761199440000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.50633828540000\nBestSequential: 0.00769233000000\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "OpenMP",
+        "output_index": 2,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x,\n         Kokkos::View<double*>& r,\n         Kokkos::View<double*>& i) {\n    const std::size_t n = x.extent(0);\n\n    if (r.extent(0) != n)\n        r = Kokkos::View<double*>(\"fft_real\", n);\n    if (i.extent(0) != n)\n        i = Kokkos::View<double*>(\"fft_imag\", n);\n\n    auto real = r;\n    auto imag = i;\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace,\n                            Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            double sum_real = 0.0;\n            double sum_imag = 0.0;\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const double c = Kokkos::cos(angle);\n                const double s = Kokkos::sin(angle);\n                const auto value = x(j);\n\n                sum_real += value.real() * c - value.imag() * s;\n                sum_imag += value.real() * s + value.imag() * c;\n            }\n\n            real(k) = sum_real;\n            imag(k) = sum_imag;\n        });\n\n    Kokkos::fence(\"fft completion\");\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0074915222,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 39.73652443860001,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.2407473058,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.5021959306,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpu6c2jb3y\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/08_fft_split_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 39.73652443860001\nBestSequential: 0.00749152220000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.24074730580000\nBestSequential: 0.00762704160000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.50219593060000\nBestSequential: 0.00770336320001\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 0,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x,\n         Kokkos::View<double*>& r,\n         Kokkos::View<double*>& i) {\n    const std::size_t n = x.extent(0);\n\n    if (r.extent(0) != n) {\n        r = Kokkos::View<double*>(\"fft_real\", n);\n    }\n    if (i.extent(0) != n) {\n        i = Kokkos::View<double*>(\"fft_imaginary\", n);\n    }\n\n    auto input = x;\n    auto real_output = r;\n    auto imag_output = i;\n\n    using policy_type =\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace,\n                            Kokkos::IndexType<std::size_t>>;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        policy_type(0, n),\n        KOKKOS_LAMBDA(const std::size_t frequency) {\n            constexpr double two_pi =\n                6.283185307179586476925286766559;\n            double real_sum = 0.0;\n            double imag_sum = 0.0;\n\n            for (std::size_t sample = 0; sample < n; ++sample) {\n                const double angle =\n                    -two_pi * static_cast<double>(frequency) *\n                    static_cast<double>(sample) / static_cast<double>(n);\n                const double cosine = Kokkos::cos(angle);\n                const double sine = Kokkos::sin(angle);\n                const double xr = input(sample).real();\n                const double xi = input(sample).imag();\n\n                real_sum += xr * cosine - xi * sine;\n                imag_sum += xr * sine + xi * cosine;\n            }\n\n            real_output(frequency) = real_sum;\n            imag_output(frequency) = imag_sum;\n        });\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp6t6ekbcj\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/08_fft_split_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 1,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x,\n         Kokkos::View<double*>& r,\n         Kokkos::View<double*>& i) {\n    const std::size_t n = x.extent(0);\n\n    if (r.extent(0) != n) Kokkos::resize(r, n);\n    if (i.extent(0) != n) Kokkos::resize(i, n);\n\n    auto input = x;\n    auto real_output = r;\n    auto imag_output = i;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            constexpr double two_pi = 6.283185307179586476925286766559;\n            double real_sum = 0.0;\n            double imag_sum = 0.0;\n\n            for (std::size_t t = 0; t < n; ++t) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(t) / static_cast<double>(n);\n                const double c = cos(angle);\n                const double s = sin(angle);\n                const double xr = input(t).real();\n                const double xi = input(t).imag();\n\n                real_sum += xr * c - xi * s;\n                imag_sum += xr * s + xi * c;\n            }\n\n            real_output(k) = real_sum;\n            imag_output(k) = imag_sum;\n        });\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpjieng0qq\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/08_fft_split_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 2,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<Kokkos::complex<double>*> const& x,\n         Kokkos::View<double*>& r,\n         Kokkos::View<double*>& i) {\n    const std::size_t n = x.extent(0);\n\n    if (r.extent(0) != n)\n        r = Kokkos::View<double*>(\"fft_real\", n);\n    if (i.extent(0) != n)\n        i = Kokkos::View<double*>(\"fft_imag\", n);\n\n    auto real = r;\n    auto imag = i;\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace,\n                            Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            double sum_real = 0.0;\n            double sum_imag = 0.0;\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const double c = Kokkos::cos(angle);\n                const double s = Kokkos::sin(angle);\n                const auto value = x(j);\n\n                sum_real += value.real() * c - value.imag() * s;\n                sum_imag += value.real() * s + value.imag() * c;\n            }\n\n            real(k) = sum_real;\n            imag(k) = sum_imag;\n        });\n\n    Kokkos::fence(\"fft completion\");\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpf8tvey7_\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/08_fft_split_fft/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      }
+    ]
+  },
+  {
+    "problem_type": "fft",
+    "language": "cpp",
+    "name": "09_fft_fft_out_of_place",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Compute the fourier transform of x. Store the result in output.\n   Use Kokkos to compute in parallel. Assume Kokkos is already initialized.\n   Example:\n\n   input: [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n   output: [{4,0}, {1,-2.42421}, {0,0}, {1,-0.414214}, {0,0}, {1,0.414214}, {0,0}, {1,2.41421}]\n*/\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x, Kokkos::View<Kokkos::complex<double>*> &output) {",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "do_sample": true,
+    "max_new_tokens": 16384,
+    "time_limit_exceeded": [
+      {
+        "backend": "OpenMP",
+        "output_index": 0,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const std::size_t n = x.extent(0);\n    auto input_view = x;\n    auto output_view = output;\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace,\n                            Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n\n                const Kokkos::complex<double> factor(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n\n                sum += input_view(j) * factor;\n            }\n\n            output_view(k) = sum;\n        });\n\n    Kokkos::fence();\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0070868576,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 39.944514366,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.433123326,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.8239218494,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpdfwdyals\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 39.94451436600000\nBestSequential: 0.00716151760000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.43312332600000\nBestSequential: 0.00708685760000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.82392184940000\nBestSequential: 0.00732358080000\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "OpenMP",
+        "output_index": 1,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const auto input = x;\n    const auto result = output;\n    const std::size_t n = input.extent(0);\n    constexpr double pi = 3.141592653589793238462643383279502884;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -2.0 * pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const Kokkos::complex<double> twiddle(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n                sum += input(j) * twiddle;\n            }\n\n            result(k) = sum;\n        });\n\n    Kokkos::fence();\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0071509688,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 40.11524490559999,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.4305265204,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.8187921384,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmponj_5x19\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 40.11524490559999\nBestSequential: 0.00715096880000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.43052652040000\nBestSequential: 0.00728875300000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.81879213840000\nBestSequential: 0.00735947860000\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "OpenMP",
+        "output_index": 3,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const std::size_t n = x.extent(0);\n    const auto input_view = x;\n    const auto output_view = output;\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const Kokkos::complex<double> twiddle(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n                sum += input_view(j) * twiddle;\n            }\n\n            output_view(k) = sum;\n        });\n\n    Kokkos::fence();\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0071643702,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 40.0487819934,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.4446980582,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.8560350062,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpko8lo9oo\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 40.04878199340000\nBestSequential: 0.00716437020000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.44469805820000\nBestSequential: 0.00728676800000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.85603500620000\nBestSequential: 0.00737575320000\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "OpenMP",
+        "output_index": 4,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const auto input = x;\n    const auto result = output;\n    const std::size_t n = input.extent(0);\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const Kokkos::complex<double> twiddle(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n                sum += input(j) * twiddle;\n            }\n\n            result(k) = sum;\n        });\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": true,
+          "did_all_run": false,
+          "are_any_valid": true,
+          "are_all_valid": false,
+          "best_sequential_runtime": 0.0071478062,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124,
+              "num_threads": 4
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 40.0244818754,
+              "exit_code": 0,
+              "num_threads": 8
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 20.4442050674,
+              "exit_code": 0,
+              "num_threads": 16
+            },
+            {
+              "did_run": true,
+              "is_valid": true,
+              "runtime": 14.842583515,
+              "exit_code": 0,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp8x82g46r\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "NoneNoneNoneKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 40.02448187540000\nBestSequential: 0.00714780620000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 20.44420506740000\nBestSequential: 0.00728756320000\nKokkosDefaultExecutionSpace: OpenMP\nValidation: PASS\nTime: 14.84258351500000\nBestSequential: 0.00753473900000\n",
+          "run_stderr": "[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'[Timeout] b'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\\n  For unit testing set OMP_PROC_BIND=false\\n\\n'Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 0,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const std::size_t n = x.extent(0);\n    auto input_view = x;\n    auto output_view = output;\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace,\n                            Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n\n                const Kokkos::complex<double> factor(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n\n                sum += input_view(j) * factor;\n            }\n\n            output_view(k) = sum;\n        });\n\n    Kokkos::fence();\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmprvyeehy0\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 1,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const auto input = x;\n    const auto result = output;\n    const std::size_t n = input.extent(0);\n    constexpr double pi = 3.141592653589793238462643383279502884;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -2.0 * pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const Kokkos::complex<double> twiddle(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n                sum += input(j) * twiddle;\n            }\n\n            result(k) = sum;\n        });\n\n    Kokkos::fence();\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpsx6cb3we\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 3,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const std::size_t n = x.extent(0);\n    const auto input_view = x;\n    const auto output_view = output;\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::IndexType<std::size_t>>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const Kokkos::complex<double> twiddle(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n                sum += input_view(j) * twiddle;\n            }\n\n            output_view(k) = sum;\n        });\n\n    Kokkos::fence();\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpxbqcu01f\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 4,
+        "output": {
+          "generated_output": "\nvoid fft(Kokkos::View<const Kokkos::complex<double>*> &x,\n         Kokkos::View<Kokkos::complex<double>*> &output) {\n    const auto input = x;\n    const auto result = output;\n    const std::size_t n = input.extent(0);\n    constexpr double two_pi = 6.283185307179586476925286766559;\n\n    Kokkos::parallel_for(\n        \"fft\",\n        Kokkos::RangePolicy<Kokkos::DefaultExecutionSpace>(0, n),\n        KOKKOS_LAMBDA(const std::size_t k) {\n            Kokkos::complex<double> sum(0.0, 0.0);\n\n            for (std::size_t j = 0; j < n; ++j) {\n                const double angle =\n                    -two_pi * static_cast<double>(k) *\n                    static_cast<double>(j) / static_cast<double>(n);\n                const Kokkos::complex<double> twiddle(\n                    Kokkos::cos(angle), Kokkos::sin(angle));\n                sum += input(j) * twiddle;\n            }\n\n            result(k) = sum;\n        });\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": 124
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpviezseci\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/fft/09_fft_fft_out_of_place/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "None",
+          "run_stderr": "[Timeout] None",
+          "tle": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+Source,# of codes,# of problems
+Unresolved,16,3
+Missing input conjugation in FFT,15,1
+Unresolved sparse LU mismatch (invalid test domain),15,1
+Wrong identity for Boolean max reduction,15,1
+Suspected cross-execution-space function call,9,4
+Likely validator tie-order mismatch,5,1
+DFT imaginary sign reversed,3,1
+Nonadditive operation in parallel scan,2,1
+Same-level BFS data race,1,1

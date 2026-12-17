@@ -1,0 +1,149 @@
+[
+  {
+    "problem_type": "geometry",
+    "language": "cpp",
+    "name": "10_geometry_convex_hull",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\nstruct Point {\n   double x, y;\n};\n\n/* Find the set of points that defined the smallest convex polygon that contains all the points in the vector points. Store the result in `hull`.\n   Use Kokkos to compute in parallel. Assume Kokkos is already initialized.\n   Example:\n\n   input: [{0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}]\n   output: [{0, 3}, {4, 4}, {3, 1}, {0, 0}]\n*/\nvoid convexHull(Kokkos::View<const Point*> &points, Kokkos::View<Point*> &hull) {",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "do_sample": true,
+    "max_new_tokens": 16384,
+    "runtime_errors": [
+      {
+        "backend": "CUDA",
+        "output_index": 2,
+        "output": {
+          "generated_output": "\nvoid convexHull(Kokkos::View<const Point*> &points,\n                Kokkos::View<Point*> &hull) {\n   const int n = static_cast<int>(points.extent(0));\n\n   if (n == 0) {\n      hull = Kokkos::View<Point*>(\"convex_hull\", 0);\n      return;\n   }\n\n   auto hostPoints =\n      Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), points);\n\n   int start = 0;\n   for (int i = 1; i < n; ++i) {\n      if (hostPoints(i).x < hostPoints(start).x ||\n          (hostPoints(i).x == hostPoints(start).x &&\n           hostPoints(i).y > hostPoints(start).y)) {\n         start = i;\n      }\n   }\n\n   Kokkos::View<Point*> temporaryHull(\"temporary_convex_hull\", n);\n   auto hostHull = Kokkos::create_mirror_view(temporaryHull);\n   auto pts = points;\n\n   int current = start;\n   int hullSize = 0;\n   double directionX = 0.0;\n   double directionY = 1.0;\n\n   do {\n      hostHull(hullSize++) = hostPoints(current);\n\n      if (n == 1 || hullSize == n)\n         break;\n\n      const Point currentPoint = hostPoints(current);\n      const int currentIndex = current;\n      const double dx = directionX;\n      const double dy = directionY;\n\n      using MinLoc = Kokkos::MinLoc<double, int>;\n      MinLoc::value_type minimumAngle;\n\n      Kokkos::parallel_reduce(\n         \"convex_hull_find_angle\",\n         Kokkos::RangePolicy<>(0, n),\n         KOKKOS_LAMBDA(const int i, MinLoc::value_type& result) {\n            if (i == currentIndex)\n               return;\n\n            const double vx = pts(i).x - currentPoint.x;\n            const double vy = pts(i).y - currentPoint.y;\n            const double dot = dx * vx + dy * vy;\n            const double cross = dx * vy - dy * vx;\n\n            double angle = Kokkos::atan2(-cross, dot);\n            if (angle < 0.0)\n               angle += 6.283185307179586476925286766559;\n\n            if (angle < result.val) {\n               result.val = angle;\n               result.loc = i;\n            }\n         },\n         MinLoc(minimumAngle));\n\n      const int angleChoice = minimumAngle.loc;\n      const double bestX = hostPoints(angleChoice).x - currentPoint.x;\n      const double bestY = hostPoints(angleChoice).y - currentPoint.y;\n\n      using MaxLoc = Kokkos::MaxLoc<double, int>;\n      MaxLoc::value_type farthest;\n\n      Kokkos::parallel_reduce(\n         \"convex_hull_find_farthest_collinear\",\n         Kokkos::RangePolicy<>(0, n),\n         KOKKOS_LAMBDA(const int i, MaxLoc::value_type& result) {\n            if (i == currentIndex)\n               return;\n\n            const double vx = pts(i).x - currentPoint.x;\n            const double vy = pts(i).y - currentPoint.y;\n            const double cross = bestX * vy - bestY * vx;\n            const double dot = bestX * vx + bestY * vy;\n\n            if (cross == 0.0 && dot > 0.0) {\n               const double distanceSquared = vx * vx + vy * vy;\n               if (distanceSquared > result.val) {\n                  result.val = distanceSquared;\n                  result.loc = i;\n               }\n            }\n         },\n         MaxLoc(farthest));\n\n      const int next = farthest.loc;\n      directionX = hostPoints(next).x - currentPoint.x;\n      directionY = hostPoints(next).y - currentPoint.y;\n      current = next;\n   } while (current != start);\n\n   hull = Kokkos::View<Point*>(\"convex_hull\", hullSize);\n   auto outputHost = Kokkos::create_mirror_view(hull);\n\n   for (int i = 0; i < hullSize; ++i)\n      outputHost(i) = hostHull(i);\n\n   Kokkos::deep_copy(hull, outputHost);\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -11,
+              "device_id": 0
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/bin/nvcc_wrapper - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: CUDA\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/cudaKokkos/lib/cmake/Kokkos\n-- Found CUDAToolkit: /usr/local/cuda-13.0/include (found version \"13.0.88\") \n-- Looking for pthread.h\n-- Looking for pthread.h - found\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\") found components: CXX \n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Enabled Kokkos devices: OPENMP;CUDA\n-- Kokkos model driver: cpp/models/kokkos-cuda-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp2o6ywcc5\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/geometry/10_geometry_convex_hull/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-cuda-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "KokkosDefaultExecutionSpace: Cuda\n  Kokkos Version: 5.0.0\nCompiler:\n  KOKKOS_COMPILER_GNU: 1140\n  KOKKOS_COMPILER_NVCC: 1300\nArchitecture:\n  CPU architecture: none\n  Default Device: Cuda\n  GPU architecture: AMPERE86\n  platform: 64bit\nAtomics:\n  desul atomics version: 79f928075837ffb5d302aae188e0ec7b7a79ae94\nView:\n  mdspan: enabled\n  mdspan version: 537053f83150f1b6f7528c1d961866d8628abc2e\nVectorization:\n  KOKKOS_ENABLE_PRAGMA_IVDEP: no\n  KOKKOS_ENABLE_PRAGMA_LOOPCOUNT: no\n  KOKKOS_ENABLE_PRAGMA_UNROLL: no\n  KOKKOS_ENABLE_PRAGMA_VECTOR: no\nMemory:\nOptions:\n  KOKKOS_ENABLE_ASM: yes\n  KOKKOS_ENABLE_CXX20: yes\n  KOKKOS_ENABLE_CXX23: no\n  KOKKOS_ENABLE_CXX26: no\n  KOKKOS_ENABLE_DEBUG_BOUNDS_CHECK: no\n  KOKKOS_ENABLE_HWLOC: no\n  KOKKOS_ENABLE_LIBDL: yes\nHost Parallel Execution Space:\n  KOKKOS_ENABLE_OPENMP: yes\n\nOpenMP Runtime Configuration:\nKokkos::OpenMP thread_pool_topology[ 1 x 32 x 1 ]\n",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": false
+        }
+      }
+    ]
+  },
+  {
+    "problem_type": "dense_la",
+    "language": "cpp",
+    "name": "01_dense_la_solve",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\n/* Solve the linear system Ax=b for x.\n   A is an NxN matrix. x and b have N elements.\n   Use Kokkos to compute in parallel. Assume Kokkos has already been initialized.\n   Example:\n   \n   input: A=[[1,4,2], [1,2,3], [2,1,3]] b=[11, 11, 13]\n   output: x=[3, 1, 2]\n*/\nvoid solveLinearSystem(Kokkos::View<const double**> &A, Kokkos::View<const double*> &b, Kokkos::View<double*> &x, size_t N) {",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "do_sample": true,
+    "max_new_tokens": 16384,
+    "runtime_errors": [
+      {
+        "backend": "OpenMP",
+        "output_index": 2,
+        "output": {
+          "generated_output": "\nvoid solveLinearSystem(Kokkos::View<const double**> &A,\n                       Kokkos::View<const double*> &b,\n                       Kokkos::View<double*> &x,\n                       size_t N) {\n    if (N == 0) {\n        return;\n    }\n\n    Kokkos::View<double**> matrix(\"linear_system_matrix\", N, N);\n    Kokkos::View<double*> rhs(\"linear_system_rhs\", N);\n\n    Kokkos::deep_copy(matrix, A);\n    Kokkos::deep_copy(rhs, b);\n\n    using MaxLocReducer = Kokkos::MaxLoc<double, size_t>;\n    using MaxLocValue = typename MaxLocReducer::value_type;\n\n    for (size_t k = 0; k < N; ++k) {\n        MaxLocValue pivotResult;\n\n        Kokkos::parallel_reduce(\n            \"find_pivot\",\n            Kokkos::RangePolicy<>(k, N),\n            KOKKOS_LAMBDA(const size_t i, MaxLocValue& result) {\n                const double value =\n                    matrix(i, k) < 0.0 ? -matrix(i, k) : matrix(i, k);\n                if (value > result.val) {\n                    result.val = value;\n                    result.loc = i;\n                }\n            },\n            MaxLocReducer(pivotResult));\n\n        if (pivotResult.val == 0.0) {\n            Kokkos::deep_copy(x, 0.0);\n            return;\n        }\n\n        const size_t pivotRow = pivotResult.loc;\n\n        if (pivotRow != k) {\n            Kokkos::parallel_for(\n                \"swap_pivot_rows\",\n                Kokkos::RangePolicy<>(0, N),\n                KOKKOS_LAMBDA(const size_t j) {\n                    const double temporary = matrix(k, j);\n                    matrix(k, j) = matrix(pivotRow, j);\n                    matrix(pivotRow, j) = temporary;\n\n                    if (j == 0) {\n                        const double rhsTemporary = rhs(k);\n                        rhs(k) = rhs(pivotRow);\n                        rhs(pivotRow) = rhsTemporary;\n                    }\n                });\n            Kokkos::fence();\n        }\n\n        Kokkos::parallel_for(\n            \"normalize_pivot_row\",\n            Kokkos::RangePolicy<>(0, N),\n            KOKKOS_LAMBDA(const size_t j) {\n                const double pivot = matrix(k, k);\n                matrix(k, j) /= pivot;\n\n                if (j == 0) {\n                    rhs(k) /= pivot;\n                }\n            });\n        Kokkos::fence();\n\n        Kokkos::parallel_for(\n            \"eliminate_pivot_column\",\n            Kokkos::RangePolicy<>(0, N),\n            KOKKOS_LAMBDA(const size_t i) {\n                if (i == k) {\n                    return;\n                }\n\n                const double factor = matrix(i, k);\n                for (size_t j = k + 1; j < N; ++j) {\n                    matrix(i, j) -= factor * matrix(k, j);\n                }\n\n                rhs(i) -= factor * rhs(k);\n                matrix(i, k) = 0.0;\n            });\n        Kokkos::fence();\n    }\n\n    Kokkos::deep_copy(x, rhs);\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -11,
+              "num_threads": 1
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "num_threads": 2
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "num_threads": 4
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -6,
+              "num_threads": 8
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -11,
+              "num_threads": 16
+            },
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -11,
+              "num_threads": 32
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: OPENMP\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build\n-- Found OpenMP_C: -fopenmp (found version \"4.5\") \n-- Found OpenMP_CXX: -fopenmp (found version \"4.5\") \n-- Found OpenMP: TRUE (found version \"4.5\")  \n-- Enabled Kokkos devices: OPENMP\n-- Enabled Kokkos devices: OPENMP\n-- Kokkos model driver: cpp/models/kokkos-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmp9ts0_ea2\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/01_dense_la_solve/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "",
+          "run_stderr": "Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\ndouble free or corruption (!prev)\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\ndouble free or corruption (!prev)\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\ndouble free or corruption (out)\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\nKokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set\n  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads\n  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true\n  For unit testing set OMP_PROC_BIND=false\n\n",
+          "tle": false
+        }
+      },
+      {
+        "backend": "Serial",
+        "output_index": 2,
+        "output": {
+          "generated_output": "\nvoid solveLinearSystem(Kokkos::View<const double**> &A,\n                       Kokkos::View<const double*> &b,\n                       Kokkos::View<double*> &x,\n                       size_t N) {\n    if (N == 0) {\n        return;\n    }\n\n    Kokkos::View<double**> matrix(\"linear_system_matrix\", N, N);\n    Kokkos::View<double*> rhs(\"linear_system_rhs\", N);\n\n    Kokkos::deep_copy(matrix, A);\n    Kokkos::deep_copy(rhs, b);\n\n    using MaxLocReducer = Kokkos::MaxLoc<double, size_t>;\n    using MaxLocValue = typename MaxLocReducer::value_type;\n\n    for (size_t k = 0; k < N; ++k) {\n        MaxLocValue pivotResult;\n\n        Kokkos::parallel_reduce(\n            \"find_pivot\",\n            Kokkos::RangePolicy<>(k, N),\n            KOKKOS_LAMBDA(const size_t i, MaxLocValue& result) {\n                const double value =\n                    matrix(i, k) < 0.0 ? -matrix(i, k) : matrix(i, k);\n                if (value > result.val) {\n                    result.val = value;\n                    result.loc = i;\n                }\n            },\n            MaxLocReducer(pivotResult));\n\n        if (pivotResult.val == 0.0) {\n            Kokkos::deep_copy(x, 0.0);\n            return;\n        }\n\n        const size_t pivotRow = pivotResult.loc;\n\n        if (pivotRow != k) {\n            Kokkos::parallel_for(\n                \"swap_pivot_rows\",\n                Kokkos::RangePolicy<>(0, N),\n                KOKKOS_LAMBDA(const size_t j) {\n                    const double temporary = matrix(k, j);\n                    matrix(k, j) = matrix(pivotRow, j);\n                    matrix(pivotRow, j) = temporary;\n\n                    if (j == 0) {\n                        const double rhsTemporary = rhs(k);\n                        rhs(k) = rhs(pivotRow);\n                        rhs(pivotRow) = rhsTemporary;\n                    }\n                });\n            Kokkos::fence();\n        }\n\n        Kokkos::parallel_for(\n            \"normalize_pivot_row\",\n            Kokkos::RangePolicy<>(0, N),\n            KOKKOS_LAMBDA(const size_t j) {\n                const double pivot = matrix(k, k);\n                matrix(k, j) /= pivot;\n\n                if (j == 0) {\n                    rhs(k) /= pivot;\n                }\n            });\n        Kokkos::fence();\n\n        Kokkos::parallel_for(\n            \"eliminate_pivot_column\",\n            Kokkos::RangePolicy<>(0, N),\n            KOKKOS_LAMBDA(const size_t i) {\n                if (i == k) {\n                    return;\n                }\n\n                const double factor = matrix(i, k);\n                for (size_t j = k + 1; j < N; ++j) {\n                    matrix(i, j) -= factor * matrix(k, j);\n                }\n\n                rhs(i) -= factor * rhs(k);\n                matrix(i, k) = 0.0;\n            });\n        Kokkos::fence();\n    }\n\n    Kokkos::deep_copy(x, rhs);\n}\n",
+          "source_write_success": true,
+          "did_build": true,
+          "is_source_valid": true,
+          "did_any_run": false,
+          "did_all_run": false,
+          "are_any_valid": false,
+          "are_all_valid": false,
+          "best_sequential_runtime": null,
+          "runs": [
+            {
+              "did_run": false,
+              "is_valid": null,
+              "runtime": null,
+              "exit_code": -11
+            }
+          ],
+          "compile_stdout": "-- The C compiler identification is GNU 11.4.0\n-- The CXX compiler identification is GNU 11.4.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Requested Kokkos backend: SERIAL\n-- Kokkos_DIR: /home/sean/ParEval_the_Kokkos_Update/tpl/kokkos/build-serial\n-- Enabled Kokkos devices: SERIAL\n-- Enabled Kokkos devices: SERIAL\n-- Kokkos model driver: cpp/models/kokkos-serial-driver.cc\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/tmpm5snvfwj\n[ 33%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/benchmarks/dense_la/01_dense_la_solve/kokkos.cc.o\n[ 66%] Building CXX object CMakeFiles/a.out.dir/home/sean/ParEval_the_Kokkos_Update/drivers/cpp/models/kokkos-serial-driver.cc.o\n[100%] Linking CXX executable a.out\n[100%] Built target a.out\n",
+          "compile_stderr": "",
+          "run_stdout": "",
+          "run_stderr": "",
+          "tle": false
+        }
+      }
+    ]
+  }
+]

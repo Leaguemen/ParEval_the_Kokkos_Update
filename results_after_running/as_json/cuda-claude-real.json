@@ -301,18 +301,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.169803419,
+                "best_sequential_runtime": 0.000352556,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.41912547607422,
+                        "runtime": 0.00137824640274,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.41912547607422\nBestSequential: 0.16980341900000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00137824640274\nBestSequential: 0.00035255600000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -328,7 +328,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmphb0wv4sf/generated-code.cuh(23): error: identifier \"CUDART_INF\" is undefined\n      double best = CUDART_INF;\n                    ^\n\n1 error detected in the compilation of \"cpp/benchmarks/geometry/12_geometry_smallest_triangle/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpzl7bzqlg/generated-code.cuh(23): error: identifier \"CUDART_INF\" is undefined\n      double best = CUDART_INF;\n                    ^\n\n1 error detected in the compilation of \"cpp/benchmarks/geometry/12_geometry_smallest_triangle/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -345,7 +345,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpq328dcb3/generated-code.cuh(23): error: identifier \"CUDART_INF\" is undefined\n      double best = CUDART_INF;\n                    ^\n\n1 error detected in the compilation of \"cpp/benchmarks/geometry/12_geometry_smallest_triangle/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmptq2t0dwv/generated-code.cuh(23): error: identifier \"CUDART_INF\" is undefined\n      double best = CUDART_INF;\n                    ^\n\n1 error detected in the compilation of \"cpp/benchmarks/geometry/12_geometry_smallest_triangle/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -362,7 +362,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpf9w8hv6n/generated-code.cuh(23): error: identifier \"CUDART_INF\" is undefined\n   double best = CUDART_INF;\n                 ^\n\n1 error detected in the compilation of \"cpp/benchmarks/geometry/12_geometry_smallest_triangle/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpkm0vff2s/generated-code.cuh(23): error: identifier \"CUDART_INF\" is undefined\n   double best = CUDART_INF;\n                 ^\n\n1 error detected in the compilation of \"cpp/benchmarks/geometry/12_geometry_smallest_triangle/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -376,18 +376,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.1697578706,
+                "best_sequential_runtime": 0.000354086,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.41946654663086,
+                        "runtime": 0.00138594558239,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.41946654663086\nBestSequential: 0.16975787060000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00138594558239\nBestSequential: 0.00035408600000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -420,18 +420,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.04431119,
+                "best_sequential_runtime": 0.011023736,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.01613477096558,
+                        "runtime": 0.00781961593628,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.01613477096558\nBestSequential: 0.04431119000000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00781961593628\nBestSequential: 0.01102373600000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -444,18 +444,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0443647332,
+                "best_sequential_runtime": 0.0112029992,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.01613454093933,
+                        "runtime": 0.00781915521622,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.01613454093933\nBestSequential: 0.04436473320000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00781915521622\nBestSequential: 0.01120299920000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -468,18 +468,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.044502197,
+                "best_sequential_runtime": 0.01074578,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.01613479042053,
+                        "runtime": 0.00781959676743,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.01613479042053\nBestSequential: 0.04450219700000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00781959676743\nBestSequential: 0.01074578000000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -492,18 +492,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.044094229,
+                "best_sequential_runtime": 0.0110351882,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.01613386192322,
+                        "runtime": 0.00781897602081,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.01613386192322\nBestSequential: 0.04409422900000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00781897602081\nBestSequential: 0.01103518820000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -516,18 +516,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.04430743,
+                "best_sequential_runtime": 0.011029034,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.01613422698975,
+                        "runtime": 0.00781905927658,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.01613422698975\nBestSequential: 0.04430743000000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00781905927658\nBestSequential: 0.01102903400000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -980,18 +980,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0019806064,
+                "best_sequential_runtime": 0.000668867,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00011053440124,
+                        "runtime": 5.621119961e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00011053440124\nBestSequential: 0.00198060640000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00005621119961\nBestSequential: 0.00066886700000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1004,18 +1004,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0019463782,
+                "best_sequential_runtime": 0.0007097104,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00010555519909,
+                        "runtime": 5.604480058e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00010555519909\nBestSequential: 0.00194637820000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00005604480058\nBestSequential: 0.00070971040000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1028,18 +1028,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0019989222,
+                "best_sequential_runtime": 0.0006946662,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00010822400004,
+                        "runtime": 5.652480051e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00010822400004\nBestSequential: 0.00199892220000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00005652480051\nBestSequential: 0.00069466620000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1052,18 +1052,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0019708364,
+                "best_sequential_runtime": 0.000732842,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00010692479908,
+                        "runtime": 5.571840033e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00010692479908\nBestSequential: 0.00197083640000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00005571840033\nBestSequential: 0.00073284200000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1076,18 +1076,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0019507544,
+                "best_sequential_runtime": 0.0006935862,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00010908800066,
+                        "runtime": 5.696000084e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00010908800066\nBestSequential: 0.00195075440000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00005696000084\nBestSequential: 0.00069358620000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -1120,18 +1120,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0011479854,
+                "best_sequential_runtime": 0.0004851552,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.707520023e-05,
+                        "runtime": 2.932480052e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005707520023\nBestSequential: 0.00114798540000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002932480052\nBestSequential: 0.00048515520000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1144,18 +1144,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0011540594,
+                "best_sequential_runtime": 0.0004853854,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.817599967e-05,
+                        "runtime": 2.91584e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005817599967\nBestSequential: 0.00115405940000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002915840000\nBestSequential: 0.00048538540000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1168,18 +1168,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0011166774,
+                "best_sequential_runtime": 0.0004843692,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.862399936e-05,
+                        "runtime": 3.016959988e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005862399936\nBestSequential: 0.00111667740000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00003016959988\nBestSequential: 0.00048436920000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1192,18 +1192,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0011474714,
+                "best_sequential_runtime": 0.0004834472,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.820799991e-05,
+                        "runtime": 2.928000018e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005820799991\nBestSequential: 0.00114747140000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002928000018\nBestSequential: 0.00048344720000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1216,18 +1216,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0011379594,
+                "best_sequential_runtime": 0.0004859292,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.887999982e-05,
+                        "runtime": 2.906239964e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005887999982\nBestSequential: 0.00113795940000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002906239964\nBestSequential: 0.00048592920000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -1260,18 +1260,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0009571246,
+                "best_sequential_runtime": 0.000330822,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.778559893e-05,
+                        "runtime": 2.865919992e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005778559893\nBestSequential: 0.00095712460000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002865919992\nBestSequential: 0.00033082200000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1284,18 +1284,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0008908904,
+                "best_sequential_runtime": 0.000329888,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.797120035e-05,
+                        "runtime": 2.931200005e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005797120035\nBestSequential: 0.00089089040000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002931200005\nBestSequential: 0.00032988800000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1308,18 +1308,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0009770884,
+                "best_sequential_runtime": 0.0003280022,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.751039982e-05,
+                        "runtime": 2.872320004e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005751039982\nBestSequential: 0.00097708840000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002872320004\nBestSequential: 0.00032800220000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1332,18 +1332,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0008856662,
+                "best_sequential_runtime": 0.0003289364,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.801599994e-05,
+                        "runtime": 2.878720015e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005801599994\nBestSequential: 0.00088566620000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002878720015\nBestSequential: 0.00032893640000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1356,18 +1356,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0009591262,
+                "best_sequential_runtime": 0.000325588,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.770240054e-05,
+                        "runtime": 2.88383998e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005770240054\nBestSequential: 0.00095912620000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00002883839980\nBestSequential: 0.00032558800000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -1564,18 +1564,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0076920462,
+                "best_sequential_runtime": 0.0039118046,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00098215038776,
+                        "runtime": 0.00049871360064,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00098215038776\nBestSequential: 0.00769204620000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00049871360064\nBestSequential: 0.00391180460000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1680,18 +1680,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0674547698,
+                "best_sequential_runtime": 0.0335890276,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00033563519716,
+                        "runtime": 0.0001728128016,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00033563519716\nBestSequential: 0.06745476980000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00017281280160\nBestSequential: 0.03358902760000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1728,18 +1728,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0675767232,
+                "best_sequential_runtime": 0.0333609908,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00033553920388,
+                        "runtime": 0.00017331840098,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00033553920388\nBestSequential: 0.06757672320000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00017331840098\nBestSequential: 0.03336099080000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1752,18 +1752,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0675194812,
+                "best_sequential_runtime": 0.0333938722,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.0003354303956,
+                        "runtime": 0.00017497600317,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00033543039560\nBestSequential: 0.06751948120000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00017497600317\nBestSequential: 0.03339387220000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1776,18 +1776,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0673874442,
+                "best_sequential_runtime": 0.0336358508,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00033519359827,
+                        "runtime": 0.00017365760207,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00033519359827\nBestSequential: 0.06738744420000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00017365760207\nBestSequential: 0.03363585080000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -1820,18 +1820,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0082970374,
+                "best_sequential_runtime": 0.0040965576,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00069027839899,
+                        "runtime": 0.0003473152101,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00069027839899\nBestSequential: 0.00829703740000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00034731521010\nBestSequential: 0.00409655760000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1844,18 +1844,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0082970834,
+                "best_sequential_runtime": 0.0040287122,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.0004171456039,
+                        "runtime": 0.00021035519838,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00041714560390\nBestSequential: 0.00829708340000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00021035519838\nBestSequential: 0.00402871220000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -1868,18 +1868,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.008256834,
+                "best_sequential_runtime": 0.00409529,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00040978559852,
+                        "runtime": 0.00020618879795,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00040978559852\nBestSequential: 0.00825683400000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00020618879795\nBestSequential: 0.00409529000000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2008,18 +2008,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0800887222,
+                "best_sequential_runtime": 0.0392055208,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00093440638781,
+                        "runtime": 0.00047434239388,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00093440638781\nBestSequential: 0.08008872220000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00047434239388\nBestSequential: 0.03920552080000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2032,18 +2032,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0818822294,
+                "best_sequential_runtime": 0.0392936702,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00093386878967,
+                        "runtime": 0.00047399680018,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00093386878967\nBestSequential: 0.08188222940000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00047399680018\nBestSequential: 0.03929367020000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2103,7 +2103,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmppz6jz8to/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmppz6jz8to/generated-code.cuh(12): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmppz6jz8to/generated-code.cuh(22): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmp4r7550ft/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmp4r7550ft/generated-code.cuh(12): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmp4r7550ft/generated-code.cuh(22): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2120,7 +2120,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpmqd7o4c_/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpmqd7o4c_/generated-code.cuh(12): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpmqd7o4c_/generated-code.cuh(22): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpzda83ffm/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpzda83ffm/generated-code.cuh(12): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpzda83ffm/generated-code.cuh(22): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2137,7 +2137,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpstkb43qu/generated-code.cuh(12): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmpstkb43qu/generated-code.cuh(13): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmpstkb43qu/generated-code.cuh(13): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmpstkb43qu/generated-code.cuh(23): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpdv9_rw_b/generated-code.cuh(12): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmpdv9_rw_b/generated-code.cuh(13): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmpdv9_rw_b/generated-code.cuh(13): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmpdv9_rw_b/generated-code.cuh(23): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2154,7 +2154,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmp42g4nyuc/generated-code.cuh(12): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmp42g4nyuc/generated-code.cuh(13): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmp42g4nyuc/generated-code.cuh(13): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmp42g4nyuc/generated-code.cuh(23): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmps5sep0xu/generated-code.cuh(12): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmps5sep0xu/generated-code.cuh(13): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmps5sep0xu/generated-code.cuh(13): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmps5sep0xu/generated-code.cuh(23): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2171,7 +2171,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmp8r6ky3g3/generated-code.cuh(12): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmp8r6ky3g3/generated-code.cuh(13): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmp8r6ky3g3/generated-code.cuh(13): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmp8r6ky3g3/generated-code.cuh(23): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpcsb46vhk/generated-code.cuh(12): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmpcsb46vhk/generated-code.cuh(13): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmpcsb46vhk/generated-code.cuh(13): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmpcsb46vhk/generated-code.cuh(23): error: identifier \"grid\" is undefined\n          grid.sync();\n          ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/00_dense_la_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2488,7 +2488,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpd5622m7d/generated-code.cuh(11): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(12): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(18): error: identifier \"grid\" is undefined\n      if (grid.thread_rank() == 0) {\n          ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(19): error: identifier \"gLS_work\" is undefined\n          gLS_work = (double *)malloc(N * W * sizeof(double));\n          ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(23): error: identifier \"gLS_work\" is undefined\n      double *M = gLS_work;\n                  ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(42): error: identifier \"gLS_pivot\" is undefined\n              gLS_pivot = (unsigned long long)p;\n              ^\n\n/tmp/tmpd5622m7d/generated-code.cuh(46): error: identifier \"gLS_pivot\" is undefined\n          const size_t p = (size_t)gLS_pivot;\n                                   ^\n\n8 errors detected in the compilation of \"cpp/benchmarks/dense_la/01_dense_la_solve/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpeg9yb4xx/generated-code.cuh(11): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(12): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(18): error: identifier \"grid\" is undefined\n      if (grid.thread_rank() == 0) {\n          ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(19): error: identifier \"gLS_work\" is undefined\n          gLS_work = (double *)malloc(N * W * sizeof(double));\n          ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(23): error: identifier \"gLS_work\" is undefined\n      double *M = gLS_work;\n                  ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(42): error: identifier \"gLS_pivot\" is undefined\n              gLS_pivot = (unsigned long long)p;\n              ^\n\n/tmp/tmpeg9yb4xx/generated-code.cuh(46): error: identifier \"gLS_pivot\" is undefined\n          const size_t p = (size_t)gLS_pivot;\n                                   ^\n\n8 errors detected in the compilation of \"cpp/benchmarks/dense_la/01_dense_la_solve/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2553,7 +2553,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpm9brz65c/generated-code.cuh(11): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpm9brz65c/generated-code.cuh(11): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpm9brz65c/generated-code.cuh(15): error: identifier \"grid\" is undefined\n      const size_t tid = grid.thread_rank();\n                         ^\n\n/tmp/tmpm9brz65c/generated-code.cuh(19): error: identifier \"d_solveLinearSystem_aug\" is undefined\n          d_solveLinearSystem_aug = (double *)malloc(N * W * sizeof(double));\n          ^\n\n/tmp/tmpm9brz65c/generated-code.cuh(23): error: identifier \"d_solveLinearSystem_aug\" is undefined\n      double *M = d_solveLinearSystem_aug;\n                  ^\n\n5 errors detected in the compilation of \"cpp/benchmarks/dense_la/01_dense_la_solve/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpakhr6195/generated-code.cuh(11): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpakhr6195/generated-code.cuh(11): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpakhr6195/generated-code.cuh(15): error: identifier \"grid\" is undefined\n      const size_t tid = grid.thread_rank();\n                         ^\n\n/tmp/tmpakhr6195/generated-code.cuh(19): error: identifier \"d_solveLinearSystem_aug\" is undefined\n          d_solveLinearSystem_aug = (double *)malloc(N * W * sizeof(double));\n          ^\n\n/tmp/tmpakhr6195/generated-code.cuh(23): error: identifier \"d_solveLinearSystem_aug\" is undefined\n      double *M = d_solveLinearSystem_aug;\n                  ^\n\n5 errors detected in the compilation of \"cpp/benchmarks/dense_la/01_dense_la_solve/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2570,7 +2570,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmphh65pchl/generated-code.cuh(11): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmphh65pchl/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmphh65pchl/generated-code.cuh(12): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmphh65pchl/generated-code.cuh(32): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/01_dense_la_solve/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmp2n2ey7s6/generated-code.cuh(11): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmp2n2ey7s6/generated-code.cuh(12): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmp2n2ey7s6/generated-code.cuh(12): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmp2n2ey7s6/generated-code.cuh(32): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/dense_la/01_dense_la_solve/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -2604,18 +2604,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0178049084,
+                "best_sequential_runtime": 0.0016918868,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00061690241098,
+                        "runtime": 8.819200099e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00061690241098\nBestSequential: 0.01780490840000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00008819200099\nBestSequential: 0.00169188680000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2628,18 +2628,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0177933926,
+                "best_sequential_runtime": 0.0016854494,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00061583359241,
+                        "runtime": 8.778879941e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00061583359241\nBestSequential: 0.01779339260000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00008778879941\nBestSequential: 0.00168544940000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2652,18 +2652,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0172764426,
+                "best_sequential_runtime": 0.0016968806,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00060108159781,
+                        "runtime": 8.640639931e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00060108159781\nBestSequential: 0.01727644260000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00008640639931\nBestSequential: 0.00169688060000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2676,18 +2676,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0172466188,
+                "best_sequential_runtime": 0.0016922224,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00060255360603,
+                        "runtime": 8.728319854e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00060255360603\nBestSequential: 0.01724661880000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00008728319854\nBestSequential: 0.00169222240000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -2700,18 +2700,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0174582792,
+                "best_sequential_runtime": 0.0017757748,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00059914240837,
+                        "runtime": 8.698879927e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00059914240837\nBestSequential: 0.01745827920000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00008698879927\nBestSequential: 0.00177577480000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -3640,18 +3640,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.000851107,
+                "best_sequential_runtime": 0.0004192574,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.791679986e-05,
+                        "runtime": 1.122559998e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00002791679986\nBestSequential: 0.00085110700000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00001122559998\nBestSequential: 0.00041925740000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -3664,18 +3664,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0008451348,
+                "best_sequential_runtime": 0.0004169738,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 3.916160017e-05,
+                        "runtime": 1.348479986e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00003916160017\nBestSequential: 0.00084513480000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00001348479986\nBestSequential: 0.00041697380000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -3688,18 +3688,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.000885123,
+                "best_sequential_runtime": 0.000418818,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.853120007e-05,
+                        "runtime": 1.134719998e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00002853120007\nBestSequential: 0.00088512300000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00001134719998\nBestSequential: 0.00041881800000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -3712,18 +3712,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0008480324,
+                "best_sequential_runtime": 0.0004202354,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.82944005e-05,
+                        "runtime": 1.154560018e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00002829440050\nBestSequential: 0.00084803240000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00001154560018\nBestSequential: 0.00042023540000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -3736,18 +3736,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.000838231,
+                "best_sequential_runtime": 0.0004190112,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.713599987e-05,
+                        "runtime": 1.121280007e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00002713599987\nBestSequential: 0.00083823100000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00001121280007\nBestSequential: 0.00041901120000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -3783,7 +3783,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpkxu1p6l8/generated-code.cuh(16): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpkxu1p6l8/generated-code.cuh(16): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpkxu1p6l8/generated-code.cuh(25): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpg0lnlobs/generated-code.cuh(16): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpg0lnlobs/generated-code.cuh(16): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpg0lnlobs/generated-code.cuh(25): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/sparse_la/45_sparse_la_sparse_solve/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -3916,7 +3916,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpgk1f4636/generated-code.cuh(16): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmpgk1f4636/generated-code.cuh(16): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmpgk1f4636/generated-code.cuh(28): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/sparse_la/49_sparse_la_sparse_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmplznx6ig1/generated-code.cuh(16): error: name followed by \"::\" must be a class or namespace name\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n      ^\n\n/tmp/tmplznx6ig1/generated-code.cuh(16): error: expected a \";\"\n      cooperative_groups::grid_group grid = cooperative_groups::this_grid();\n                                     ^\n\n/tmp/tmplznx6ig1/generated-code.cuh(28): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n3 errors detected in the compilation of \"cpp/benchmarks/sparse_la/49_sparse_la_sparse_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -4005,7 +4005,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmp8r_sjk_8/generated-code.cuh(16): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmp8r_sjk_8/generated-code.cuh(17): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmp8r_sjk_8/generated-code.cuh(17): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmp8r_sjk_8/generated-code.cuh(29): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/sparse_la/49_sparse_la_sparse_lu_decomp/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpgxd22taa/generated-code.cuh(16): error: name must be a namespace name\n      namespace cg = cooperative_groups;\n                     ^\n\n/tmp/tmpgxd22taa/generated-code.cuh(17): error: name followed by \"::\" must be a class or namespace name\n      cg::grid_group grid = cg::this_grid();\n      ^\n\n/tmp/tmpgxd22taa/generated-code.cuh(17): error: expected a \";\"\n      cg::grid_group grid = cg::this_grid();\n                     ^\n\n/tmp/tmpgxd22taa/generated-code.cuh(29): error: identifier \"grid\" is undefined\n      grid.sync();\n      ^\n\n4 errors detected in the compilation of \"cpp/benchmarks/sparse_la/49_sparse_la_sparse_lu_decomp/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -4459,18 +4459,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0235360172,
+                "best_sequential_runtime": 0.0114968052,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00124070398808,
+                        "runtime": 0.00062906239033,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00124070398808\nBestSequential: 0.02353601720000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00062906239033\nBestSequential: 0.01149680520000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -4483,18 +4483,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0237730228,
+                "best_sequential_runtime": 0.011146705,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00123945600986,
+                        "runtime": 0.00062927360535,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00123945600986\nBestSequential: 0.02377302280000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00062927360535\nBestSequential: 0.01114670500000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -4507,18 +4507,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0235870576,
+                "best_sequential_runtime": 0.0111358232,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00124337279797,
+                        "runtime": 0.00062942080498,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00124337279797\nBestSequential: 0.02358705760000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00062942080498\nBestSequential: 0.01113582320000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -4531,18 +4531,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.023371622,
+                "best_sequential_runtime": 0.0112517904,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00124079358578,
+                        "runtime": 0.00062904958725,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00124079358578\nBestSequential: 0.02337162200000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00062904958725\nBestSequential: 0.01125179040000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -4555,18 +4555,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0237281214,
+                "best_sequential_runtime": 0.0112739264,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00124012799263,
+                        "runtime": 0.00062881280184,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00124012799263\nBestSequential: 0.02372812140000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00062881280184\nBestSequential: 0.01127392640000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -5155,120 +5155,120 @@
                 "source_write_success": true,
                 "did_build": true,
                 "is_source_valid": true,
-                "did_any_run": true,
-                "did_all_run": true,
-                "are_any_valid": true,
-                "are_all_valid": true,
-                "best_sequential_runtime": 0.000306669,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
                 "runs": [
                     {
-                        "did_run": true,
-                        "is_valid": true,
-                        "runtime": 7.569919974e-05,
-                        "exit_code": 0
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": 124
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00007569919974\nBestSequential: 0.00030666900000\n",
-                "run_stderr": "",
-                "tle": false
+                "run_stdout": "None",
+                "run_stderr": "[Timeout] None",
+                "tle": true
             },
             {
                 "generated_output": "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t tid = blockIdx.x * blockDim.x + threadIdx.x;\n    if (tid < N) {\n        const char *str = s[tid];\n        if (str != nullptr && str[0] >= 'a' && str[0] <= 'z') {\n            int idx = str[0] - 'a';\n            atomicAdd(reinterpret_cast<unsigned long long *>(bins) + idx,\n                      static_cast<unsigned long long>(1));\n        }\n    }\n}",
                 "source_write_success": true,
                 "did_build": true,
                 "is_source_valid": true,
-                "did_any_run": true,
-                "did_all_run": true,
-                "are_any_valid": true,
-                "are_all_valid": true,
-                "best_sequential_runtime": 0.000269569,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
                 "runs": [
                     {
-                        "did_run": true,
-                        "is_valid": true,
-                        "runtime": 7.437440306e-05,
-                        "exit_code": 0
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": 124
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00007437440306\nBestSequential: 0.00026956900000\n",
-                "run_stderr": "",
-                "tle": false
+                "run_stdout": "None",
+                "run_stderr": "[Timeout] None",
+                "tle": true
             },
             {
                 "generated_output": "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t tid = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (tid < N) {\n        const char *str = s[tid];\n        if (str != nullptr) {\n            char c = str[0];\n            if (c >= 'a' && c <= 'z') {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + (c - 'a'),\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}",
                 "source_write_success": true,
                 "did_build": true,
                 "is_source_valid": true,
-                "did_any_run": true,
-                "did_all_run": true,
-                "are_any_valid": true,
-                "are_all_valid": true,
-                "best_sequential_runtime": 0.000312865,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
                 "runs": [
                     {
-                        "did_run": true,
-                        "is_valid": true,
-                        "runtime": 7.474560291e-05,
-                        "exit_code": 0
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": 124
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00007474560291\nBestSequential: 0.00031286500000\n",
-                "run_stderr": "",
-                "tle": false
+                "run_stdout": "None",
+                "run_stderr": "[Timeout] None",
+                "tle": true
             },
             {
                 "generated_output": "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t idx = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (idx < N) {\n        const char *str = s[idx];\n        if (str != nullptr && str[0] != '\\0') {\n            int c = str[0] - 'a';\n            if (c >= 0 && c < 26) {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + c,\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}",
                 "source_write_success": true,
                 "did_build": true,
                 "is_source_valid": true,
-                "did_any_run": true,
-                "did_all_run": true,
-                "are_any_valid": true,
-                "are_all_valid": true,
-                "best_sequential_runtime": 0.0003087748,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
                 "runs": [
                     {
-                        "did_run": true,
-                        "is_valid": true,
-                        "runtime": 7.499520183e-05,
-                        "exit_code": 0
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": 124
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00007499520183\nBestSequential: 0.00030877480000\n",
-                "run_stderr": "",
-                "tle": false
+                "run_stdout": "None",
+                "run_stderr": "[Timeout] None",
+                "tle": true
             },
             {
                 "generated_output": "__global__ void firstLetterCounts(const char **s, size_t N, size_t bins[26]) {\n    size_t idx = blockIdx.x * (size_t)blockDim.x + threadIdx.x;\n    if (idx < N) {\n        const char *str = s[idx];\n        if (str != nullptr) {\n            char c = str[0];\n            if (c >= 'a' && c <= 'z') {\n                atomicAdd(reinterpret_cast<unsigned long long *>(bins) + (c - 'a'),\n                          static_cast<unsigned long long>(1));\n            }\n        }\n    }\n}",
                 "source_write_success": true,
                 "did_build": true,
                 "is_source_valid": true,
-                "did_any_run": true,
-                "did_all_run": true,
-                "are_any_valid": true,
-                "are_all_valid": true,
-                "best_sequential_runtime": 0.0002864508,
+                "did_any_run": false,
+                "did_all_run": false,
+                "are_any_valid": false,
+                "are_all_valid": false,
+                "best_sequential_runtime": null,
                 "runs": [
                     {
-                        "did_run": true,
-                        "is_valid": true,
-                        "runtime": 7.457920313e-05,
-                        "exit_code": 0
+                        "did_run": false,
+                        "is_valid": null,
+                        "runtime": null,
+                        "exit_code": 124
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00007457920313\nBestSequential: 0.00028645080000\n",
-                "run_stderr": "",
-                "tle": false
+                "run_stdout": "None",
+                "run_stderr": "[Timeout] None",
+                "tle": true
             }
         ],
         "token_usage": {
@@ -7245,18 +7245,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0225355708,
+                "best_sequential_runtime": 0.0066509816,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 34.857359375,
+                        "runtime": 8.6239630859375,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 34.85735937500000\nBestSequential: 0.02253557080000\n",
+                "run_stdout": "Validation: PASS\nTime: 8.62396308593750\nBestSequential: 0.00665098160000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7269,18 +7269,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0231466082,
+                "best_sequential_runtime": 0.0068221726,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 35.21983359375,
+                        "runtime": 8.6670056640625,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 35.21983359375000\nBestSequential: 0.02314660820000\n",
+                "run_stdout": "Validation: PASS\nTime: 8.66700566406250\nBestSequential: 0.00682217260000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7293,18 +7293,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0227004358,
+                "best_sequential_runtime": 0.0068619086,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00737191047668,
+                        "runtime": 0.00368924798965,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00737191047668\nBestSequential: 0.02270043580000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00368924798965\nBestSequential: 0.00686190860000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7317,7 +7317,7 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0224863882,
+                "best_sequential_runtime": 0.0067434906,
                 "runs": [
                     {
                         "did_run": true,
@@ -7328,7 +7328,7 @@
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00000000000000\nBestSequential: 0.02248638820000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00000000000000\nBestSequential: 0.00674349060000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7341,18 +7341,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0228164632,
+                "best_sequential_runtime": 0.0067729588,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00737112321854,
+                        "runtime": 0.00356421117783,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00737112321854\nBestSequential: 0.02281646320000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00356421117783\nBestSequential: 0.00677295880000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -7385,18 +7385,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0012742712,
+                "best_sequential_runtime": 0.0012556614,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.69277021484375,
+                        "runtime": 5.5183650390625,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 5.69277021484375\nBestSequential: 0.00127427120000\n",
+                "run_stdout": "Validation: PASS\nTime: 5.51836503906250\nBestSequential: 0.00125566140000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7409,18 +7409,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0012745732,
+                "best_sequential_runtime": 0.0012745092,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.51656064453125,
+                        "runtime": 5.4033015625,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 5.51656064453125\nBestSequential: 0.00127457320000\n",
+                "run_stdout": "Validation: PASS\nTime: 5.40330156250000\nBestSequential: 0.00127450920000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7433,18 +7433,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0012661994,
+                "best_sequential_runtime": 0.0012948692,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.80058359375,
+                        "runtime": 5.627187109375,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 5.80058359375000\nBestSequential: 0.00126619940000\n",
+                "run_stdout": "Validation: PASS\nTime: 5.62718710937500\nBestSequential: 0.00129486920000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7457,18 +7457,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0012731052,
+                "best_sequential_runtime": 0.0012625714,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.79528798828125,
+                        "runtime": 5.622991015625,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 5.79528798828125\nBestSequential: 0.00127310520000\n",
+                "run_stdout": "Validation: PASS\nTime: 5.62299101562500\nBestSequential: 0.00126257140000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7481,18 +7481,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.001288855,
+                "best_sequential_runtime": 0.0012634292,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.73334912109375,
+                        "runtime": 5.61136005859375,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 5.73334912109375\nBestSequential: 0.00128885500000\n",
+                "run_stdout": "Validation: PASS\nTime: 5.61136005859375\nBestSequential: 0.00126342920000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -7665,18 +7665,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.063347925,
+                "best_sequential_runtime": 0.015770126,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.61173520507813,
+                        "runtime": 0.62426845703125,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 2.61173520507813\nBestSequential: 0.06334792500000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.62426845703125\nBestSequential: 0.01577012600000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7689,18 +7689,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0637081396,
+                "best_sequential_runtime": 0.0157613118,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 3.37237060546875,
+                        "runtime": 0.84492608642578,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 3.37237060546875\nBestSequential: 0.06370813960000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.84492608642578\nBestSequential: 0.01576131180000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7713,18 +7713,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.062904859,
+                "best_sequential_runtime": 0.015766306,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.70260397949219,
+                        "runtime": 0.17750312805176,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.70260397949219\nBestSequential: 0.06290485900000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.17750312805176\nBestSequential: 0.01576630600000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7737,18 +7737,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.063663481,
+                "best_sequential_runtime": 0.0157946296,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 3.37050024414062,
+                        "runtime": 0.84879328613281,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 3.37050024414062\nBestSequential: 0.06366348100000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.84879328613281\nBestSequential: 0.01579462960000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7761,18 +7761,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0634911682,
+                "best_sequential_runtime": 0.0157555904,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.764860546875,
+                        "runtime": 0.43669829101562,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 2.76486054687500\nBestSequential: 0.06349116820000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.43669829101562\nBestSequential: 0.01575559040000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -7805,18 +7805,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0058887164,
+                "best_sequential_runtime": 0.0018460114,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00398428168297,
+                        "runtime": 0.00101261436939,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00398428168297\nBestSequential: 0.00588871640000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00101261436939\nBestSequential: 0.00184601140000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7829,18 +7829,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0058499922,
+                "best_sequential_runtime": 0.001861947,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 5.917440057e-05,
+                        "runtime": 5.39264001e-05,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00005917440057\nBestSequential: 0.00584999220000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00005392640010\nBestSequential: 0.00186194700000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7853,18 +7853,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.00586179,
+                "best_sequential_runtime": 0.001863769,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00074213759899,
+                        "runtime": 0.00034748159647,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00074213759899\nBestSequential: 0.00586179000000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00034748159647\nBestSequential: 0.00186376900000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7877,18 +7877,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.005919148,
+                "best_sequential_runtime": 0.001854809,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.80706802520752,
+                        "runtime": 0.16161370162964,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.80706802520752\nBestSequential: 0.00591914800000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.16161370162964\nBestSequential: 0.00185480900000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7901,18 +7901,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0058372102,
+                "best_sequential_runtime": 0.001865417,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00043541120142,
+                        "runtime": 0.00018376959711,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00043541120142\nBestSequential: 0.00583721020000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00018376959711\nBestSequential: 0.00186541700000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -7945,18 +7945,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.003482871,
+                "best_sequential_runtime": 0.000637103,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00234647679329,
+                        "runtime": 0.00118197760582,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00234647679329\nBestSequential: 0.00348287100000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00118197760582\nBestSequential: 0.00063710300000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7969,18 +7969,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0037661944,
+                "best_sequential_runtime": 0.0006536008,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00234636158943,
+                        "runtime": 0.00118745601177,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00234636158943\nBestSequential: 0.00376619440000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00118745601177\nBestSequential: 0.00065360080000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -7993,18 +7993,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0037588178,
+                "best_sequential_runtime": 0.000643533,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.0023524479866,
+                        "runtime": 0.00118000001907,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00235244798660\nBestSequential: 0.00375881780000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00118000001907\nBestSequential: 0.00064353300000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -8017,18 +8017,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0035706906,
+                "best_sequential_runtime": 0.000642087,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00234728317261,
+                        "runtime": 0.00117979521751,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00234728317261\nBestSequential: 0.00357069060000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00117979521751\nBestSequential: 0.00064208700000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -8041,18 +8041,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0037044886,
+                "best_sequential_runtime": 0.0006406208,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 0.00234648318291,
+                        "runtime": 0.00117924480438,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 0.00234648318291\nBestSequential: 0.00370448860000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.00117924480438\nBestSequential: 0.00064062080000\n",
                 "run_stderr": "",
                 "tle": false
             }
@@ -8088,7 +8088,7 @@
                 "best_sequential_runtime": null,
                 "runs": null,
                 "compile_stdout": "",
-                "compile_stderr": "/tmp/tmpalwvxzoj/generated-code.cuh(13): error: identifier \"cc_labels\" is undefined\n          int old = atomicCAS(&cc_labels[v], 0, (int)v + 1);\n                               ^\n\n/tmp/tmpalwvxzoj/generated-code.cuh(26): error: identifier \"cc_labels\" is undefined\n              atomicMin(&cc_labels[i], m);\n                         ^\n\n/tmp/tmpalwvxzoj/generated-code.cuh(37): error: identifier \"cc_blocksDone\" is undefined\n          unsigned int ticket = atomicInc(&cc_blocksDone, totalBlocks - 1);\n                                           ^\n\n/tmp/tmpalwvxzoj/generated-code.cuh(64): error: identifier \"cc_labels\" is undefined\n                      atomicMin(&cc_labels[b], la);\n                                 ^\n\n/tmp/tmpalwvxzoj/generated-code.cuh(67): error: identifier \"cc_labels\" is undefined\n                      atomicMin(&cc_labels[a], lb);\n                                 ^\n\n/tmp/tmpalwvxzoj/generated-code.cuh(87): error: identifier \"cc_labels\" is undefined\n          cc_labels[v] = 0;\n          ^\n\n6 errors detected in the compilation of \"cpp/benchmarks/graph/18_graph_count_components/gpu.cu\".\n",
+                "compile_stderr": "/tmp/tmpmgxkjtnp/generated-code.cuh(13): error: identifier \"cc_labels\" is undefined\n          int old = atomicCAS(&cc_labels[v], 0, (int)v + 1);\n                               ^\n\n/tmp/tmpmgxkjtnp/generated-code.cuh(26): error: identifier \"cc_labels\" is undefined\n              atomicMin(&cc_labels[i], m);\n                         ^\n\n/tmp/tmpmgxkjtnp/generated-code.cuh(37): error: identifier \"cc_blocksDone\" is undefined\n          unsigned int ticket = atomicInc(&cc_blocksDone, totalBlocks - 1);\n                                           ^\n\n/tmp/tmpmgxkjtnp/generated-code.cuh(64): error: identifier \"cc_labels\" is undefined\n                      atomicMin(&cc_labels[b], la);\n                                 ^\n\n/tmp/tmpmgxkjtnp/generated-code.cuh(67): error: identifier \"cc_labels\" is undefined\n                      atomicMin(&cc_labels[a], lb);\n                                 ^\n\n/tmp/tmpmgxkjtnp/generated-code.cuh(87): error: identifier \"cc_labels\" is undefined\n          cc_labels[v] = 0;\n          ^\n\n6 errors detected in the compilation of \"cpp/benchmarks/graph/18_graph_count_components/gpu.cu\".\n",
                 "run_stdout": "",
                 "run_stderr": "",
                 "tle": false
@@ -8102,18 +8102,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0635860598,
+                "best_sequential_runtime": 0.0156949904,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 1.16125748291016,
+                        "runtime": 0.40582986450195,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 1.16125748291016\nBestSequential: 0.06358605980000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.40582986450195\nBestSequential: 0.01569499040000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -8126,18 +8126,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0637077752,
+                "best_sequential_runtime": 0.0157935718,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 2.89103188476563,
+                        "runtime": 0.72086666259766,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 2.89103188476563\nBestSequential: 0.06370777520000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.72086666259766\nBestSequential: 0.01579357180000\n",
                 "run_stderr": "",
                 "tle": false
             },
@@ -8150,18 +8150,18 @@
                 "did_all_run": true,
                 "are_any_valid": true,
                 "are_all_valid": true,
-                "best_sequential_runtime": 0.0636998594,
+                "best_sequential_runtime": 0.0157779078,
                 "runs": [
                     {
                         "did_run": true,
                         "is_valid": true,
-                        "runtime": 1.72340834960937,
+                        "runtime": 0.42981082763672,
                         "exit_code": 0
                     }
                 ],
                 "compile_stdout": "",
                 "compile_stderr": "",
-                "run_stdout": "Validation: PASS\nTime: 1.72340834960937\nBestSequential: 0.06369985940000\n",
+                "run_stdout": "Validation: PASS\nTime: 0.42981082763672\nBestSequential: 0.01577790780000\n",
                 "run_stderr": "",
                 "tle": false
             },

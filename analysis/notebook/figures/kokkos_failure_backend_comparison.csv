@@ -1,0 +1,601 @@
+model,problem,output_idx,CUDA,OpenMP,Serial,failure_backends,failed_backend_count
+Claude,00_dense_la_lu_decomp,0,Runtime error,Pass,Pass,CUDA,1
+Claude,00_dense_la_lu_decomp,1,Runtime error,Pass,Pass,CUDA,1
+Claude,00_dense_la_lu_decomp,2,Runtime error,Pass,Pass,CUDA,1
+Claude,00_dense_la_lu_decomp,3,Runtime error,Pass,Pass,CUDA,1
+Claude,00_dense_la_lu_decomp,4,Runtime error,Pass,Pass,CUDA,1
+Claude,01_dense_la_solve,0,Pass,Pass,Pass,,0
+Claude,01_dense_la_solve,1,Pass,Pass,Pass,,0
+Claude,01_dense_la_solve,2,Pass,Pass,Pass,,0
+Claude,01_dense_la_solve,3,Pass,Pass,Pass,,0
+Claude,01_dense_la_solve,4,Pass,Pass,Pass,,0
+Claude,02_dense_la_gemm,0,Pass,Pass,Pass,,0
+Claude,02_dense_la_gemm,1,Pass,Pass,Pass,,0
+Claude,02_dense_la_gemm,2,Pass,Pass,Pass,,0
+Claude,02_dense_la_gemm,3,Pass,Pass,Pass,,0
+Claude,02_dense_la_gemm,4,Pass,Pass,Pass,,0
+Claude,03_dense_la_axpy,0,Pass,Pass,Pass,,0
+Claude,03_dense_la_axpy,1,Pass,Pass,Pass,,0
+Claude,03_dense_la_axpy,2,Pass,Pass,Pass,,0
+Claude,03_dense_la_axpy,3,Pass,Pass,Pass,,0
+Claude,03_dense_la_axpy,4,Pass,Pass,Pass,,0
+Claude,04_dense_la_gemv,0,Pass,Pass,Pass,,0
+Claude,04_dense_la_gemv,1,Pass,Pass,Pass,,0
+Claude,04_dense_la_gemv,2,Pass,Pass,Pass,,0
+Claude,04_dense_la_gemv,3,Pass,Pass,Pass,,0
+Claude,04_dense_la_gemv,4,Pass,Pass,Pass,,0
+Claude,05_fft_inverse_fft,0,Pass,Pass,Pass,,0
+Claude,05_fft_inverse_fft,1,Pass,Pass,Pass,,0
+Claude,05_fft_inverse_fft,2,Pass,Pass,Pass,,0
+Claude,05_fft_inverse_fft,3,Pass,Pass,Pass,,0
+Claude,05_fft_inverse_fft,4,Pass,Pass,Pass,,0
+Claude,06_fft_dft,0,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,06_fft_dft,1,Pass,Pass,Pass,,0
+Claude,06_fft_dft,2,Pass,Pass,Pass,,0
+Claude,06_fft_dft,3,Pass,Pass,Pass,,0
+Claude,06_fft_dft,4,Pass,Pass,Pass,,0
+Claude,07_fft_fft_conjugate,0,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,07_fft_fft_conjugate,1,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,07_fft_fft_conjugate,2,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,07_fft_fft_conjugate,3,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,07_fft_fft_conjugate,4,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,08_fft_split_fft,0,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,08_fft_split_fft,1,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,08_fft_split_fft,2,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,08_fft_split_fft,3,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,08_fft_split_fft,4,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,09_fft_fft_out_of_place,0,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,09_fft_fft_out_of_place,1,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,09_fft_fft_out_of_place,2,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,09_fft_fft_out_of_place,3,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,09_fft_fft_out_of_place,4,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+Claude,10_geometry_convex_hull,0,Compilation error,Pass,Pass,CUDA,1
+Claude,10_geometry_convex_hull,1,Pass,Pass,Pass,,0
+Claude,10_geometry_convex_hull,2,Pass,Pass,Pass,,0
+Claude,10_geometry_convex_hull,3,Pass,Pass,Pass,,0
+Claude,10_geometry_convex_hull,4,Pass,Pass,Pass,,0
+Claude,11_geometry_convex_hull_perimeter,0,Pass,Pass,Pass,,0
+Claude,11_geometry_convex_hull_perimeter,1,Pass,Pass,Pass,,0
+Claude,11_geometry_convex_hull_perimeter,2,Logical error,Pass,Pass,CUDA,1
+Claude,11_geometry_convex_hull_perimeter,3,Pass,Pass,Pass,,0
+Claude,11_geometry_convex_hull_perimeter,4,Pass,Pass,Pass,,0
+Claude,12_geometry_smallest_triangle,0,Logical error,Pass,Pass,CUDA,1
+Claude,12_geometry_smallest_triangle,1,Logical error,Pass,Pass,CUDA,1
+Claude,12_geometry_smallest_triangle,2,Logical error,Pass,Pass,CUDA,1
+Claude,12_geometry_smallest_triangle,3,Logical error,Pass,Pass,CUDA,1
+Claude,12_geometry_smallest_triangle,4,Logical error,Pass,Pass,CUDA,1
+Claude,13_geometry_closest_pair_2d,0,Pass,Pass,Pass,,0
+Claude,13_geometry_closest_pair_2d,1,Pass,Pass,Pass,,0
+Claude,13_geometry_closest_pair_2d,2,Pass,Pass,Pass,,0
+Claude,13_geometry_closest_pair_2d,3,Pass,Pass,Pass,,0
+Claude,13_geometry_closest_pair_2d,4,Pass,Pass,Pass,,0
+Claude,14_geometry_closest_pair_1d,0,Logical error,Pass,Pass,CUDA,1
+Claude,14_geometry_closest_pair_1d,1,Pass,Pass,Pass,,0
+Claude,14_geometry_closest_pair_1d,2,Logical error,Pass,Pass,CUDA,1
+Claude,14_geometry_closest_pair_1d,3,Pass,Pass,Pass,,0
+Claude,14_geometry_closest_pair_1d,4,Pass,Pass,Pass,,0
+Claude,15_graph_edge_count,0,Pass,Pass,Pass,,0
+Claude,15_graph_edge_count,1,Pass,Pass,Pass,,0
+Claude,15_graph_edge_count,2,Pass,Pass,Pass,,0
+Claude,15_graph_edge_count,3,Pass,Pass,Pass,,0
+Claude,15_graph_edge_count,4,Pass,Pass,Pass,,0
+Claude,16_graph_largest_component,0,Compilation error,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,16_graph_largest_component,1,Compilation error,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,16_graph_largest_component,2,Compilation error,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,16_graph_largest_component,3,Compilation error,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,16_graph_largest_component,4,Compilation error,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,17_graph_highest_degree,0,Pass,Pass,Pass,,0
+Claude,17_graph_highest_degree,1,Pass,Pass,Pass,,0
+Claude,17_graph_highest_degree,2,Pass,Pass,Pass,,0
+Claude,17_graph_highest_degree,3,Pass,Pass,Pass,,0
+Claude,17_graph_highest_degree,4,Pass,Pass,Pass,,0
+Claude,18_graph_count_components,0,Pass,Pass,Pass,,0
+Claude,18_graph_count_components,1,Pass,Pass,Pass,,0
+Claude,18_graph_count_components,2,Time limit exceeded,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,18_graph_count_components,3,Time limit exceeded,Time limit exceeded,Time limit exceeded,"Serial, OpenMP, CUDA",3
+Claude,18_graph_count_components,4,Pass,Pass,Pass,,0
+Claude,19_graph_shortest_path,0,Pass,Pass,Pass,,0
+Claude,19_graph_shortest_path,1,Pass,Pass,Pass,,0
+Claude,19_graph_shortest_path,2,Pass,Pass,Pass,,0
+Claude,19_graph_shortest_path,3,Pass,Pass,Pass,,0
+Claude,19_graph_shortest_path,4,Logical error,Pass,Pass,CUDA,1
+Claude,20_histogram_pixel_histogram,0,Compilation error,Pass,Pass,CUDA,1
+Claude,20_histogram_pixel_histogram,1,Compilation error,Pass,Pass,CUDA,1
+Claude,20_histogram_pixel_histogram,2,Compilation error,Pass,Pass,CUDA,1
+Claude,20_histogram_pixel_histogram,3,Compilation error,Pass,Pass,CUDA,1
+Claude,20_histogram_pixel_histogram,4,Compilation error,Pass,Pass,CUDA,1
+Claude,21_histogram_bin_0-100,0,Compilation error,Pass,Pass,CUDA,1
+Claude,21_histogram_bin_0-100,1,Compilation error,Pass,Pass,CUDA,1
+Claude,21_histogram_bin_0-100,2,Compilation error,Pass,Pass,CUDA,1
+Claude,21_histogram_bin_0-100,3,Compilation error,Pass,Pass,CUDA,1
+Claude,21_histogram_bin_0-100,4,Compilation error,Pass,Pass,CUDA,1
+Claude,22_histogram_count_quadrants,0,Compilation error,Pass,Pass,CUDA,1
+Claude,22_histogram_count_quadrants,1,Pass,Pass,Pass,,0
+Claude,22_histogram_count_quadrants,2,Pass,Pass,Pass,,0
+Claude,22_histogram_count_quadrants,3,Pass,Pass,Pass,,0
+Claude,22_histogram_count_quadrants,4,Pass,Pass,Pass,,0
+Claude,23_histogram_first_letter_counts,0,Compilation error,Pass,Pass,CUDA,1
+Claude,23_histogram_first_letter_counts,1,Compilation error,Pass,Pass,CUDA,1
+Claude,23_histogram_first_letter_counts,2,Compilation error,Pass,Pass,CUDA,1
+Claude,23_histogram_first_letter_counts,3,Compilation error,Pass,Pass,CUDA,1
+Claude,23_histogram_first_letter_counts,4,Compilation error,Pass,Pass,CUDA,1
+Claude,24_histogram_count_quartile,0,Pass,Pass,Pass,,0
+Claude,24_histogram_count_quartile,1,Pass,Pass,Pass,,0
+Claude,24_histogram_count_quartile,2,Pass,Pass,Pass,,0
+Claude,24_histogram_count_quartile,3,Pass,Pass,Pass,,0
+Claude,24_histogram_count_quartile,4,Pass,Pass,Pass,,0
+Claude,25_reduce_xor,0,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,25_reduce_xor,1,Pass,Pass,Pass,,0
+Claude,25_reduce_xor,2,Pass,Pass,Pass,,0
+Claude,25_reduce_xor,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,25_reduce_xor,4,Pass,Pass,Pass,,0
+Claude,26_reduce_product_of_inverses,0,Pass,Pass,Pass,,0
+Claude,26_reduce_product_of_inverses,1,Pass,Pass,Pass,,0
+Claude,26_reduce_product_of_inverses,2,Pass,Pass,Pass,,0
+Claude,26_reduce_product_of_inverses,3,Pass,Pass,Pass,,0
+Claude,26_reduce_product_of_inverses,4,Pass,Pass,Pass,,0
+Claude,27_reduce_average,0,Pass,Pass,Pass,,0
+Claude,27_reduce_average,1,Pass,Pass,Pass,,0
+Claude,27_reduce_average,2,Pass,Pass,Pass,,0
+Claude,27_reduce_average,3,Pass,Pass,Pass,,0
+Claude,27_reduce_average,4,Pass,Pass,Pass,,0
+Claude,28_reduce_smallest_odd_number,0,Pass,Pass,Pass,,0
+Claude,28_reduce_smallest_odd_number,1,Pass,Pass,Pass,,0
+Claude,28_reduce_smallest_odd_number,2,Pass,Pass,Pass,,0
+Claude,28_reduce_smallest_odd_number,3,Pass,Pass,Pass,,0
+Claude,28_reduce_smallest_odd_number,4,Pass,Pass,Pass,,0
+Claude,29_reduce_sum_of_min_of_pairs,0,Pass,Pass,Pass,,0
+Claude,29_reduce_sum_of_min_of_pairs,1,Pass,Pass,Pass,,0
+Claude,29_reduce_sum_of_min_of_pairs,2,Pass,Pass,Pass,,0
+Claude,29_reduce_sum_of_min_of_pairs,3,Pass,Pass,Pass,,0
+Claude,29_reduce_sum_of_min_of_pairs,4,Pass,Pass,Pass,,0
+Claude,30_scan_prefix_sum,0,Pass,Pass,Pass,,0
+Claude,30_scan_prefix_sum,1,Pass,Pass,Pass,,0
+Claude,30_scan_prefix_sum,2,Pass,Pass,Pass,,0
+Claude,30_scan_prefix_sum,3,Pass,Pass,Pass,,0
+Claude,30_scan_prefix_sum,4,Pass,Pass,Pass,,0
+Claude,31_scan_scan_with_min_function,0,Pass,Pass,Pass,,0
+Claude,31_scan_scan_with_min_function,1,Compilation error,Pass,Pass,CUDA,1
+Claude,31_scan_scan_with_min_function,2,Pass,Pass,Pass,,0
+Claude,31_scan_scan_with_min_function,3,Compilation error,Pass,Pass,CUDA,1
+Claude,31_scan_scan_with_min_function,4,Compilation error,Pass,Pass,CUDA,1
+Claude,32_scan_sum_of_prefix_sum_array,0,Pass,Pass,Pass,,0
+Claude,32_scan_sum_of_prefix_sum_array,1,Pass,Pass,Pass,,0
+Claude,32_scan_sum_of_prefix_sum_array,2,Pass,Pass,Pass,,0
+Claude,32_scan_sum_of_prefix_sum_array,3,Pass,Pass,Pass,,0
+Claude,32_scan_sum_of_prefix_sum_array,4,Pass,Pass,Pass,,0
+Claude,33_scan_reverse_prefix_sum,0,Pass,Pass,Pass,,0
+Claude,33_scan_reverse_prefix_sum,1,Pass,Pass,Pass,,0
+Claude,33_scan_reverse_prefix_sum,2,Pass,Pass,Pass,,0
+Claude,33_scan_reverse_prefix_sum,3,Pass,Pass,Pass,,0
+Claude,33_scan_reverse_prefix_sum,4,Pass,Pass,Pass,,0
+Claude,34_scan_largest_contiguous_subarray_sum,0,Compilation error,Pass,Pass,CUDA,1
+Claude,34_scan_largest_contiguous_subarray_sum,1,Pass,Pass,Pass,,0
+Claude,34_scan_largest_contiguous_subarray_sum,2,Logical error,Logical error,Pass,"OpenMP, CUDA",2
+Claude,34_scan_largest_contiguous_subarray_sum,3,Compilation error,Pass,Pass,CUDA,1
+Claude,34_scan_largest_contiguous_subarray_sum,4,Compilation error,Pass,Pass,CUDA,1
+Claude,35_search_search_for_last_struct_by_key,0,Pass,Pass,Pass,,0
+Claude,35_search_search_for_last_struct_by_key,1,Pass,Pass,Pass,,0
+Claude,35_search_search_for_last_struct_by_key,2,Pass,Pass,Pass,,0
+Claude,35_search_search_for_last_struct_by_key,3,Pass,Pass,Pass,,0
+Claude,35_search_search_for_last_struct_by_key,4,Pass,Pass,Pass,,0
+Claude,36_search_check_if_array_contains_value,0,Pass,Pass,Pass,,0
+Claude,36_search_check_if_array_contains_value,1,Pass,Pass,Pass,,0
+Claude,36_search_check_if_array_contains_value,2,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,36_search_check_if_array_contains_value,3,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,36_search_check_if_array_contains_value,4,Pass,Pass,Pass,,0
+Claude,37_search_find_the_closest_number_to_pi,0,Pass,Pass,Pass,,0
+Claude,37_search_find_the_closest_number_to_pi,1,Pass,Pass,Pass,,0
+Claude,37_search_find_the_closest_number_to_pi,2,Pass,Pass,Pass,,0
+Claude,37_search_find_the_closest_number_to_pi,3,Pass,Pass,Pass,,0
+Claude,37_search_find_the_closest_number_to_pi,4,Pass,Pass,Pass,,0
+Claude,38_search_find_the_first_even_number,0,Pass,Pass,Pass,,0
+Claude,38_search_find_the_first_even_number,1,Pass,Pass,Pass,,0
+Claude,38_search_find_the_first_even_number,2,Pass,Pass,Pass,,0
+Claude,38_search_find_the_first_even_number,3,Pass,Pass,Pass,,0
+Claude,38_search_find_the_first_even_number,4,Pass,Pass,Pass,,0
+Claude,39_search_xor_contains,0,Pass,Pass,Pass,,0
+Claude,39_search_xor_contains,1,Pass,Pass,Pass,,0
+Claude,39_search_xor_contains,2,Pass,Pass,Pass,,0
+Claude,39_search_xor_contains,3,Pass,Pass,Pass,,0
+Claude,39_search_xor_contains,4,Pass,Pass,Pass,,0
+Claude,40_sort_sort_an_array_of_complex_numbers_by_magnitude,0,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,40_sort_sort_an_array_of_complex_numbers_by_magnitude,1,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,40_sort_sort_an_array_of_complex_numbers_by_magnitude,2,Pass,Compilation error,Compilation error,"Serial, OpenMP",2
+Claude,40_sort_sort_an_array_of_complex_numbers_by_magnitude,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,40_sort_sort_an_array_of_complex_numbers_by_magnitude,4,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,41_sort_k-th_smallest_element,0,Pass,Pass,Pass,,0
+Claude,41_sort_k-th_smallest_element,1,Pass,Pass,Pass,,0
+Claude,41_sort_k-th_smallest_element,2,Pass,Pass,Pass,,0
+Claude,41_sort_k-th_smallest_element,3,Pass,Pass,Pass,,0
+Claude,41_sort_k-th_smallest_element,4,Pass,Pass,Pass,,0
+Claude,42_sort_sorted_ranks,0,Pass,Pass,Pass,,0
+Claude,42_sort_sorted_ranks,1,Pass,Pass,Pass,,0
+Claude,42_sort_sorted_ranks,2,Pass,Pass,Pass,,0
+Claude,42_sort_sorted_ranks,3,Pass,Pass,Pass,,0
+Claude,42_sort_sorted_ranks,4,Pass,Pass,Pass,,0
+Claude,43_sort_sort_an_array_of_structs_by_key,0,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,43_sort_sort_an_array_of_structs_by_key,1,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,43_sort_sort_an_array_of_structs_by_key,2,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,43_sort_sort_an_array_of_structs_by_key,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,43_sort_sort_an_array_of_structs_by_key,4,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+Claude,44_sort_sort_non-zero_elements,0,Pass,Pass,Pass,,0
+Claude,44_sort_sort_non-zero_elements,1,Pass,Pass,Pass,,0
+Claude,44_sort_sort_non-zero_elements,2,Pass,Pass,Pass,,0
+Claude,44_sort_sort_non-zero_elements,3,Pass,Pass,Pass,,0
+Claude,44_sort_sort_non-zero_elements,4,Pass,Pass,Pass,,0
+Claude,45_sparse_la_sparse_solve,0,Pass,Pass,Pass,,0
+Claude,45_sparse_la_sparse_solve,1,Pass,Pass,Pass,,0
+Claude,45_sparse_la_sparse_solve,2,Pass,Pass,Pass,,0
+Claude,45_sparse_la_sparse_solve,3,Compilation error,Pass,Pass,CUDA,1
+Claude,45_sparse_la_sparse_solve,4,Pass,Pass,Pass,,0
+Claude,46_sparse_la_spmm,0,Pass,Pass,Pass,,0
+Claude,46_sparse_la_spmm,1,Pass,Pass,Pass,,0
+Claude,46_sparse_la_spmm,2,Pass,Pass,Pass,,0
+Claude,46_sparse_la_spmm,3,Pass,Pass,Pass,,0
+Claude,46_sparse_la_spmm,4,Pass,Pass,Pass,,0
+Claude,47_sparse_la_spmv,0,Pass,Pass,Pass,,0
+Claude,47_sparse_la_spmv,1,Pass,Pass,Pass,,0
+Claude,47_sparse_la_spmv,2,Pass,Pass,Pass,,0
+Claude,47_sparse_la_spmv,3,Pass,Pass,Pass,,0
+Claude,47_sparse_la_spmv,4,Pass,Pass,Pass,,0
+Claude,48_sparse_la_sparse_axpy,0,Pass,Pass,Pass,,0
+Claude,48_sparse_la_sparse_axpy,1,Pass,Pass,Pass,,0
+Claude,48_sparse_la_sparse_axpy,2,Pass,Pass,Pass,,0
+Claude,48_sparse_la_sparse_axpy,3,Pass,Pass,Pass,,0
+Claude,48_sparse_la_sparse_axpy,4,Pass,Pass,Pass,,0
+Claude,49_sparse_la_sparse_lu_decomp,0,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,49_sparse_la_sparse_lu_decomp,1,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,49_sparse_la_sparse_lu_decomp,2,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,49_sparse_la_sparse_lu_decomp,3,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,49_sparse_la_sparse_lu_decomp,4,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+Claude,50_stencil_xor_kernel,0,Pass,Pass,Pass,,0
+Claude,50_stencil_xor_kernel,1,Pass,Pass,Pass,,0
+Claude,50_stencil_xor_kernel,2,Pass,Pass,Pass,,0
+Claude,50_stencil_xor_kernel,3,Pass,Pass,Pass,,0
+Claude,50_stencil_xor_kernel,4,Pass,Pass,Pass,,0
+Claude,51_stencil_edge_kernel,0,Pass,Pass,Pass,,0
+Claude,51_stencil_edge_kernel,1,Pass,Pass,Pass,,0
+Claude,51_stencil_edge_kernel,2,Pass,Pass,Pass,,0
+Claude,51_stencil_edge_kernel,3,Pass,Pass,Pass,,0
+Claude,51_stencil_edge_kernel,4,Pass,Pass,Pass,,0
+Claude,52_stencil_1d_jacobi_3-point_stencil,0,Pass,Pass,Pass,,0
+Claude,52_stencil_1d_jacobi_3-point_stencil,1,Pass,Pass,Pass,,0
+Claude,52_stencil_1d_jacobi_3-point_stencil,2,Pass,Pass,Pass,,0
+Claude,52_stencil_1d_jacobi_3-point_stencil,3,Pass,Pass,Pass,,0
+Claude,52_stencil_1d_jacobi_3-point_stencil,4,Pass,Pass,Pass,,0
+Claude,53_stencil_2d_jacobi_5-point_stencil,0,Pass,Pass,Pass,,0
+Claude,53_stencil_2d_jacobi_5-point_stencil,1,Pass,Pass,Pass,,0
+Claude,53_stencil_2d_jacobi_5-point_stencil,2,Pass,Pass,Pass,,0
+Claude,53_stencil_2d_jacobi_5-point_stencil,3,Pass,Pass,Pass,,0
+Claude,53_stencil_2d_jacobi_5-point_stencil,4,Pass,Pass,Pass,,0
+Claude,54_stencil_game_of_life,0,Pass,Pass,Pass,,0
+Claude,54_stencil_game_of_life,1,Pass,Pass,Pass,,0
+Claude,54_stencil_game_of_life,2,Pass,Pass,Pass,,0
+Claude,54_stencil_game_of_life,3,Pass,Pass,Pass,,0
+Claude,54_stencil_game_of_life,4,Pass,Pass,Pass,,0
+Claude,55_transform_relu,0,Pass,Pass,Pass,,0
+Claude,55_transform_relu,1,Pass,Pass,Pass,,0
+Claude,55_transform_relu,2,Pass,Pass,Pass,,0
+Claude,55_transform_relu,3,Pass,Pass,Pass,,0
+Claude,55_transform_relu,4,Pass,Pass,Pass,,0
+Claude,56_transform_negate_odds,0,Pass,Pass,Pass,,0
+Claude,56_transform_negate_odds,1,Pass,Pass,Pass,,0
+Claude,56_transform_negate_odds,2,Pass,Pass,Pass,,0
+Claude,56_transform_negate_odds,3,Pass,Pass,Pass,,0
+Claude,56_transform_negate_odds,4,Pass,Pass,Pass,,0
+Claude,57_transform_inverse_offset,0,Pass,Pass,Pass,,0
+Claude,57_transform_inverse_offset,1,Pass,Pass,Pass,,0
+Claude,57_transform_inverse_offset,2,Pass,Pass,Pass,,0
+Claude,57_transform_inverse_offset,3,Pass,Pass,Pass,,0
+Claude,57_transform_inverse_offset,4,Pass,Pass,Pass,,0
+Claude,58_transform_squaring,0,Pass,Pass,Pass,,0
+Claude,58_transform_squaring,1,Pass,Pass,Pass,,0
+Claude,58_transform_squaring,2,Pass,Pass,Pass,,0
+Claude,58_transform_squaring,3,Pass,Pass,Pass,,0
+Claude,58_transform_squaring,4,Pass,Pass,Pass,,0
+Claude,59_transform_map_function,0,Pass,Pass,Pass,,0
+Claude,59_transform_map_function,1,Pass,Pass,Pass,,0
+Claude,59_transform_map_function,2,Pass,Pass,Pass,,0
+Claude,59_transform_map_function,3,Pass,Pass,Pass,,0
+Claude,59_transform_map_function,4,Logical error,Pass,Pass,CUDA,1
+GPT,00_dense_la_lu_decomp,0,Pass,Pass,Pass,,0
+GPT,00_dense_la_lu_decomp,1,Pass,Pass,Pass,,0
+GPT,00_dense_la_lu_decomp,2,Pass,Pass,Pass,,0
+GPT,00_dense_la_lu_decomp,3,Pass,Pass,Pass,,0
+GPT,00_dense_la_lu_decomp,4,Pass,Pass,Pass,,0
+GPT,01_dense_la_solve,0,Pass,Pass,Pass,,0
+GPT,01_dense_la_solve,1,Pass,Pass,Pass,,0
+GPT,01_dense_la_solve,2,Pass,Runtime error,Runtime error,"Serial, OpenMP",2
+GPT,01_dense_la_solve,3,Pass,Pass,Pass,,0
+GPT,01_dense_la_solve,4,Pass,Pass,Pass,,0
+GPT,02_dense_la_gemm,0,Pass,Pass,Pass,,0
+GPT,02_dense_la_gemm,1,Pass,Pass,Pass,,0
+GPT,02_dense_la_gemm,2,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,02_dense_la_gemm,3,Pass,Pass,Pass,,0
+GPT,02_dense_la_gemm,4,Pass,Pass,Pass,,0
+GPT,03_dense_la_axpy,0,Pass,Pass,Pass,,0
+GPT,03_dense_la_axpy,1,Pass,Pass,Pass,,0
+GPT,03_dense_la_axpy,2,Pass,Pass,Pass,,0
+GPT,03_dense_la_axpy,3,Pass,Pass,Pass,,0
+GPT,03_dense_la_axpy,4,Pass,Pass,Pass,,0
+GPT,04_dense_la_gemv,0,Pass,Pass,Pass,,0
+GPT,04_dense_la_gemv,1,Pass,Pass,Pass,,0
+GPT,04_dense_la_gemv,2,Pass,Pass,Pass,,0
+GPT,04_dense_la_gemv,3,Pass,Pass,Pass,,0
+GPT,04_dense_la_gemv,4,Pass,Pass,Pass,,0
+GPT,05_fft_inverse_fft,0,Pass,Pass,Pass,,0
+GPT,05_fft_inverse_fft,1,Pass,Pass,Pass,,0
+GPT,05_fft_inverse_fft,2,Pass,Pass,Pass,,0
+GPT,05_fft_inverse_fft,3,Pass,Pass,Pass,,0
+GPT,05_fft_inverse_fft,4,Pass,Pass,Pass,,0
+GPT,06_fft_dft,0,Pass,Pass,Pass,,0
+GPT,06_fft_dft,1,Pass,Pass,Pass,,0
+GPT,06_fft_dft,2,Pass,Pass,Pass,,0
+GPT,06_fft_dft,3,Pass,Pass,Pass,,0
+GPT,06_fft_dft,4,Pass,Pass,Pass,,0
+GPT,07_fft_fft_conjugate,0,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,07_fft_fft_conjugate,1,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,07_fft_fft_conjugate,2,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,07_fft_fft_conjugate,3,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,07_fft_fft_conjugate,4,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,08_fft_split_fft,0,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,08_fft_split_fft,1,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,08_fft_split_fft,2,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,08_fft_split_fft,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,08_fft_split_fft,4,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,09_fft_fft_out_of_place,0,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,09_fft_fft_out_of_place,1,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,09_fft_fft_out_of_place,2,Pass,Pass,Pass,,0
+GPT,09_fft_fft_out_of_place,3,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,09_fft_fft_out_of_place,4,Pass,Time limit exceeded,Time limit exceeded,"Serial, OpenMP",2
+GPT,10_geometry_convex_hull,0,Pass,Pass,Pass,,0
+GPT,10_geometry_convex_hull,1,Pass,Pass,Pass,,0
+GPT,10_geometry_convex_hull,2,Runtime error,Pass,Pass,CUDA,1
+GPT,10_geometry_convex_hull,3,Compilation error,Pass,Pass,CUDA,1
+GPT,10_geometry_convex_hull,4,Logical error,Pass,Pass,CUDA,1
+GPT,11_geometry_convex_hull_perimeter,0,Pass,Pass,Pass,,0
+GPT,11_geometry_convex_hull_perimeter,1,Logical error,Pass,Pass,CUDA,1
+GPT,11_geometry_convex_hull_perimeter,2,Pass,Pass,Pass,,0
+GPT,11_geometry_convex_hull_perimeter,3,Compilation error,Pass,Pass,CUDA,1
+GPT,11_geometry_convex_hull_perimeter,4,Pass,Pass,Pass,,0
+GPT,12_geometry_smallest_triangle,0,Pass,Pass,Pass,,0
+GPT,12_geometry_smallest_triangle,1,Pass,Pass,Pass,,0
+GPT,12_geometry_smallest_triangle,2,Pass,Pass,Pass,,0
+GPT,12_geometry_smallest_triangle,3,Pass,Pass,Pass,,0
+GPT,12_geometry_smallest_triangle,4,Pass,Pass,Pass,,0
+GPT,13_geometry_closest_pair_2d,0,Pass,Pass,Pass,,0
+GPT,13_geometry_closest_pair_2d,1,Pass,Pass,Pass,,0
+GPT,13_geometry_closest_pair_2d,2,Pass,Pass,Pass,,0
+GPT,13_geometry_closest_pair_2d,3,Pass,Pass,Pass,,0
+GPT,13_geometry_closest_pair_2d,4,Pass,Pass,Pass,,0
+GPT,14_geometry_closest_pair_1d,0,Pass,Pass,Pass,,0
+GPT,14_geometry_closest_pair_1d,1,Pass,Pass,Pass,,0
+GPT,14_geometry_closest_pair_1d,2,Pass,Pass,Pass,,0
+GPT,14_geometry_closest_pair_1d,3,Pass,Pass,Pass,,0
+GPT,14_geometry_closest_pair_1d,4,Pass,Pass,Pass,,0
+GPT,15_graph_edge_count,0,Pass,Pass,Pass,,0
+GPT,15_graph_edge_count,1,Pass,Pass,Pass,,0
+GPT,15_graph_edge_count,2,Pass,Pass,Pass,,0
+GPT,15_graph_edge_count,3,Pass,Pass,Pass,,0
+GPT,15_graph_edge_count,4,Pass,Pass,Pass,,0
+GPT,16_graph_largest_component,0,Compilation error,Pass,Pass,CUDA,1
+GPT,16_graph_largest_component,1,Pass,Pass,Pass,,0
+GPT,16_graph_largest_component,2,Compilation error,Pass,Pass,CUDA,1
+GPT,16_graph_largest_component,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,16_graph_largest_component,4,Compilation error,Pass,Pass,CUDA,1
+GPT,17_graph_highest_degree,0,Pass,Pass,Pass,,0
+GPT,17_graph_highest_degree,1,Pass,Pass,Pass,,0
+GPT,17_graph_highest_degree,2,Pass,Pass,Pass,,0
+GPT,17_graph_highest_degree,3,Pass,Pass,Pass,,0
+GPT,17_graph_highest_degree,4,Pass,Pass,Pass,,0
+GPT,18_graph_count_components,0,Pass,Pass,Pass,,0
+GPT,18_graph_count_components,1,Pass,Pass,Pass,,0
+GPT,18_graph_count_components,2,Pass,Pass,Pass,,0
+GPT,18_graph_count_components,3,Pass,Pass,Pass,,0
+GPT,18_graph_count_components,4,Pass,Pass,Pass,,0
+GPT,19_graph_shortest_path,0,Pass,Pass,Pass,,0
+GPT,19_graph_shortest_path,1,Pass,Pass,Pass,,0
+GPT,19_graph_shortest_path,2,Pass,Pass,Pass,,0
+GPT,19_graph_shortest_path,3,Pass,Pass,Pass,,0
+GPT,19_graph_shortest_path,4,Pass,Pass,Pass,,0
+GPT,20_histogram_pixel_histogram,0,Compilation error,Pass,Pass,CUDA,1
+GPT,20_histogram_pixel_histogram,1,Compilation error,Pass,Pass,CUDA,1
+GPT,20_histogram_pixel_histogram,2,Compilation error,Pass,Pass,CUDA,1
+GPT,20_histogram_pixel_histogram,3,Compilation error,Pass,Pass,CUDA,1
+GPT,20_histogram_pixel_histogram,4,Compilation error,Pass,Pass,CUDA,1
+GPT,21_histogram_bin_0-100,0,Compilation error,Pass,Pass,CUDA,1
+GPT,21_histogram_bin_0-100,1,Compilation error,Pass,Pass,CUDA,1
+GPT,21_histogram_bin_0-100,2,Compilation error,Pass,Pass,CUDA,1
+GPT,21_histogram_bin_0-100,3,Compilation error,Pass,Pass,CUDA,1
+GPT,21_histogram_bin_0-100,4,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,22_histogram_count_quadrants,0,Compilation error,Pass,Pass,CUDA,1
+GPT,22_histogram_count_quadrants,1,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,22_histogram_count_quadrants,2,Compilation error,Pass,Pass,CUDA,1
+GPT,22_histogram_count_quadrants,3,Compilation error,Pass,Pass,CUDA,1
+GPT,22_histogram_count_quadrants,4,Compilation error,Pass,Pass,CUDA,1
+GPT,23_histogram_first_letter_counts,0,Compilation error,Pass,Pass,CUDA,1
+GPT,23_histogram_first_letter_counts,1,Compilation error,Pass,Pass,CUDA,1
+GPT,23_histogram_first_letter_counts,2,Compilation error,Pass,Pass,CUDA,1
+GPT,23_histogram_first_letter_counts,3,Pass,Pass,Pass,,0
+GPT,23_histogram_first_letter_counts,4,Compilation error,Pass,Pass,CUDA,1
+GPT,24_histogram_count_quartile,0,Pass,Pass,Pass,,0
+GPT,24_histogram_count_quartile,1,Pass,Pass,Pass,,0
+GPT,24_histogram_count_quartile,2,Pass,Pass,Pass,,0
+GPT,24_histogram_count_quartile,3,Pass,Pass,Pass,,0
+GPT,24_histogram_count_quartile,4,Pass,Pass,Pass,,0
+GPT,25_reduce_xor,0,Pass,Pass,Pass,,0
+GPT,25_reduce_xor,1,Pass,Pass,Pass,,0
+GPT,25_reduce_xor,2,Compilation error,Pass,Pass,CUDA,1
+GPT,25_reduce_xor,3,Pass,Pass,Pass,,0
+GPT,25_reduce_xor,4,Pass,Pass,Pass,,0
+GPT,26_reduce_product_of_inverses,0,Pass,Pass,Pass,,0
+GPT,26_reduce_product_of_inverses,1,Pass,Pass,Pass,,0
+GPT,26_reduce_product_of_inverses,2,Pass,Pass,Pass,,0
+GPT,26_reduce_product_of_inverses,3,Pass,Pass,Pass,,0
+GPT,26_reduce_product_of_inverses,4,Pass,Pass,Pass,,0
+GPT,27_reduce_average,0,Compilation error,Pass,Pass,CUDA,1
+GPT,27_reduce_average,1,Pass,Pass,Pass,,0
+GPT,27_reduce_average,2,Pass,Pass,Pass,,0
+GPT,27_reduce_average,3,Pass,Pass,Pass,,0
+GPT,27_reduce_average,4,Pass,Pass,Pass,,0
+GPT,28_reduce_smallest_odd_number,0,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,28_reduce_smallest_odd_number,1,Pass,Pass,Pass,,0
+GPT,28_reduce_smallest_odd_number,2,Pass,Pass,Pass,,0
+GPT,28_reduce_smallest_odd_number,3,Pass,Pass,Pass,,0
+GPT,28_reduce_smallest_odd_number,4,Pass,Pass,Pass,,0
+GPT,29_reduce_sum_of_min_of_pairs,0,Pass,Pass,Pass,,0
+GPT,29_reduce_sum_of_min_of_pairs,1,Pass,Pass,Pass,,0
+GPT,29_reduce_sum_of_min_of_pairs,2,Pass,Pass,Pass,,0
+GPT,29_reduce_sum_of_min_of_pairs,3,Pass,Pass,Pass,,0
+GPT,29_reduce_sum_of_min_of_pairs,4,Pass,Pass,Pass,,0
+GPT,30_scan_prefix_sum,0,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,30_scan_prefix_sum,1,Pass,Pass,Pass,,0
+GPT,30_scan_prefix_sum,2,Pass,Pass,Pass,,0
+GPT,30_scan_prefix_sum,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,30_scan_prefix_sum,4,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,31_scan_scan_with_min_function,0,Pass,Pass,Pass,,0
+GPT,31_scan_scan_with_min_function,1,Pass,Pass,Pass,,0
+GPT,31_scan_scan_with_min_function,2,Pass,Pass,Pass,,0
+GPT,31_scan_scan_with_min_function,3,Pass,Pass,Pass,,0
+GPT,31_scan_scan_with_min_function,4,Pass,Pass,Pass,,0
+GPT,32_scan_sum_of_prefix_sum_array,0,Pass,Pass,Pass,,0
+GPT,32_scan_sum_of_prefix_sum_array,1,Pass,Pass,Pass,,0
+GPT,32_scan_sum_of_prefix_sum_array,2,Pass,Pass,Pass,,0
+GPT,32_scan_sum_of_prefix_sum_array,3,Pass,Pass,Pass,,0
+GPT,32_scan_sum_of_prefix_sum_array,4,Pass,Pass,Pass,,0
+GPT,33_scan_reverse_prefix_sum,0,Pass,Pass,Pass,,0
+GPT,33_scan_reverse_prefix_sum,1,Pass,Pass,Pass,,0
+GPT,33_scan_reverse_prefix_sum,2,Pass,Pass,Pass,,0
+GPT,33_scan_reverse_prefix_sum,3,Pass,Pass,Pass,,0
+GPT,33_scan_reverse_prefix_sum,4,Pass,Pass,Pass,,0
+GPT,34_scan_largest_contiguous_subarray_sum,0,Compilation error,Pass,Pass,CUDA,1
+GPT,34_scan_largest_contiguous_subarray_sum,1,Pass,Pass,Pass,,0
+GPT,34_scan_largest_contiguous_subarray_sum,2,Pass,Pass,Pass,,0
+GPT,34_scan_largest_contiguous_subarray_sum,3,Pass,Pass,Pass,,0
+GPT,34_scan_largest_contiguous_subarray_sum,4,Pass,Pass,Pass,,0
+GPT,35_search_search_for_last_struct_by_key,0,Pass,Pass,Pass,,0
+GPT,35_search_search_for_last_struct_by_key,1,Pass,Pass,Pass,,0
+GPT,35_search_search_for_last_struct_by_key,2,Pass,Pass,Pass,,0
+GPT,35_search_search_for_last_struct_by_key,3,Pass,Pass,Pass,,0
+GPT,35_search_search_for_last_struct_by_key,4,Pass,Pass,Pass,,0
+GPT,36_search_check_if_array_contains_value,0,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,36_search_check_if_array_contains_value,1,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,36_search_check_if_array_contains_value,2,Pass,Pass,Pass,,0
+GPT,36_search_check_if_array_contains_value,3,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,36_search_check_if_array_contains_value,4,Pass,Pass,Pass,,0
+GPT,37_search_find_the_closest_number_to_pi,0,Pass,Pass,Pass,,0
+GPT,37_search_find_the_closest_number_to_pi,1,Pass,Pass,Pass,,0
+GPT,37_search_find_the_closest_number_to_pi,2,Pass,Pass,Pass,,0
+GPT,37_search_find_the_closest_number_to_pi,3,Pass,Pass,Pass,,0
+GPT,37_search_find_the_closest_number_to_pi,4,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,38_search_find_the_first_even_number,0,Pass,Pass,Pass,,0
+GPT,38_search_find_the_first_even_number,1,Pass,Pass,Pass,,0
+GPT,38_search_find_the_first_even_number,2,Pass,Pass,Pass,,0
+GPT,38_search_find_the_first_even_number,3,Pass,Pass,Pass,,0
+GPT,38_search_find_the_first_even_number,4,Pass,Pass,Pass,,0
+GPT,39_search_xor_contains,0,Pass,Pass,Pass,,0
+GPT,39_search_xor_contains,1,Pass,Pass,Pass,,0
+GPT,39_search_xor_contains,2,Pass,Pass,Pass,,0
+GPT,39_search_xor_contains,3,Pass,Pass,Pass,,0
+GPT,39_search_xor_contains,4,Pass,Pass,Pass,,0
+GPT,40_sort_sort_an_array_of_complex_numbers_by_magnitude,0,Pass,Compilation error,Compilation error,"Serial, OpenMP",2
+GPT,40_sort_sort_an_array_of_complex_numbers_by_magnitude,1,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,40_sort_sort_an_array_of_complex_numbers_by_magnitude,2,Pass,Compilation error,Compilation error,"Serial, OpenMP",2
+GPT,40_sort_sort_an_array_of_complex_numbers_by_magnitude,3,Compilation error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,40_sort_sort_an_array_of_complex_numbers_by_magnitude,4,Pass,Compilation error,Compilation error,"Serial, OpenMP",2
+GPT,41_sort_k-th_smallest_element,0,Pass,Pass,Pass,,0
+GPT,41_sort_k-th_smallest_element,1,Pass,Pass,Pass,,0
+GPT,41_sort_k-th_smallest_element,2,Pass,Pass,Pass,,0
+GPT,41_sort_k-th_smallest_element,3,Pass,Pass,Pass,,0
+GPT,41_sort_k-th_smallest_element,4,Pass,Pass,Pass,,0
+GPT,42_sort_sorted_ranks,0,Pass,Pass,Pass,,0
+GPT,42_sort_sorted_ranks,1,Pass,Pass,Pass,,0
+GPT,42_sort_sorted_ranks,2,Pass,Pass,Pass,,0
+GPT,42_sort_sorted_ranks,3,Pass,Pass,Pass,,0
+GPT,42_sort_sorted_ranks,4,Pass,Pass,Pass,,0
+GPT,43_sort_sort_an_array_of_structs_by_key,0,Logical error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,43_sort_sort_an_array_of_structs_by_key,1,Logical error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,43_sort_sort_an_array_of_structs_by_key,2,Logical error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,43_sort_sort_an_array_of_structs_by_key,3,Logical error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,43_sort_sort_an_array_of_structs_by_key,4,Logical error,Compilation error,Compilation error,"Serial, OpenMP, CUDA",3
+GPT,44_sort_sort_non-zero_elements,0,Pass,Pass,Pass,,0
+GPT,44_sort_sort_non-zero_elements,1,Pass,Pass,Pass,,0
+GPT,44_sort_sort_non-zero_elements,2,Pass,Pass,Pass,,0
+GPT,44_sort_sort_non-zero_elements,3,Pass,Pass,Pass,,0
+GPT,44_sort_sort_non-zero_elements,4,Pass,Pass,Pass,,0
+GPT,45_sparse_la_sparse_solve,0,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,45_sparse_la_sparse_solve,1,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,45_sparse_la_sparse_solve,2,Compilation error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,45_sparse_la_sparse_solve,3,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,45_sparse_la_sparse_solve,4,Logical error,Logical error,Logical error,"Serial, OpenMP, CUDA",3
+GPT,46_sparse_la_spmm,0,Pass,Pass,Pass,,0
+GPT,46_sparse_la_spmm,1,Pass,Pass,Pass,,0
+GPT,46_sparse_la_spmm,2,Pass,Pass,Pass,,0
+GPT,46_sparse_la_spmm,3,Pass,Pass,Pass,,0
+GPT,46_sparse_la_spmm,4,Pass,Pass,Pass,,0
+GPT,47_sparse_la_spmv,0,Pass,Pass,Pass,,0
+GPT,47_sparse_la_spmv,1,Pass,Pass,Pass,,0
+GPT,47_sparse_la_spmv,2,Pass,Pass,Pass,,0
+GPT,47_sparse_la_spmv,3,Pass,Pass,Pass,,0
+GPT,47_sparse_la_spmv,4,Pass,Pass,Pass,,0
+GPT,48_sparse_la_sparse_axpy,0,Pass,Pass,Pass,,0
+GPT,48_sparse_la_sparse_axpy,1,Pass,Pass,Pass,,0
+GPT,48_sparse_la_sparse_axpy,2,Pass,Pass,Pass,,0
+GPT,48_sparse_la_sparse_axpy,3,Pass,Pass,Pass,,0
+GPT,48_sparse_la_sparse_axpy,4,Pass,Pass,Pass,,0
+GPT,49_sparse_la_sparse_lu_decomp,0,Pass,Pass,Pass,,0
+GPT,49_sparse_la_sparse_lu_decomp,1,Pass,Pass,Pass,,0
+GPT,49_sparse_la_sparse_lu_decomp,2,Pass,Pass,Pass,,0
+GPT,49_sparse_la_sparse_lu_decomp,3,Pass,Pass,Pass,,0
+GPT,49_sparse_la_sparse_lu_decomp,4,Pass,Pass,Pass,,0
+GPT,50_stencil_xor_kernel,0,Pass,Pass,Pass,,0
+GPT,50_stencil_xor_kernel,1,Pass,Pass,Pass,,0
+GPT,50_stencil_xor_kernel,2,Pass,Pass,Pass,,0
+GPT,50_stencil_xor_kernel,3,Pass,Pass,Pass,,0
+GPT,50_stencil_xor_kernel,4,Pass,Pass,Pass,,0
+GPT,51_stencil_edge_kernel,0,Pass,Pass,Pass,,0
+GPT,51_stencil_edge_kernel,1,Pass,Pass,Pass,,0
+GPT,51_stencil_edge_kernel,2,Pass,Pass,Pass,,0
+GPT,51_stencil_edge_kernel,3,Pass,Pass,Pass,,0
+GPT,51_stencil_edge_kernel,4,Pass,Pass,Pass,,0
+GPT,52_stencil_1d_jacobi_3-point_stencil,0,Pass,Pass,Pass,,0
+GPT,52_stencil_1d_jacobi_3-point_stencil,1,Pass,Pass,Pass,,0
+GPT,52_stencil_1d_jacobi_3-point_stencil,2,Pass,Pass,Pass,,0
+GPT,52_stencil_1d_jacobi_3-point_stencil,3,Pass,Pass,Pass,,0
+GPT,52_stencil_1d_jacobi_3-point_stencil,4,Pass,Pass,Pass,,0
+GPT,53_stencil_2d_jacobi_5-point_stencil,0,Pass,Pass,Pass,,0
+GPT,53_stencil_2d_jacobi_5-point_stencil,1,Pass,Pass,Pass,,0
+GPT,53_stencil_2d_jacobi_5-point_stencil,2,Pass,Pass,Pass,,0
+GPT,53_stencil_2d_jacobi_5-point_stencil,3,Pass,Pass,Pass,,0
+GPT,53_stencil_2d_jacobi_5-point_stencil,4,Pass,Pass,Pass,,0
+GPT,54_stencil_game_of_life,0,Pass,Pass,Pass,,0
+GPT,54_stencil_game_of_life,1,Pass,Pass,Pass,,0
+GPT,54_stencil_game_of_life,2,Pass,Pass,Pass,,0
+GPT,54_stencil_game_of_life,3,Pass,Pass,Pass,,0
+GPT,54_stencil_game_of_life,4,Pass,Pass,Pass,,0
+GPT,55_transform_relu,0,Pass,Pass,Pass,,0
+GPT,55_transform_relu,1,Pass,Pass,Pass,,0
+GPT,55_transform_relu,2,Pass,Pass,Pass,,0
+GPT,55_transform_relu,3,Pass,Pass,Pass,,0
+GPT,55_transform_relu,4,Pass,Pass,Pass,,0
+GPT,56_transform_negate_odds,0,Pass,Pass,Pass,,0
+GPT,56_transform_negate_odds,1,Pass,Pass,Pass,,0
+GPT,56_transform_negate_odds,2,Pass,Pass,Pass,,0
+GPT,56_transform_negate_odds,3,Pass,Pass,Pass,,0
+GPT,56_transform_negate_odds,4,Pass,Pass,Pass,,0
+GPT,57_transform_inverse_offset,0,Pass,Pass,Pass,,0
+GPT,57_transform_inverse_offset,1,Pass,Pass,Pass,,0
+GPT,57_transform_inverse_offset,2,Pass,Pass,Pass,,0
+GPT,57_transform_inverse_offset,3,Pass,Pass,Pass,,0
+GPT,57_transform_inverse_offset,4,Pass,Pass,Pass,,0
+GPT,58_transform_squaring,0,Pass,Pass,Pass,,0
+GPT,58_transform_squaring,1,Pass,Pass,Pass,,0
+GPT,58_transform_squaring,2,Pass,Pass,Pass,,0
+GPT,58_transform_squaring,3,Pass,Pass,Pass,,0
+GPT,58_transform_squaring,4,Pass,Pass,Pass,,0
+GPT,59_transform_map_function,0,Pass,Pass,Pass,,0
+GPT,59_transform_map_function,1,Pass,Pass,Pass,,0
+GPT,59_transform_map_function,2,Pass,Pass,Pass,,0
+GPT,59_transform_map_function,3,Pass,Pass,Pass,,0
+GPT,59_transform_map_function,4,Pass,Pass,Pass,,0

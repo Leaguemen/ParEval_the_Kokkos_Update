@@ -1,0 +1,43 @@
+Status,Count,Percentage,Model,Backend
+Pass,234,78.0,Claude,CUDA
+Logical error,19,6.3,Claude,CUDA
+Runtime error,5,1.7,Claude,CUDA
+Compilation error,40,13.3,Claude,CUDA
+Time limit exceeded,2,0.7,Claude,CUDA
+Needs investigation,0,0.0,Claude,CUDA
+Total,300,100.0,Claude,CUDA
+Pass,257,85.7,Claude,OpenMP
+Logical error,9,3.0,Claude,OpenMP
+Runtime error,0,0.0,Claude,OpenMP
+Compilation error,12,4.0,Claude,OpenMP
+Time limit exceeded,22,7.3,Claude,OpenMP
+Needs investigation,0,0.0,Claude,OpenMP
+Total,300,100.0,Claude,OpenMP
+Pass,258,86.0,Claude,Serial
+Logical error,8,2.7,Claude,Serial
+Runtime error,0,0.0,Claude,Serial
+Compilation error,12,4.0,Claude,Serial
+Time limit exceeded,22,7.3,Claude,Serial
+Needs investigation,0,0.0,Claude,Serial
+Total,300,100.0,Claude,Serial
+Pass,241,80.3,GPT,CUDA
+Logical error,19,6.3,GPT,CUDA
+Runtime error,1,0.3,GPT,CUDA
+Compilation error,39,13.0,GPT,CUDA
+Time limit exceeded,0,0.0,GPT,CUDA
+Needs investigation,0,0.0,GPT,CUDA
+Total,300,100.0,GPT,CUDA
+Pass,258,86.0,GPT,OpenMP
+Logical error,13,4.3,GPT,OpenMP
+Runtime error,1,0.3,GPT,OpenMP
+Compilation error,21,7.0,GPT,OpenMP
+Time limit exceeded,7,2.3,GPT,OpenMP
+Needs investigation,0,0.0,GPT,OpenMP
+Total,300,100.0,GPT,OpenMP
+Pass,258,86.0,GPT,Serial
+Logical error,13,4.3,GPT,Serial
+Runtime error,1,0.3,GPT,Serial
+Compilation error,21,7.0,GPT,Serial
+Time limit exceeded,7,2.3,GPT,Serial
+Needs investigation,0,0.0,GPT,Serial
+Total,300,100.0,GPT,Serial

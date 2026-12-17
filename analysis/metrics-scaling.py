@@ -159,6 +159,7 @@ def load_kokkos_openmp_scaling(
                 "name": name,
                 "problem_type": task["problem_type"],
                 "output_idx": output_idx,
+                **{f"runtime_{n}": times[n] for n in counts},
                 **{f"sample_speedup_{n}": _sample_speedup_n(times, n) for n in counts},
                 **{f"sample_efficiency_{n}": _sample_efficiency_n(times, n) for n in counts},
             })

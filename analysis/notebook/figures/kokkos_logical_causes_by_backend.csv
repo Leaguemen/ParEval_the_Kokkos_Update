@@ -1,0 +1,10 @@
+Source,# CUDA,# OpenMP,# Serial,# Problems
+Suspected cross-execution-space function call,9,0,0,4
+Unresolved,6,5,5,3
+Missing input conjugation in FFT,5,5,5,1
+Unresolved sparse LU mismatch (invalid test domain),5,5,5,1
+Wrong identity for Boolean max reduction,5,5,5,1
+Likely validator tie-order mismatch,5,0,0,1
+DFT imaginary sign reversed,1,1,1,1
+Nonadditive operation in parallel scan,1,1,0,1
+Same-level BFS data race,1,0,0,1
