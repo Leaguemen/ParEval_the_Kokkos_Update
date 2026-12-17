@@ -1,0 +1,19 @@
+/* Update the search direction p in TeaLeaf's conjugate gradient solver.
+   Use CUDA to compute in parallel. The one-dimensional launch has at least
+   x_inner*y_inner threads and may include extra threads. Check bounds.
+   x_inner and y_inner exclude the halo of width halo_depth on all four sides.
+   Both device arrays include the halo and are stored in row-major order.
+   The full row length is x_inner + 2*halo_depth.
+   At each interior cell, replace p with beta times its old value plus r.
+   Leave halo values of p and all values of r unchanged. Handle rectangular
+   grids, zero halo depth and an empty interior.
+   Return only the complete function definition with the signature below.
+   Example:
+
+   input: x_inner=1 y_inner=1 halo_depth=1 beta=0.5
+          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]
+          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]
+   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]
+           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]
+*/
+__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {

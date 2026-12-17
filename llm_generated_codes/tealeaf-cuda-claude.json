@@ -1,0 +1,27 @@
+[
+  {
+    "problem_type": "tealeaf",
+    "language": "cpp",
+    "name": "60_tealeaf_cg_calc_p",
+    "parallelism_model": "cuda",
+    "prompt": "/* Update the search direction p in TeaLeaf's conjugate gradient solver.\n   Use CUDA to compute in parallel. The one-dimensional launch has at least\n   x_inner*y_inner threads and may include extra threads. Check bounds.\n   x_inner and y_inner exclude the halo of width halo_depth on all four sides.\n   Both device arrays include the halo and are stored in row-major order.\n   The full row length is x_inner + 2*halo_depth.\n   At each interior cell, replace p with beta times its old value plus r.\n   Leave halo values of p and all values of r unchanged. Handle rectangular\n   grids, zero halo depth and an empty interior.\n   Return only the complete function definition with the signature below.\n   Example:\n\n   input: x_inner=1 y_inner=1 halo_depth=1 beta=0.5\n          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]\n          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]\n           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n*/\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 16384,
+    "token_usage": {
+      "input_tokens": 3120,
+      "output_tokens": 1104,
+      "inference_tokens": 24
+    },
+    "outputs": [
+      "__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p)\n{\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n    if (gid >= x_inner * y_inner) return;\n\n    const int x = x_inner + 2 * halo_depth;\n    const int col = gid % x_inner;\n    const int row = gid / x_inner;\n    const int off = halo_depth * x + halo_depth;\n    const int index = off + col + row * x;\n\n    p[index] = beta * p[index] + r[index];\n}",
+      "__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p)\n{\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n\n    if (x_inner <= 0 || y_inner <= 0) return;\n    if (gid >= x_inner * y_inner) return;\n\n    const int x = x_inner + 2 * halo_depth;\n    const int col = gid % x_inner;\n    const int row = gid / x_inner;\n    const int off = halo_depth * x + halo_depth;\n    const int index = off + col + row * x;\n\n    p[index] = beta * p[index] + r[index];\n}",
+      "__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p)\n{\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n\n    if (x_inner <= 0 || y_inner <= 0) return;\n    if (gid >= x_inner * y_inner) return;\n\n    const int x = x_inner + 2 * halo_depth;\n    const int col = gid % x_inner;\n    const int row = gid / x_inner;\n    const int off = halo_depth * x + halo_depth;\n    const int index = off + col + row * x;\n\n    p[index] = beta * p[index] + r[index];\n}",
+      "__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p)\n{\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n    if (gid >= x_inner * y_inner) return;\n\n    const int x = x_inner + 2 * halo_depth;\n    const int col = gid % x_inner;\n    const int row = gid / x_inner;\n    const int off = halo_depth * (x + 1);\n    const int idx = off + col + row * x;\n\n    p[idx] = beta * p[idx] + r[idx];\n}",
+      "__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p)\n{\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n    if (gid >= x_inner * y_inner) return;\n\n    const int x = x_inner + 2 * halo_depth;\n    const int col = gid % x_inner;\n    const int row = gid / x_inner;\n    const int off = halo_depth * (x + 1);\n    const int idx = off + col + row * x;\n\n    p[idx] = beta * p[idx] + r[idx];\n}"
+    ]
+  }
+]

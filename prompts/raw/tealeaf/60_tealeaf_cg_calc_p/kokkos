@@ -1,0 +1,20 @@
+using KView = Kokkos::View<double*>;
+
+/* Update the search direction p in TeaLeaf's conjugate gradient solver.
+   Use Kokkos to compute in parallel on the default execution space.
+   Kokkos is already initialized. The same code must run on Serial, OpenMP and CUDA.
+   Both views contain x*y doubles in row-major order, indexed by col + row*x.
+   The dimensions include a halo of width halo_depth on all four sides.
+   At each interior cell, replace p with beta times its old value plus r.
+   Leave halo values of p and all values of r unchanged. Handle rectangular
+   grids, zero halo depth and an empty interior.
+   Return only the complete function definition with the signature below.
+   Example:
+
+   input: x=3 y=3 halo_depth=1 beta=0.5
+          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]
+          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]
+   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]
+           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]
+*/
+void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {

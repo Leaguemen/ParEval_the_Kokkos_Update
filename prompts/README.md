@@ -20,6 +20,14 @@ The format of the prompts dataset is as follows:
 ]
 ```
 
+## TeaLeaf benchmark
+
+Generate only `60_tealeaf_cg_calc_p` with one of the single-problem prompts
+for [native Serial](tealeaf-serial-prompts.json), [native OpenMP](tealeaf-openmp-prompts.json),
+[native CUDA](tealeaf-cuda-prompts.json) or [Kokkos](tealeaf-kokkos-prompts.json).
+The [benchmark instructions](../drivers/cpp/benchmarks/tealeaf/60_tealeaf_cg_calc_p/README.md)
+cover both generators and evaluation through `drivers/run-all.py`.
+
 ## Other Utilities
 
 `create-serial-tests.py` -- this script will parse out the sequential baselines

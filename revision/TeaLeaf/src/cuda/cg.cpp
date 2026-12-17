@@ -1,6 +1,13 @@
 #include "chunk.h"
 #include "cuknl_shared.h"
 
+#ifdef TEALEAF_EXTERNAL_CG_CALC_P
+#include "../../comparison/native_candidate.hpp"
+#else
+#include "cg_calc_p.hpp"
+using tealeaf::cuda::cg_calc_p;
+#endif
+
 __global__ void cg_init_u(const int x, const int y, const int coefficient, const double *density, const double *energy1, double *u,
                           double *p, double *r, double *w) {
   const int gid = threadIdx.x + blockIdx.x * blockDim.x;
@@ -92,19 +99,6 @@ __global__ void cg_calc_ur(const int x_inner, const int y_inner, const int halo_
   }
 
   reduce<double, BLOCK_SIZE / 2>::run(rrn_shared, rrn, SUM);
-}
-
-__global__ void cg_calc_p(const int x_inner, const int y_inner, const int halo_depth, const double beta, const double *r, double *p) {
-  const int gid = threadIdx.x + blockIdx.x * blockDim.x;
-  if (gid >= x_inner * y_inner) return;
-
-  const int x = x_inner + 2 * halo_depth;
-  const int col = gid % x_inner;
-  const int row = gid / x_inner;
-  const int off0 = halo_depth * (x + 1);
-  const int index = off0 + col + row * x;
-
-  p[index] = r[index] + beta * p[index];
 }
 
 // CG solver kernels

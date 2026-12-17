@@ -1,0 +1,25 @@
+[
+  {
+    "problem_type": "tealeaf",
+    "language": "cpp",
+    "name": "60_tealeaf_cg_calc_p",
+    "parallelism_model": "omp",
+    "prompt": "#include <omp.h>\n\n/* Update the search direction p in TeaLeaf's conjugate gradient solver.\n   Use OpenMP to compute in parallel.\n   Both arrays contain x*y doubles in row-major order, indexed by col + row*x.\n   The dimensions include a halo of width halo_depth on all four sides.\n   At each interior cell, replace p with beta times its old value plus r.\n   Leave halo values of p and all values of r unchanged. Handle rectangular\n   grids, zero halo depth and an empty interior.\n   Return only the complete function definition with the signature below.\n   Example:\n\n   input: x=3 y=3 halo_depth=1 beta=0.5\n          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]\n          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]\n           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n*/\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "do_sample": true,
+    "max_new_tokens": 16384,
+    "token_usage": {
+      "input_tokens": 1750,
+      "output_tokens": 749,
+      "inference_tokens": 0
+    },
+    "outputs": [
+      "\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {\n    const int row_begin = halo_depth;\n    const int row_end = y - halo_depth;\n    const int col_begin = halo_depth;\n    const int col_end = x - halo_depth;\n\n    #pragma omp parallel for collapse(2)\n    for (int row = row_begin; row < row_end; ++row) {\n        for (int col = col_begin; col < col_end; ++col) {\n            const int index = col + row * x;\n            p[index] = beta * p[index] + r[index];\n        }\n    }\n}\n",
+      "\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {\n    const int row_begin = halo_depth;\n    const int row_end = y - halo_depth;\n    const int col_begin = halo_depth;\n    const int col_end = x - halo_depth;\n\n    #pragma omp parallel for collapse(2)\n    for (int row = row_begin; row < row_end; ++row) {\n        for (int col = col_begin; col < col_end; ++col) {\n            const int index = col + row * x;\n            p[index] = beta * p[index] + r[index];\n        }\n    }\n}\n",
+      "\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {\n    const int row_begin = halo_depth;\n    const int row_end = y - halo_depth;\n    const int col_begin = halo_depth;\n    const int col_end = x - halo_depth;\n\n    #pragma omp parallel for\n    for (int row = row_begin; row < row_end; ++row) {\n        for (int col = col_begin; col < col_end; ++col) {\n            const int index = col + row * x;\n            p[index] = beta * p[index] + r[index];\n        }\n    }\n}\n",
+      "\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {\n    const int row_begin = halo_depth;\n    const int row_end = y - halo_depth;\n    const int col_begin = halo_depth;\n    const int col_end = x - halo_depth;\n\n    #pragma omp parallel for collapse(2)\n    for (int row = row_begin; row < row_end; ++row) {\n        for (int col = col_begin; col < col_end; ++col) {\n            const int index = col + row * x;\n            p[index] = beta * p[index] + r[index];\n        }\n    }\n}\n",
+      "\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {\n    const int row_begin = halo_depth;\n    const int row_end = y - halo_depth;\n    const int col_begin = halo_depth;\n    const int col_end = x - halo_depth;\n\n    #pragma omp parallel for\n    for (int row = row_begin; row < row_end; ++row) {\n        for (int col = col_begin; col < col_end; ++col) {\n            const int index = col + row * x;\n            p[index] = beta * p[index] + r[index];\n        }\n    }\n}\n"
+    ]
+  }
+]

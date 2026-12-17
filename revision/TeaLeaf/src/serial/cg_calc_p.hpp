@@ -1,5 +1,6 @@
 #pragma once
 
+namespace tealeaf::serial {
 // Calculates p
 inline void cg_calc_p(const int x, const int y, const int halo_depth, const double beta, double *p, const double *r) {
   for (int jj = halo_depth; jj < y - halo_depth; ++jj) {
@@ -10,3 +11,4 @@ inline void cg_calc_p(const int x, const int y, const int halo_depth, const doub
     }
   }
 }
+}  // namespace tealeaf::serial

@@ -418,5 +418,12 @@
     "name": "18_graph_count_components",
     "parallelism_model": "omp",
     "prompt": "#include <omp.h>\n\n/* Count the number of connected components in the undirected graph defined by the adjacency matrix A.\n   A is an NxN adjacency matrix stored in row-major. A is an undirected graph.\n\t Use OpenMP to compute in parallel.\n   Example:\n\n\t input: [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]\n   output: 2\n*/\nint componentCount(std::vector<int> const& A, size_t N) {"
+  },
+  {
+    "problem_type": "tealeaf",
+    "language": "cpp",
+    "name": "60_tealeaf_cg_calc_p",
+    "parallelism_model": "omp",
+    "prompt": "#include <omp.h>\n\n/* Update the search direction p in TeaLeaf's conjugate gradient solver.\n   Use OpenMP to compute in parallel.\n   Both arrays contain x*y doubles in row-major order, indexed by col + row*x.\n   The dimensions include a halo of width halo_depth on all four sides.\n   At each interior cell, replace p with beta times its old value plus r.\n   Leave halo values of p and all values of r unchanged. Handle rectangular\n   grids, zero halo depth and an empty interior.\n   Return only the complete function definition with the signature below.\n   Example:\n\n   input: x=3 y=3 halo_depth=1 beta=0.5\n          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]\n          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]\n           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n*/\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, double *p, const double *r) {"
   }
 ]

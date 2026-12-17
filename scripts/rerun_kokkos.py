@@ -49,7 +49,7 @@ def get_args(argv=None):
     parser.add_argument("--backends", nargs="+", type=backend, default=["CUDA"])
     parser.add_argument("--driver-root", type=Path, default=ROOT / "drivers")
     parser.add_argument("--launch-configs", type=Path,
-                        default=ROOT / "configs/launch_configs/launch_config_build_test.json")
+                        default=ROOT / "configs/launch_configs/launch_config.json")
     parser.add_argument("--build-configs", type=Path,
                         default=ROOT / "configs/build_configs/build_configs.json")
     parser.add_argument("--problem-sizes", type=Path,

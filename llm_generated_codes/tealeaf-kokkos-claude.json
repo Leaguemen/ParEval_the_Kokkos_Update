@@ -1,0 +1,27 @@
+[
+  {
+    "problem_type": "tealeaf",
+    "language": "cpp",
+    "name": "60_tealeaf_cg_calc_p",
+    "parallelism_model": "kokkos",
+    "prompt": "#include <Kokkos_Core.hpp>\n\nusing KView = Kokkos::View<double*>;\n\n/* Update the search direction p in TeaLeaf's conjugate gradient solver.\n   Use Kokkos to compute in parallel on the default execution space.\n   Kokkos is already initialized. The same code must run on Serial, OpenMP and CUDA.\n   Both views contain x*y doubles in row-major order, indexed by col + row*x.\n   The dimensions include a halo of width halo_depth on all four sides.\n   At each interior cell, replace p with beta times its old value plus r.\n   Leave halo values of p and all values of r unchanged. Handle rectangular\n   grids, zero halo depth and an empty interior.\n   Return only the complete function definition with the signature below.\n   Example:\n\n   input: x=3 y=3 halo_depth=1 beta=0.5\n          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]\n          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]\n           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n*/\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {",
+    "model": "claude-opus-5",
+    "temperature": null,
+    "top_p": null,
+    "do_sample": false,
+    "reasoning_effort": "medium",
+    "max_new_tokens": 16384,
+    "outputs": [
+      "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int jbeg = halo_depth;\n    const int jend = y - halo_depth;\n    const int ibeg = halo_depth;\n    const int iend = x - halo_depth;\n\n    if (jbeg >= jend || ibeg >= iend) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({jbeg, ibeg}, {jend, iend}),\n        KOKKOS_LAMBDA(const int j, const int i) {\n            const int idx = i + j * x;\n            p(idx) = beta * p(idx) + r(idx);\n        });\n}",
+      "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int jmin = halo_depth;\n    const int jmax = x - halo_depth;\n    const int kmin = halo_depth;\n    const int kmax = y - halo_depth;\n\n    if (jmax <= jmin || kmax <= kmin) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({kmin, jmin}, {kmax, jmax}),\n        KOKKOS_LAMBDA(const int k, const int j) {\n            const int index = j + k * x;\n            p(index) = beta * p(index) + r(index);\n        });\n}",
+      "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int xStart = halo_depth;\n    const int xEnd   = x - halo_depth;\n    const int yStart = halo_depth;\n    const int yEnd   = y - halo_depth;\n\n    if (xEnd <= xStart || yEnd <= yStart) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({yStart, xStart}, {yEnd, xEnd}),\n        KOKKOS_LAMBDA(const int row, const int col) {\n            const int index = col + row * x;\n            p(index) = beta * p(index) + r(index);\n        });\n}",
+      "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int jmin = halo_depth;\n    const int jmax = y - halo_depth;\n    const int imin = halo_depth;\n    const int imax = x - halo_depth;\n\n    if (jmax <= jmin || imax <= imin) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({jmin, imin}, {jmax, imax}),\n        KOKKOS_LAMBDA(const int j, const int i) {\n            const int idx = i + j * x;\n            p(idx) = beta * p(idx) + r(idx);\n        });\n}",
+      "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int x_start = halo_depth;\n    const int x_end   = x - halo_depth;\n    const int y_start = halo_depth;\n    const int y_end   = y - halo_depth;\n\n    if (x_end <= x_start || y_end <= y_start) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({y_start, x_start}, {y_end, x_end}),\n        KOKKOS_LAMBDA(const int row, const int col) {\n            const int index = col + row * x;\n            p(index) = beta * p(index) + r(index);\n        });\n}"
+    ],
+    "token_usage": {
+      "input_tokens": 3125,
+      "output_tokens": 1372,
+      "inference_tokens": 208
+    }
+  }
+]

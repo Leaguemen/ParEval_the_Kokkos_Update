@@ -2,6 +2,13 @@
 #include "kokkos_shared.hpp"
 #include "shared.h"
 
+#ifdef TEALEAF_EXTERNAL_CG_CALC_P
+#include "cg_calc_p_kokkos.hpp"
+#else
+#include "cg_calc_p_original.hpp"
+using tealeaf::original::cg_calc_p;
+#endif
+
 // Initialises p,r,u,w
 void cg_init_u(const int x, const int y, const int coefficient, KView &p, KView &r, KView &u, KView &w, KView &density, KView &energy) {
   Kokkos::parallel_for(
@@ -91,24 +98,6 @@ void cg_calc_ur(const int x, const int y, const int halo_depth, KView &u, KView 
       rrn_sum);
   *rrn += rrn_sum;
 }
-
-#ifdef TEALEAF_EXTERNAL_CG_CALC_P
-#include "cg_calc_p_kokkos.hpp"
-#else
-// Calculates a value for p
-void cg_calc_p(const int x, const int y, const int halo_depth, const double beta, KView &p, KView &r) {
-  Kokkos::parallel_for(
-      x * y, KOKKOS_LAMBDA(const int &index) {
-        const int kk = index % x;
-        const int jj = index / x;
-
-        if (kk >= halo_depth && kk < x - halo_depth && jj >= halo_depth && jj < y - halo_depth) {
-          p(index) = beta * p(index) + r(index);
-        }
-      });
-}
-
-#endif
 
 // CG solver kernels
 void run_cg_init(Chunk *chunk, Settings &settings, double rx, double ry, double *rro) {

@@ -1,0 +1,7 @@
+model,backend,built,kernel,solver,passed,pass@1,pass@2,pass@3,pass@4,pass@5
+Claude,CUDA,5,5,5,5,1.0,1.0,1.0,1.0,1.0
+Claude,OpenMP,5,5,5,5,1.0,1.0,1.0,1.0,1.0
+Claude,Serial,5,5,5,5,1.0,1.0,1.0,1.0,1.0
+GPT,CUDA,5,5,5,5,1.0,1.0,1.0,1.0,1.0
+GPT,OpenMP,5,5,5,5,1.0,1.0,1.0,1.0,1.0
+GPT,Serial,5,5,5,5,1.0,1.0,1.0,1.0,1.0

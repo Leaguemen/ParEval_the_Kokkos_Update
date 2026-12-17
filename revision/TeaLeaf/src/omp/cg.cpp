@@ -1,6 +1,13 @@
 #include "chunk.h"
 #include "shared.h"
 
+#ifdef TEALEAF_EXTERNAL_CG_CALC_P
+#include "../../comparison/native_candidate.hpp"
+#else
+#include "cg_calc_p.hpp"
+using tealeaf::omp::cg_calc_p;
+#endif
+
 /*
  *		CONJUGATE GRADIENT SOLVER KERNEL
  */
@@ -115,22 +122,6 @@ void cg_calc_ur(const int x, const int y, const int halo_depth, const double alp
   }
 
   *rrn += rrn_temp;
-}
-
-// Calculates p
-void cg_calc_p(const int x, const int y, const int halo_depth, const double beta, double *p, const double *r) {
-#ifdef OMP_TARGET
-  #pragma omp target teams distribute parallel for simd collapse(2)
-#else
-  #pragma omp parallel for
-#endif
-  for (int jj = halo_depth; jj < y - halo_depth; ++jj) {
-    for (int kk = halo_depth; kk < x - halo_depth; ++kk) {
-      const int index = kk + jj * x;
-
-      p[index] = beta * p[index] + r[index];
-    }
-  }
 }
 
 // CG solver kernels

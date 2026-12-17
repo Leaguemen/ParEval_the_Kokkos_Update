@@ -1,6 +1,6 @@
 # Compare a generated TeaLeaf function
 
-This standalone experiment tests one Kokkos implementation of `cg_calc_p` per run. It uses TeaLeaf's serial kernel to compute the expected cell values, then runs the real TeaLeaf CG solver with the candidate in place of the original Kokkos function. Run the commands below from the **ParEval repository root**.
+This standalone experiment tests one Kokkos implementation of `cg_calc_p` per run. It runs [TeaLeaf's original Kokkos kernel](../src/kokkos/cg_calc_p_original.hpp) and the candidate on independent copies of the same inputs on the selected backend. It also runs the real CG solver with each implementation. Run the commands below from the **ParEval repository root**.
 
 ## Try the example
 
@@ -46,7 +46,7 @@ Each invocation prints a unique results directory under `revision/TeaLeaf/build/
 
 | File | What to compare |
 | --- | --- |
-| `kernel.log` | Six deterministic cases compare each output cell against the same serial function used by TeaLeaf. The 5×5 case lists both sets of values. Each other case reports a mismatch count and the first differing cell, if any. |
+| `kernel.log` | Six deterministic cases compare interior cells against TeaLeaf's Kokkos function and check halo p and all r values against the initial inputs. The 5×5 case lists both sets of values. Each other case reports a mismatch count and the first differing cell, if any. |
 | `original.out`, `candidate.out` | Find the final `Expected` and `Actual` lines for the 10×10, 10-step CG benchmark (`Benchmarks/tea_bm_1.in`). Both runs must pass TeaLeaf's reference check and the two actual values must agree within 0.001% of the original. |
 | `result.csv` | One row per invocation with sample ID (filename and hash), requested backend, OpenMP thread setting, reference status, both application answers, build status, kernel status, application status and overall result. |
 | `*.log` | Compiler, configuration, and runtime output, including diagnostics on failure. |

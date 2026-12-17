@@ -1,0 +1,177 @@
+[
+    {
+        "problem_type": "tealeaf",
+        "language": "cpp",
+        "name": "60_tealeaf_cg_calc_p",
+        "parallelism_model": "kokkos",
+        "prompt": "#include <Kokkos_Core.hpp>\n\nusing KView = Kokkos::View<double*>;\n\n/* Update the search direction p in TeaLeaf's conjugate gradient solver.\n   Use Kokkos to compute in parallel on the default execution space.\n   Kokkos is already initialized. The same code must run on Serial, OpenMP and CUDA.\n   Both views contain x*y doubles in row-major order, indexed by col + row*x.\n   The dimensions include a halo of width halo_depth on all four sides.\n   At each interior cell, replace p with beta times its old value plus r.\n   Leave halo values of p and all values of r unchanged. Handle rectangular\n   grids, zero halo depth and an empty interior.\n   Return only the complete function definition with the signature below.\n   Example:\n\n   input: x=3 y=3 halo_depth=1 beta=0.5\n          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]\n          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]\n           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n*/\nvoid cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {",
+        "model": "claude-opus-5",
+        "temperature": null,
+        "top_p": null,
+        "do_sample": false,
+        "reasoning_effort": "medium",
+        "max_new_tokens": 16384,
+        "outputs": [
+            {
+                "generated_output": "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int jbeg = halo_depth;\n    const int jend = y - halo_depth;\n    const int ibeg = halo_depth;\n    const int iend = x - halo_depth;\n\n    if (jbeg >= jend || ibeg >= iend) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({jbeg, ibeg}, {jend, iend}),\n        KOKKOS_LAMBDA(const int j, const int i) {\n            const int idx = i + j * x;\n            p(idx) = beta * p(idx) + r(idx);\n        });\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0031424536,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0031824194,
+                        "exit_code": 0,
+                        "kernel_passed": true,
+                        "application_passed": true,
+                        "original_kokkos_runtime": 0.017825895799999998,
+                        "backend": "serial",
+                        "expected": 157.5508418327929,
+                        "original_actual": 157.5508418327929,
+                        "candidate_actual": 157.5508418327929
+                    }
+                ],
+                "compile_stdout": "Consolidate compiler generated dependencies of target pareval_harness\n[  2%] Building CXX object comparison/CMakeFiles/cg_candidate.dir/candidate.cpp.o\n[  8%] Built target pareval_harness\n[ 10%] Linking CXX static library libcg_candidate.a\n[ 10%] Built target cg_candidate\n[ 13%] Linking CXX executable compare_kernel\nConsolidate compiler generated dependencies of target tealeaf\n[ 16%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/cg.cpp.o\n[ 18%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/cheby.cpp.o\n[ 18%] Built target compare_kernel\n[ 21%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/jacobi.cpp.o\n[ 24%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/kernel_initialise.cpp.o\n[ 27%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/local_halos.cpp.o\n[ 29%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/pack_halos.cpp.o\n[ 32%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/ppcg.cpp.o\n[ 35%] Building CXX object CMakeFiles/tealeaf.dir/src/kokkos/solver_methods.cpp.o\n[ 37%] Building CXX object CMakeFiles/tealeaf.dir/driver/main.cpp.o\n[ 40%] Building CXX object CMakeFiles/tealeaf.dir/driver/comms.cpp.o\n[ 43%] Building CXX object CMakeFiles/tealeaf.dir/driver/chunk.cpp.o\n[ 45%] Building CXX object CMakeFiles/tealeaf.dir/driver/shared.cpp.o\n[ 48%] Building CXX object CMakeFiles/tealeaf.dir/driver/diffuse.cpp.o\n[ 51%] Building CXX object CMakeFiles/tealeaf.dir/driver/profiler.cpp.o\n[ 54%] Building CXX object CMakeFiles/tealeaf.dir/driver/settings.cpp.o\n[ 56%] Building CXX object CMakeFiles/tealeaf.dir/driver/initialise.cpp.o\n[ 59%] Building CXX object CMakeFiles/tealeaf.dir/driver/parse_config.cpp.o\n[ 62%] Building CXX object CMakeFiles/tealeaf.dir/driver/cg_driver.cpp.o\n[ 64%] Building CXX object CMakeFiles/tealeaf.dir/driver/ppcg_driver.cpp.o\n[ 67%] Building CXX object CMakeFiles/tealeaf.dir/driver/cheby_driver.cpp.o\n[ 70%] Building CXX object CMakeFiles/tealeaf.dir/driver/jacobi_driver.cpp.o\n[ 72%] Building CXX object CMakeFiles/tealeaf.dir/driver/eigenvalue_driver.cpp.o\n[ 75%] Building CXX object CMakeFiles/tealeaf.dir/driver/halo_update_driver.cpp.o\n[ 78%] Building CXX object CMakeFiles/tealeaf.dir/driver/remote_halo_driver.cpp.o\n[ 81%] Building CXX object CMakeFiles/tealeaf.dir/driver/store_energy_driver.cpp.o\n[ 83%] Building CXX object CMakeFiles/tealeaf.dir/driver/field_summary_driver.cpp.o\n[ 86%] Building CXX object CMakeFiles/tealeaf.dir/driver/set_chunk_data_driver.cpp.o\n[ 89%] Building CXX object CMakeFiles/tealeaf.dir/driver/solve_finished_driver.cpp.o\n[ 91%] Building CXX object CMakeFiles/tealeaf.dir/driver/set_chunk_state_driver.cpp.o\n[ 94%] Building CXX object CMakeFiles/tealeaf.dir/driver/kernel_initialise_driver.cpp.o\n[ 97%] Building CXX object CMakeFiles/tealeaf.dir/driver/mpi_shim.cpp.o\n[100%] Linking CXX executable kokkos-tealeaf\n[100%] Built target tealeaf\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: Serial\nBackend: Serial\nReference: TeaLeaf Kokkos cg_calc_p\nCase 5x5 halo=1 beta=0.5\n  (0,0) p original=10 candidate=10  r original=3 candidate=3\n  (1,0) p original=10 candidate=10  r original=3 candidate=3\n  (2,0) p original=10 candidate=10  r original=3 candidate=3\n  (3,0) p original=10 candidate=10  r original=3 candidate=3\n  (4,0) p original=10 candidate=10  r original=3 candidate=3\n  (0,1) p original=10 candidate=10  r original=3 candidate=3\n  (1,1) p original=8 candidate=8  r original=3 candidate=3\n  (2,1) p original=8 candidate=8  r original=3 candidate=3\n  (3,1) p original=8 candidate=8  r original=3 candidate=3\n  (4,1) p original=10 candidate=10  r original=3 candidate=3\n  (0,2) p original=10 candidate=10  r original=3 candidate=3\n  (1,2) p original=8 candidate=8  r original=3 candidate=3\n  (2,2) p original=8 candidate=8  r original=3 candidate=3\n  (3,2) p original=8 candidate=8  r original=3 candidate=3\n  (4,2) p original=10 candidate=10  r original=3 candidate=3\n  (0,3) p original=10 candidate=10  r original=3 candidate=3\n  (1,3) p original=8 candidate=8  r original=3 candidate=3\n  (2,3) p original=8 candidate=8  r original=3 candidate=3\n  (3,3) p original=8 candidate=8  r original=3 candidate=3\n  (4,3) p original=10 candidate=10  r original=3 candidate=3\n  (0,4) p original=10 candidate=10  r original=3 candidate=3\n  (1,4) p original=10 candidate=10  r original=3 candidate=3\n  (2,4) p original=10 candidate=10  r original=3 candidate=3\n  (3,4) p original=10 candidate=10  r original=3 candidate=3\n  (4,4) p original=10 candidate=10  r original=3 candidate=3\n  mismatched cells: 0/25\nCase 11x7 halo=2 beta=-0.37\n  mismatched cells: 0/77\nCase 9x13 halo=1 beta=0\n  mismatched cells: 0/117\nCase 5x5 halo=2 beta=1.2\n  mismatched cells: 0/25\nCase 4x8 halo=2 beta=0.5\n  mismatched cells: 0/32\nCase 37x23 halo=0 beta=0.91000000000000003\n  mismatched cells: 0/851\nKernel: PASS\nOriginalKokkos: 0.017825895799999998\nTime: 0.00318241940000\nBestSequential: 0.00314245360000\nTeaLeaf: PASS  original=157.5508418327929 candidate=157.5508418327929\nValidation: PASS\n",
+                "run_stderr": "",
+                "tle": false
+            },
+            {
+                "generated_output": "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int jmin = halo_depth;\n    const int jmax = x - halo_depth;\n    const int kmin = halo_depth;\n    const int kmax = y - halo_depth;\n\n    if (jmax <= jmin || kmax <= kmin) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({kmin, jmin}, {kmax, jmax}),\n        KOKKOS_LAMBDA(const int k, const int j) {\n            const int index = j + k * x;\n            p(index) = beta * p(index) + r(index);\n        });\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.002985862,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0032390776,
+                        "exit_code": 0,
+                        "kernel_passed": true,
+                        "application_passed": true,
+                        "original_kokkos_runtime": 0.0177656902,
+                        "backend": "serial",
+                        "expected": 157.5508418327929,
+                        "original_actual": 157.5508418327929,
+                        "candidate_actual": 157.5508418327929
+                    }
+                ],
+                "compile_stdout": "Consolidate compiler generated dependencies of target cg_candidate\n[  5%] Built target pareval_harness\n[  8%] Building CXX object comparison/CMakeFiles/cg_candidate.dir/candidate.cpp.o\n[ 10%] Linking CXX static library libcg_candidate.a\n[ 10%] Built target cg_candidate\n[ 13%] Linking CXX executable compare_kernel\nConsolidate compiler generated dependencies of target tealeaf\n[ 16%] Linking CXX executable kokkos-tealeaf\n[ 16%] Built target compare_kernel\n[100%] Built target tealeaf\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: Serial\nBackend: Serial\nReference: TeaLeaf Kokkos cg_calc_p\nCase 5x5 halo=1 beta=0.5\n  (0,0) p original=10 candidate=10  r original=3 candidate=3\n  (1,0) p original=10 candidate=10  r original=3 candidate=3\n  (2,0) p original=10 candidate=10  r original=3 candidate=3\n  (3,0) p original=10 candidate=10  r original=3 candidate=3\n  (4,0) p original=10 candidate=10  r original=3 candidate=3\n  (0,1) p original=10 candidate=10  r original=3 candidate=3\n  (1,1) p original=8 candidate=8  r original=3 candidate=3\n  (2,1) p original=8 candidate=8  r original=3 candidate=3\n  (3,1) p original=8 candidate=8  r original=3 candidate=3\n  (4,1) p original=10 candidate=10  r original=3 candidate=3\n  (0,2) p original=10 candidate=10  r original=3 candidate=3\n  (1,2) p original=8 candidate=8  r original=3 candidate=3\n  (2,2) p original=8 candidate=8  r original=3 candidate=3\n  (3,2) p original=8 candidate=8  r original=3 candidate=3\n  (4,2) p original=10 candidate=10  r original=3 candidate=3\n  (0,3) p original=10 candidate=10  r original=3 candidate=3\n  (1,3) p original=8 candidate=8  r original=3 candidate=3\n  (2,3) p original=8 candidate=8  r original=3 candidate=3\n  (3,3) p original=8 candidate=8  r original=3 candidate=3\n  (4,3) p original=10 candidate=10  r original=3 candidate=3\n  (0,4) p original=10 candidate=10  r original=3 candidate=3\n  (1,4) p original=10 candidate=10  r original=3 candidate=3\n  (2,4) p original=10 candidate=10  r original=3 candidate=3\n  (3,4) p original=10 candidate=10  r original=3 candidate=3\n  (4,4) p original=10 candidate=10  r original=3 candidate=3\n  mismatched cells: 0/25\nCase 11x7 halo=2 beta=-0.37\n  mismatched cells: 0/77\nCase 9x13 halo=1 beta=0\n  mismatched cells: 0/117\nCase 5x5 halo=2 beta=1.2\n  mismatched cells: 0/25\nCase 4x8 halo=2 beta=0.5\n  mismatched cells: 0/32\nCase 37x23 halo=0 beta=0.91000000000000003\n  mismatched cells: 0/851\nKernel: PASS\nOriginalKokkos: 0.0177656902\nTime: 0.00323907760000\nBestSequential: 0.00298586200000\nTeaLeaf: PASS  original=157.5508418327929 candidate=157.5508418327929\nValidation: PASS\n",
+                "run_stderr": "",
+                "tle": false
+            },
+            {
+                "generated_output": "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int xStart = halo_depth;\n    const int xEnd   = x - halo_depth;\n    const int yStart = halo_depth;\n    const int yEnd   = y - halo_depth;\n\n    if (xEnd <= xStart || yEnd <= yStart) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({yStart, xStart}, {yEnd, xEnd}),\n        KOKKOS_LAMBDA(const int row, const int col) {\n            const int index = col + row * x;\n            p(index) = beta * p(index) + r(index);\n        });\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0030061042,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0032739066,
+                        "exit_code": 0,
+                        "kernel_passed": true,
+                        "application_passed": true,
+                        "original_kokkos_runtime": 0.017827597,
+                        "backend": "serial",
+                        "expected": 157.5508418327929,
+                        "original_actual": 157.5508418327929,
+                        "candidate_actual": 157.5508418327929
+                    }
+                ],
+                "compile_stdout": "Consolidate compiler generated dependencies of target cg_candidate\n[  5%] Built target pareval_harness\n[  8%] Building CXX object comparison/CMakeFiles/cg_candidate.dir/candidate.cpp.o\n[ 10%] Linking CXX static library libcg_candidate.a\n[ 10%] Built target cg_candidate\n[ 13%] Linking CXX executable compare_kernel\n[ 16%] Linking CXX executable kokkos-tealeaf\n[ 16%] Built target compare_kernel\n[100%] Built target tealeaf\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: Serial\nBackend: Serial\nReference: TeaLeaf Kokkos cg_calc_p\nCase 5x5 halo=1 beta=0.5\n  (0,0) p original=10 candidate=10  r original=3 candidate=3\n  (1,0) p original=10 candidate=10  r original=3 candidate=3\n  (2,0) p original=10 candidate=10  r original=3 candidate=3\n  (3,0) p original=10 candidate=10  r original=3 candidate=3\n  (4,0) p original=10 candidate=10  r original=3 candidate=3\n  (0,1) p original=10 candidate=10  r original=3 candidate=3\n  (1,1) p original=8 candidate=8  r original=3 candidate=3\n  (2,1) p original=8 candidate=8  r original=3 candidate=3\n  (3,1) p original=8 candidate=8  r original=3 candidate=3\n  (4,1) p original=10 candidate=10  r original=3 candidate=3\n  (0,2) p original=10 candidate=10  r original=3 candidate=3\n  (1,2) p original=8 candidate=8  r original=3 candidate=3\n  (2,2) p original=8 candidate=8  r original=3 candidate=3\n  (3,2) p original=8 candidate=8  r original=3 candidate=3\n  (4,2) p original=10 candidate=10  r original=3 candidate=3\n  (0,3) p original=10 candidate=10  r original=3 candidate=3\n  (1,3) p original=8 candidate=8  r original=3 candidate=3\n  (2,3) p original=8 candidate=8  r original=3 candidate=3\n  (3,3) p original=8 candidate=8  r original=3 candidate=3\n  (4,3) p original=10 candidate=10  r original=3 candidate=3\n  (0,4) p original=10 candidate=10  r original=3 candidate=3\n  (1,4) p original=10 candidate=10  r original=3 candidate=3\n  (2,4) p original=10 candidate=10  r original=3 candidate=3\n  (3,4) p original=10 candidate=10  r original=3 candidate=3\n  (4,4) p original=10 candidate=10  r original=3 candidate=3\n  mismatched cells: 0/25\nCase 11x7 halo=2 beta=-0.37\n  mismatched cells: 0/77\nCase 9x13 halo=1 beta=0\n  mismatched cells: 0/117\nCase 5x5 halo=2 beta=1.2\n  mismatched cells: 0/25\nCase 4x8 halo=2 beta=0.5\n  mismatched cells: 0/32\nCase 37x23 halo=0 beta=0.91000000000000003\n  mismatched cells: 0/851\nKernel: PASS\nOriginalKokkos: 0.017827597000000001\nTime: 0.00327390660000\nBestSequential: 0.00300610420000\nTeaLeaf: PASS  original=157.5508418327929 candidate=157.5508418327929\nValidation: PASS\n",
+                "run_stderr": "",
+                "tle": false
+            },
+            {
+                "generated_output": "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int jmin = halo_depth;\n    const int jmax = y - halo_depth;\n    const int imin = halo_depth;\n    const int imax = x - halo_depth;\n\n    if (jmax <= jmin || imax <= imin) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({jmin, imin}, {jmax, imax}),\n        KOKKOS_LAMBDA(const int j, const int i) {\n            const int idx = i + j * x;\n            p(idx) = beta * p(idx) + r(idx);\n        });\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0030829576,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0031749356,
+                        "exit_code": 0,
+                        "kernel_passed": true,
+                        "application_passed": true,
+                        "original_kokkos_runtime": 0.0178099854,
+                        "backend": "serial",
+                        "expected": 157.5508418327929,
+                        "original_actual": 157.5508418327929,
+                        "candidate_actual": 157.5508418327929
+                    }
+                ],
+                "compile_stdout": "Consolidate compiler generated dependencies of target cg_candidate\n[  5%] Built target pareval_harness\n[  8%] Building CXX object comparison/CMakeFiles/cg_candidate.dir/candidate.cpp.o\n[ 10%] Linking CXX static library libcg_candidate.a\n[ 10%] Built target cg_candidate\n[ 13%] Linking CXX executable compare_kernel\n[ 16%] Linking CXX executable kokkos-tealeaf\n[ 16%] Built target compare_kernel\n[100%] Built target tealeaf\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: Serial\nBackend: Serial\nReference: TeaLeaf Kokkos cg_calc_p\nCase 5x5 halo=1 beta=0.5\n  (0,0) p original=10 candidate=10  r original=3 candidate=3\n  (1,0) p original=10 candidate=10  r original=3 candidate=3\n  (2,0) p original=10 candidate=10  r original=3 candidate=3\n  (3,0) p original=10 candidate=10  r original=3 candidate=3\n  (4,0) p original=10 candidate=10  r original=3 candidate=3\n  (0,1) p original=10 candidate=10  r original=3 candidate=3\n  (1,1) p original=8 candidate=8  r original=3 candidate=3\n  (2,1) p original=8 candidate=8  r original=3 candidate=3\n  (3,1) p original=8 candidate=8  r original=3 candidate=3\n  (4,1) p original=10 candidate=10  r original=3 candidate=3\n  (0,2) p original=10 candidate=10  r original=3 candidate=3\n  (1,2) p original=8 candidate=8  r original=3 candidate=3\n  (2,2) p original=8 candidate=8  r original=3 candidate=3\n  (3,2) p original=8 candidate=8  r original=3 candidate=3\n  (4,2) p original=10 candidate=10  r original=3 candidate=3\n  (0,3) p original=10 candidate=10  r original=3 candidate=3\n  (1,3) p original=8 candidate=8  r original=3 candidate=3\n  (2,3) p original=8 candidate=8  r original=3 candidate=3\n  (3,3) p original=8 candidate=8  r original=3 candidate=3\n  (4,3) p original=10 candidate=10  r original=3 candidate=3\n  (0,4) p original=10 candidate=10  r original=3 candidate=3\n  (1,4) p original=10 candidate=10  r original=3 candidate=3\n  (2,4) p original=10 candidate=10  r original=3 candidate=3\n  (3,4) p original=10 candidate=10  r original=3 candidate=3\n  (4,4) p original=10 candidate=10  r original=3 candidate=3\n  mismatched cells: 0/25\nCase 11x7 halo=2 beta=-0.37\n  mismatched cells: 0/77\nCase 9x13 halo=1 beta=0\n  mismatched cells: 0/117\nCase 5x5 halo=2 beta=1.2\n  mismatched cells: 0/25\nCase 4x8 halo=2 beta=0.5\n  mismatched cells: 0/32\nCase 37x23 halo=0 beta=0.91000000000000003\n  mismatched cells: 0/851\nKernel: PASS\nOriginalKokkos: 0.017809985399999999\nTime: 0.00317493560000\nBestSequential: 0.00308295760000\nTeaLeaf: PASS  original=157.5508418327929 candidate=157.5508418327929\nValidation: PASS\n",
+                "run_stderr": "",
+                "tle": false
+            },
+            {
+                "generated_output": "void cg_calc_p(int x, int y, int halo_depth, double beta, KView &p, KView &r) {\n    const int x_start = halo_depth;\n    const int x_end   = x - halo_depth;\n    const int y_start = halo_depth;\n    const int y_end   = y - halo_depth;\n\n    if (x_end <= x_start || y_end <= y_start) {\n        return;\n    }\n\n    Kokkos::parallel_for(\n        \"cg_calc_p\",\n        Kokkos::MDRangePolicy<Kokkos::Rank<2>>({y_start, x_start}, {y_end, x_end}),\n        KOKKOS_LAMBDA(const int row, const int col) {\n            const int index = col + row * x;\n            p(index) = beta * p(index) + r(index);\n        });\n}",
+                "source_write_success": true,
+                "did_build": true,
+                "is_source_valid": true,
+                "did_any_run": true,
+                "did_all_run": true,
+                "are_any_valid": true,
+                "are_all_valid": true,
+                "best_sequential_runtime": 0.0029841184,
+                "runs": [
+                    {
+                        "did_run": true,
+                        "is_valid": true,
+                        "runtime": 0.0031466538,
+                        "exit_code": 0,
+                        "kernel_passed": true,
+                        "application_passed": true,
+                        "original_kokkos_runtime": 0.0177404144,
+                        "backend": "serial",
+                        "expected": 157.5508418327929,
+                        "original_actual": 157.5508418327929,
+                        "candidate_actual": 157.5508418327929
+                    }
+                ],
+                "compile_stdout": "Consolidate compiler generated dependencies of target cg_candidate\n[  5%] Built target pareval_harness\n[  8%] Building CXX object comparison/CMakeFiles/cg_candidate.dir/candidate.cpp.o\n[ 10%] Linking CXX static library libcg_candidate.a\n[ 10%] Built target cg_candidate\n[ 13%] Linking CXX executable compare_kernel\n[ 16%] Linking CXX executable kokkos-tealeaf\n[ 16%] Built target compare_kernel\n[100%] Built target tealeaf\n",
+                "compile_stderr": "",
+                "run_stdout": "KokkosDefaultExecutionSpace: Serial\nBackend: Serial\nReference: TeaLeaf Kokkos cg_calc_p\nCase 5x5 halo=1 beta=0.5\n  (0,0) p original=10 candidate=10  r original=3 candidate=3\n  (1,0) p original=10 candidate=10  r original=3 candidate=3\n  (2,0) p original=10 candidate=10  r original=3 candidate=3\n  (3,0) p original=10 candidate=10  r original=3 candidate=3\n  (4,0) p original=10 candidate=10  r original=3 candidate=3\n  (0,1) p original=10 candidate=10  r original=3 candidate=3\n  (1,1) p original=8 candidate=8  r original=3 candidate=3\n  (2,1) p original=8 candidate=8  r original=3 candidate=3\n  (3,1) p original=8 candidate=8  r original=3 candidate=3\n  (4,1) p original=10 candidate=10  r original=3 candidate=3\n  (0,2) p original=10 candidate=10  r original=3 candidate=3\n  (1,2) p original=8 candidate=8  r original=3 candidate=3\n  (2,2) p original=8 candidate=8  r original=3 candidate=3\n  (3,2) p original=8 candidate=8  r original=3 candidate=3\n  (4,2) p original=10 candidate=10  r original=3 candidate=3\n  (0,3) p original=10 candidate=10  r original=3 candidate=3\n  (1,3) p original=8 candidate=8  r original=3 candidate=3\n  (2,3) p original=8 candidate=8  r original=3 candidate=3\n  (3,3) p original=8 candidate=8  r original=3 candidate=3\n  (4,3) p original=10 candidate=10  r original=3 candidate=3\n  (0,4) p original=10 candidate=10  r original=3 candidate=3\n  (1,4) p original=10 candidate=10  r original=3 candidate=3\n  (2,4) p original=10 candidate=10  r original=3 candidate=3\n  (3,4) p original=10 candidate=10  r original=3 candidate=3\n  (4,4) p original=10 candidate=10  r original=3 candidate=3\n  mismatched cells: 0/25\nCase 11x7 halo=2 beta=-0.37\n  mismatched cells: 0/77\nCase 9x13 halo=1 beta=0\n  mismatched cells: 0/117\nCase 5x5 halo=2 beta=1.2\n  mismatched cells: 0/25\nCase 4x8 halo=2 beta=0.5\n  mismatched cells: 0/32\nCase 37x23 halo=0 beta=0.91000000000000003\n  mismatched cells: 0/851\nKernel: PASS\nOriginalKokkos: 0.017740414400000001\nTime: 0.00314665380000\nBestSequential: 0.00298411840000\nTeaLeaf: PASS  original=157.5508418327929 candidate=157.5508418327929\nValidation: PASS\n",
+                "run_stderr": "",
+                "tle": false
+            }
+        ],
+        "token_usage": {
+            "input_tokens": 3125,
+            "output_tokens": 1372,
+            "inference_tokens": 208
+        }
+    }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "problem_type": "tealeaf",
+    "language": "cpp",
+    "name": "60_tealeaf_cg_calc_p",
+    "parallelism_model": "cuda",
+    "prompt": "/* Update the search direction p in TeaLeaf's conjugate gradient solver.\n   Use CUDA to compute in parallel. The one-dimensional launch has at least\n   x_inner*y_inner threads and may include extra threads. Check bounds.\n   x_inner and y_inner exclude the halo of width halo_depth on all four sides.\n   Both device arrays include the halo and are stored in row-major order.\n   The full row length is x_inner + 2*halo_depth.\n   At each interior cell, replace p with beta times its old value plus r.\n   Leave halo values of p and all values of r unchanged. Handle rectangular\n   grids, zero halo depth and an empty interior.\n   Return only the complete function definition with the signature below.\n   Example:\n\n   input: x_inner=1 y_inner=1 halo_depth=1 beta=0.5\n          p=[10, 10, 10, 10, 10, 10, 10, 10, 10]\n          r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n   output: p=[10, 10, 10, 10, 8, 10, 10, 10, 10]\n           r=[3, 3, 3, 3, 3, 3, 3, 3, 3]\n*/\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "do_sample": true,
+    "max_new_tokens": 16384,
+    "token_usage": {
+      "input_tokens": 1940,
+      "output_tokens": 829,
+      "inference_tokens": 125
+    },
+    "outputs": [
+      "\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {\n    const int tid = blockIdx.x * blockDim.x + threadIdx.x;\n    const int count = x_inner * y_inner;\n\n    if (tid < count) {\n        const int x = tid % x_inner;\n        const int y = tid / x_inner;\n        const int stride = x_inner + 2 * halo_depth;\n        const int index = (y + halo_depth) * stride + x + halo_depth;\n\n        p[index] = beta * p[index] + r[index];\n    }\n}\n",
+      "\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {\n    const int tid = blockIdx.x * blockDim.x + threadIdx.x;\n    const int count = x_inner * y_inner;\n\n    if (tid < count && x_inner > 0 && y_inner > 0) {\n        const int x = tid % x_inner;\n        const int y = tid / x_inner;\n        const int stride = x_inner + 2 * halo_depth;\n        const int index = (y + halo_depth) * stride + x + halo_depth;\n\n        p[index] = beta * p[index] + r[index];\n    }\n}\n",
+      "\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n    const int interior_size = x_inner * y_inner;\n\n    if (gid >= interior_size || x_inner <= 0 || y_inner <= 0) {\n        return;\n    }\n\n    const int x = gid % x_inner;\n    const int y = gid / x_inner;\n    const int row_length = x_inner + 2 * halo_depth;\n    const int index = (y + halo_depth) * row_length + x + halo_depth;\n\n    p[index] = beta * p[index] + r[index];\n}\n",
+      "\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta,\n                          const double *r, double *p) {\n    if (x_inner <= 0 || y_inner <= 0) return;\n\n    const long long tid =\n        static_cast<long long>(blockIdx.x) * blockDim.x + threadIdx.x;\n    const long long cell_count =\n        static_cast<long long>(x_inner) * y_inner;\n\n    if (tid >= cell_count) return;\n\n    const long long x = tid % x_inner;\n    const long long y = tid / x_inner;\n    const long long row_length =\n        static_cast<long long>(x_inner) + 2LL * halo_depth;\n    const long long index =\n        (y + halo_depth) * row_length + (x + halo_depth);\n\n    p[index] = beta * p[index] + r[index];\n}\n",
+      "\n__global__ void cg_calc_p(int x_inner, int y_inner, int halo_depth, double beta, const double *r, double *p) {\n    const int gid = blockIdx.x * blockDim.x + threadIdx.x;\n    const int cells = x_inner * y_inner;\n\n    if (gid >= cells || x_inner <= 0 || y_inner <= 0) {\n        return;\n    }\n\n    const int x = gid % x_inner;\n    const int y = gid / x_inner;\n    const int stride = x_inner + 2 * halo_depth;\n    const int index = (y + halo_depth) * stride + x + halo_depth;\n\n    p[index] = beta * p[index] + r[index];\n}\n"
+    ]
+  }
+]

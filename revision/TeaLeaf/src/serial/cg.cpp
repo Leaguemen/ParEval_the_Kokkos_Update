@@ -1,6 +1,12 @@
-#include "cg_calc_p.hpp"
 #include "chunk.h"
 #include "shared.h"
+
+#ifdef TEALEAF_EXTERNAL_CG_CALC_P
+#include "../../comparison/native_candidate.hpp"
+#else
+#include "cg_calc_p.hpp"
+using tealeaf::serial::cg_calc_p;
+#endif
 
 /*
  *		CONJUGATE GRADIENT SOLVER KERNEL

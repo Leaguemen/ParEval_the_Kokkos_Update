@@ -329,13 +329,14 @@ set_target_properties(${EXE_NAME} PROPERTIES OUTPUT_NAME "${BIN_NAME}")
 
 install(TARGETS ${EXE_NAME} DESTINATION bin)
 
-set(TEALEAF_CG_CANDIDATE "" CACHE FILEPATH "Kokkos cg_calc_p candidate source")
+set(TEALEAF_CG_CANDIDATE "" CACHE FILEPATH "cg_calc_p candidate source")
 if (TEALEAF_CG_CANDIDATE)
-    if (NOT MODEL STREQUAL "kokkos")
-        message(FATAL_ERROR "cg_calc_p comparison requires MODEL=kokkos")
+    if (NOT MODEL STREQUAL "kokkos" AND
+        (NOT PAREVAL_BENCHMARK OR NOT MODEL MATCHES "^(serial|omp|cuda)$"))
+        message(FATAL_ERROR "Native cg_calc_p requires a serial, omp or cuda ParEval benchmark")
     endif ()
     add_subdirectory(comparison)
-    set_property(SOURCE src/kokkos/cg.cpp APPEND PROPERTY COMPILE_DEFINITIONS TEALEAF_EXTERNAL_CG_CALC_P)
+    set_property(SOURCE src/${MODEL}/cg.cpp APPEND PROPERTY COMPILE_DEFINITIONS TEALEAF_EXTERNAL_CG_CALC_P)
     target_link_libraries(${EXE_NAME} PRIVATE cg_candidate)
 endif ()
 

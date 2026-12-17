@@ -1,4 +1,4 @@
-"""Compare one cg_calc_p sample with the serial kernel and the original Kokkos app."""
+"""Compare one cg_calc_p sample with TeaLeaf's original Kokkos kernel and solver."""
 import argparse
 import csv
 import hashlib
@@ -17,6 +17,53 @@ TPL = TEA.parents[1] / "tpl"
 PREFIX = {"openmp": TPL / "kokkos-prebuilt/build", "cuda": TPL / "cudaKokkos",
           "serial": TEA / "build/kokkos-serial"}
 SPACE = {"openmp": "OpenMP", "serial": "Serial", "cuda": "Cuda"}
+NATIVE_NAME = {"serial": "Serial", "omp": "OpenMP (CPU)", "cuda": "CUDA"}
+
+
+def configure_command(build, prefix, backend, model="kokkos"):
+    cmd = ["cmake", "-S", TEA, "-B", build, f"-DMODEL={model}", "-DENABLE_MPI=OFF",
+           "-DBUILD_TESTING=OFF", "-DCMAKE_BUILD_TYPE=Release"]
+    if model == "kokkos":
+        cmd.append(f"-DKOKKOS_IN_PACKAGE={prefix}")
+        if backend == "cuda":
+            cmd.append(f"-DCMAKE_CXX_COMPILER={prefix}/bin/nvcc_wrapper")
+    elif model == "cuda":
+        nvcc = shutil.which("nvcc")
+        if not nvcc:
+            raise RuntimeError("Native CUDA requires nvcc on PATH")
+        cmd.append(f"-DCMAKE_CUDA_COMPILER={nvcc}")
+    return cmd
+
+
+def application_command(build, report, model="kokkos"):
+    return [build / f"{model}-tealeaf", "--in", TEA / "Benchmarks/tea_bm_1.in",
+            "--problems", TEA / "tea.problems", "--out", report]
+
+
+def read_report(report, backend, ok, model="kokkos"):
+    log = report.read_text(errors="replace") if report.exists() else ""
+    values = {}
+    for key in ("Expected", "Actual"):
+        match = re.search(rf"^\s*{key}\s+(\S+)", log, re.M)
+        if match:
+            try:
+                values[key] = float(match[1])
+            except ValueError:
+                return False, values
+    if model == "kokkos":
+        model_ok = f"Backend space: {SPACE[backend]}\n" in log
+    else:
+        model_ok = f" - Name:      {NATIVE_NAME[model]}" in log.splitlines()
+    valid = (ok and model_ok and "Outcome: PASSED" in log and "Problem: 10x10@10\n" in log and
+             "check_result = 1\n" in log and
+             all(math.isfinite(values.get(k, math.nan)) for k in ("Expected", "Actual")))
+    return valid, values
+
+
+def agrees(control, trial):
+    # The checked deck has a positive reference and a 0.001% limit.
+    return (control["Expected"] == trial["Expected"] and
+            abs(trial["Actual"] - control["Actual"]) < 1e-5 * abs(control["Actual"]))
 
 
 def main():
@@ -57,24 +104,11 @@ def main():
 
     def application(name):
         report = out / (name + ".out")
-        ok = command(name, [build / "kokkos-tealeaf", "--in", TEA / "Benchmarks/tea_bm_1.in",
-                            "--problems", TEA / "tea.problems", "--out", report])
-        log = report.read_text(errors="replace") if report.exists() else ""
-        values = {}
-        for key in ("Expected", "Actual"):
-            match = re.search(rf"^\s*{key}\s+(\S+)", log, re.M)
-            if match:
-                values[key] = float(match[1])
-        valid = (ok and "Outcome: PASSED" in log and
-                 f"Backend space: {SPACE[args.backend]}\n" in log and
-                 all(math.isfinite(values.get(k, math.nan)) for k in ("Expected", "Actual")))
-        return valid, values
+        ok = command(name, application_command(build, report))
+        return read_report(report, args.backend, ok)
 
     try:
-        cmake = ["cmake", "-S", TEA, "-B", build, "-DMODEL=kokkos", "-DENABLE_MPI=OFF",
-                 "-DBUILD_TESTING=OFF", "-DCMAKE_BUILD_TYPE=Release", f"-DKOKKOS_IN_PACKAGE={prefix}"]
-        if args.backend == "cuda":
-            cmake.append(f"-DCMAKE_CXX_COMPILER={prefix}/bin/nvcc_wrapper")
+        cmake = configure_command(build, prefix, args.backend)
         compile_cmd = ["cmake", "--build", build, "--parallel", "3"]
         if not command("configure_original", cmake) or not command("build_original", compile_cmd, 900):
             return 2
@@ -93,10 +127,7 @@ def main():
         kernel_log = (out / "kernel.log").read_text(errors="replace").splitlines()
         kernel_ok = kernel_ok and f"Backend: {SPACE[args.backend]}" in kernel_log and "Kernel: PASS" in kernel_log
         ok, trial = application("candidate")
-        value = trial.get("Actual", math.nan)
-        # The stock deck has a positive reference. Apply its 0.001% limit to both comparisons.
-        app_ok = (ok and control["Expected"] == trial["Expected"] and
-                  abs(value - control["Actual"]) < 1e-5 * abs(control["Actual"]))
+        app_ok = ok and agrees(control, trial)
         row.update(kernel="pass" if kernel_ok else "fail", application="pass" if app_ok else "fail",
                    candidate_actual=trial.get("Actual", ""), overall="pass" if kernel_ok and app_ok else "fail")
         return 0 if kernel_ok and app_ok else 1

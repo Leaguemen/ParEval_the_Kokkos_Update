@@ -38,7 +38,7 @@ def get_args():
     parser.add_argument("-o", "--output", type=str, help="Output JSON file containing the results.")
     parser.add_argument("--scratch-dir", type=str, help="If provided, put scratch files here.")
     parser.add_argument("--driver-root", type=str, help="Where to look for the driver files, if not in cwd.")
-    parser.add_argument("--launch-configs", type=str, default="configs/launch_configs/launch_config_build_test.json", 
+    parser.add_argument("--launch-configs", type=str, default="configs/launch_configs/launch_config.json",
         help="config for how to run samples.")
     parser.add_argument("--build-configs", type=str, default="configs/build_configs/build_configs.json",
         help="config for how to build samples. If not provided, will use the default build settings for each model.")
@@ -58,7 +58,7 @@ def get_args():
     model_group.add_argument("--problem", type=str, help="Only test this probem if provided.")
     model_group.add_argument("--problem-type", type=str, help="Only test problems of this type if provided.")
     parser.add_argument("--early-exit-runs", action="store_true", help="If provided, stop evaluating a model output after the first run configuration fails.")
-    parser.add_argument("--build-timeout", type=int, default=30, help="Timeout in seconds for building a program.")
+    parser.add_argument("--build-timeout", type=int, help="Build timeout in seconds (30 by default, 900 for TeaLeaf).")
     parser.add_argument("--run-timeout", type=int, default=120, help="Timeout in seconds for running a program.")
     parser.add_argument("--log", choices=["INFO", "DEBUG", "WARNING", "ERROR", "CRITICAL"], default="INFO",
         type=str.upper, help="logging level")
@@ -85,6 +85,14 @@ def get_driver(
 ) -> DriverWrapper:
     """ Get the language drive wrapper for this prompt """
     driver_cls = LANGUAGE_DRIVERS[prompt["language"]]
+    is_tealeaf = (prompt["language"] == "cpp" and prompt["problem_type"] == "tealeaf"
+                  and prompt["name"] == "60_tealeaf_cg_calc_p"
+                  and prompt["parallelism_model"] in ("kokkos", "serial", "omp", "cuda"))
+    if is_tealeaf:
+        from cpp.tealeaf_driver import TeaLeafDriver
+        driver_cls = TeaLeafDriver
+    if kwargs.get("build_timeout") is None:
+        kwargs["build_timeout"] = 900 if is_tealeaf else 30
     return driver_cls(parallelism_model=prompt["parallelism_model"], launch_configs=launch_configs, 
         build_configs=build_configs, problem_sizes=problem_sizes, scratch_dir=scratch_dir, dry=dry,kokkos_build=kokkos_build,**kwargs)
 
